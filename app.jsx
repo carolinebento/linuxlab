@@ -1,6 +1,5 @@
 import { Publications } from "./publications.jsx";
 import { api } from "./api.js";
-import { Captcha } from "./captcha.jsx";
 import React, { useState, useEffect, useRef } from "react";
 import { createRoot } from "react-dom/client";
 import {
@@ -141,7 +140,6 @@ function Resources() {
 }
 function Account({ home, run, refresh, go }) {
   const [register, toggle] = useState(false);
-  const [challenge, reset] = useState(0);
   const [pending, setPending] = useState(false);
   async function submit(e) {
     e.preventDefault();
@@ -149,7 +147,6 @@ function Account({ home, run, refresh, go }) {
     setPending(true);
     await run(async () => {
       await api("account/" + (register ? "register" : "login"), {
-        captcha: data.get("g-recaptcha-response"),
         email: data.get("email"),
         password: data.get("password"),
         importGuest: data.has("importGuest"),
@@ -157,7 +154,6 @@ function Account({ home, run, refresh, go }) {
       await refresh();
       go("Início");
     });
-    reset((n) => n + 1);
     setPending(false);
   }
   if (home.email)
@@ -210,7 +206,6 @@ function Account({ home, run, refresh, go }) {
           Transferir o histórico e o progresso deste navegador para a conta
         </label>
       )}
-      <Captcha key={challenge} siteKey={home.siteKey} />
       <div className="actions">
         <button disabled={pending} className="primary">
           {register ? "Cadastrar" : "Entrar"}

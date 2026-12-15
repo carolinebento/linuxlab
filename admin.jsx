@@ -2,7 +2,6 @@ import React, { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { Terminal, Plus, Pencil, Trash2 } from "lucide-react";
 import { api as request } from "./api.js";
-import { Captcha } from "./captcha.jsx";
 import { Publications } from "./publications.jsx";
 const api = (path, ...args) => request("admin/" + path, ...args);
 document.documentElement.dataset.theme =
@@ -11,7 +10,6 @@ document.documentElement.dataset.theme =
 function Panel() {
   const [home, setHome] = useState(null);
   const [error, setError] = useState("");
-  const [challenge, reset] = useState(0);
   const [pending, setPending] = useState(false);
   const [edit, editing] = useState(null);
   async function refresh() {
@@ -30,7 +28,6 @@ function Panel() {
       }
     } finally {
       setPending(false);
-      reset((v) => v + 1);
     }
   }
   useEffect(() => {
@@ -51,16 +48,12 @@ function Panel() {
       </header>
       <main className="wrap">
         {error && <p role="alert">{error}</p>}
-        {home && (
-          <Editor
-            {...{ home, edit, editing, pending, challenge, refresh, run }}
-          />
-        )}
+        {home && <Editor {...{ home, edit, editing, pending, refresh, run }} />}
       </main>
     </>
   );
 }
-function Editor({ home, edit, editing, pending, challenge, refresh, run }) {
+function Editor({ home, edit, editing, pending, refresh, run }) {
   async function submit(e) {
     e.preventDefault();
     const form = new FormData(e.currentTarget);
@@ -71,7 +64,6 @@ function Editor({ home, edit, editing, pending, challenge, refresh, run }) {
         editing(null);
       } else
         await api("login", {
-          captcha: form.get("g-recaptcha-response"),
           password: form.get("password"),
         });
       await refresh();
@@ -90,7 +82,6 @@ function Editor({ home, edit, editing, pending, challenge, refresh, run }) {
             required
           />
         </label>
-        <Captcha key={challenge} siteKey={home.siteKey} />
         <button disabled={pending} className="primary">
           Entrar
         </button>

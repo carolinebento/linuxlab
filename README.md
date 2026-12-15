@@ -41,20 +41,17 @@ Crie uma branch por atualização a partir da main atualizada. A primeira altera
 
 No [Serverless](https://masterdaweb.com/serverless), escolha o repositório e a branch desta atualização e faça o build pelo Dockerfile da raiz. A imagem usa Node.js 24, compila o React durante o build e escuta em 0.0.0.0 na porta PORT (padrão 3000). Use a rota / para a verificação de saúde.
 
-1. Configure um domínio HTTPS. No [console do Google](https://www.google.com/recaptcha/admin/create), registre esse domínio com reCAPTCHA v2, opção de caixa de seleção “Não sou um robô”.
+1. Configure o HTTPS e preserve o cabeçalho Host original no proxy. A aplicação compara a origem das gravações com o domínio usado no acesso.
 2. Monte um volume persistente em `/data` com permissão de gravação para o usuário node (UID 1000). Mantenha uma única instância com acesso ao SQLite. Ao migrar dados locais, pare o servidor antigo, faça backup e copie o arquivo linux.db para o volume antes de iniciar a aplicação. Sem o volume, um novo deploy pode apagar os dados.
-3. Defina as variáveis abaixo no painel do serviço. Guarde a senha e a chave secreta no gerenciador de segredos da hospedagem.
+3. Defina as variáveis abaixo no painel do serviço. Guarde a senha no gerenciador de segredos da hospedagem.
 
 | Variável | Valor |
 | --- | --- |
-| PUBLIC_ORIGIN | Origem HTTPS exata, por exemplo https://estudos.exemplo.com |
 | ADMIN_PASSWORD | Senha exclusiva e aleatória com pelo menos 16 caracteres |
-| RECAPTCHA_SITE_KEY | Chave pública da caixa de seleção v2 |
-| RECAPTCHA_SECRET_KEY | Chave privada correspondente |
 | DATA_DIR | /data (padrão da imagem) |
 | NODE_ENV | production (padrão da imagem) |
 
-4. Abra /admin para gerenciar publicações. Verifique o desafio do Google também em Entrar e Criar conta. O painel só consulta rascunhos pela API autenticada. A troca de ADMIN_PASSWORD invalida as sessões administrativas anteriores.
+4. Abra /admin para gerenciar publicações. O painel só consulta rascunhos pela API autenticada. A troca de ADMIN_PASSWORD invalida as sessões administrativas anteriores.
 5. Se a plataforma encaminhar o IP real por proxy, configure TRUST_PROXY com os endereços ou redes CIDR confiáveis informados pelo provedor. Sem isso, a limitação de tentativas considera o IP da conexão e pode ser compartilhada por usuários do mesmo proxy.
 
-Em produção as chaves são obrigatórias. Para rodar localmente sem o desafio, deixe NODE_ENV, PUBLIC_ORIGIN e as duas chaves sem definição. As sessões de administrador expiram em oito horas. Login e cadastro de alunos e login administrativo têm limite de tentativas e verificação do desafio pelo servidor.
+O LinuxLab autentica alunos e administradores localmente. As sessões administrativas expiram em oito horas. O servidor limita as tentativas de login e cadastro por endereço IP. Para uso local com HTTP, deixe NODE_ENV sem definição.
