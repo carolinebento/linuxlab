@@ -17,7 +17,7 @@ export function installAccounts(app, db, cookie) {
     );
     CREATE INDEX IF NOT EXISTS session_expiry ON sessions(expires);
   `);
-  const failures = new Map();
+
   const findSession = db.prepare(`SELECT users.id, users.email FROM sessions
     JOIN users ON users.id = sessions.user_id WHERE digest=? AND expires>?`);
   app.use("/api", (req, res, next) => {
@@ -51,10 +51,6 @@ export function installAccounts(app, db, cookie) {
           .status(400)
           .send("Use um e-mail válido e senha de 8 a 128 caracteres.");
       const now = Date.now();
-      const hits = (failures.get(req.ip) || []).filter((t) => now - t < 300000);
-      if (hits.length >= 10)
-        return res.status(429).send("Tente novamente em cinco minutos.");
-      failures.set(req.ip, [...hits, now]);
       const user = db.prepare("SELECT * FROM users WHERE email=?").get(email);
       const salt = user?.salt || randomBytes(16).toString("hex");
       const hash = await derive(password, salt, 64);
@@ -107,7 +103,7 @@ export function installAccounts(app, db, cookie) {
         db.exec("ROLLBACK");
         throw e;
       }
-      failures.delete(req.ip);
+      db.prepare("DELETE FROM auth_limits WHERE ip=?").run(req.limitKey);
       res.cookie("account", sid, { ...cookie, maxAge: lifetime }).json(true);
     },
   );

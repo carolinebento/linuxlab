@@ -4,3 +4,7 @@ attachments/
 public/app.js
 public/font.woff2
 *.zip
+public/admin.js
+.env
+.env.*
+!.env.example
