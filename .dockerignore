@@ -1,0 +1,9 @@
+.git
+.env*
+data
+node_modules
+attachments
+public/*.js
+public/font.woff2
+*.zip
+*.bundle

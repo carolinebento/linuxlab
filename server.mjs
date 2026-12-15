@@ -1,36 +1,34 @@
+import {
+  protect,
+  installSecurity,
+  production,
+  cookie,
+  siteKey,
+} from "./security.mjs";
 import express from "express";
 import multer from "multer";
 import PDFDocument from "pdfkit";
 import { DatabaseSync } from "node:sqlite";
-import {
-  randomBytes,
-  randomInt,
-  scryptSync,
-  timingSafeEqual,
-} from "node:crypto";
+import { randomBytes, randomInt } from "node:crypto";
 import fs from "node:fs";
-import { build } from "esbuild";
+
 import { installAccounts } from "./accounts.mjs";
 import essentials from "./essentials.json" with { type: "json" };
 import questions from "./questions.json" with { type: "json" };
 import objectives from "./objectives.json" with { type: "json" };
 import { fileURLToPath } from "node:url";
 process.chdir(fileURLToPath(new URL(".", import.meta.url)));
-await build({
-  entryPoints: ["app.jsx"],
-  bundle: true,
-  minify: true,
-  outfile: "public/app.js",
-  define: { "process.env.NODE_ENV": '"production"' },
-});
-fs.copyFileSync(
-  "node_modules/@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2",
-  "public/font.woff2",
-);
+if (
+  !production ||
+  !fs.existsSync("public/admin.js") ||
+  !fs.existsSync("public/app.js")
+)
+  await import("./build.mjs");
 const app = express();
 const dir = process.env.DATA_DIR || "data";
 fs.mkdirSync(dir, { recursive: true, mode: 0o700 });
 const db = new DatabaseSync(dir + "/linux.db");
+db.exec("PRAGMA busy_timeout=5000");
 db.exec(`CREATE TABLE IF NOT EXISTS attempts(id INTEGER PRIMARY KEY,owner TEXT, state TEXT);
 CREATE TABLE IF NOT EXISTS posts(id INTEGER PRIMARY KEY,title TEXT,kind TEXT,body TEXT,published INTEGER,filename TEXT,file BLOB);
 CREATE TABLE IF NOT EXISTS plans(owner TEXT PRIMARY KEY,items TEXT);`);
@@ -62,31 +60,15 @@ if (db.prepare("PRAGMA user_version").get().user_version === 0) {
   db.exec("PRAGMA user_version=1; COMMIT");
 }
 const token = () => randomBytes(32).toString("hex");
-const secretPath = dir + "/admin.txt";
-if (!process.env.ADMIN_PASSWORD && !fs.existsSync(secretPath))
-  fs.writeFileSync(secretPath, token().slice(0, 20), { mode: 0o600 });
-const salt = token();
-const password = scryptSync(
-  process.env.ADMIN_PASSWORD || fs.readFileSync(secretPath, "utf8").trim(),
-  salt,
-  32,
+protect(app);
+app.get("/admin", (req, res) =>
+  res
+    .set({ "Cache-Control": "no-store", "X-Robots-Tag": "noindex, nofollow" })
+    .sendFile("admin.html", { root: process.cwd() }),
 );
-const admins = new Map(),
-  failures = new Map();
-const cookie = {
-  httpOnly: true,
-  sameSite: "strict",
-  secure: process.env.COOKIE_SECURE === "1",
-};
 app.use(express.static("public"), express.json({ limit: "256kb" }));
 app.use("/api", (req, res, next) => {
   res.set("Cache-Control", "no-store");
-  if (
-    req.method !== "GET" &&
-    req.headers.origin &&
-    new URL(req.headers.origin).host !== req.headers.host
-  )
-    return res.sendStatus(403);
   const cookies = Object.fromEntries(
     (req.headers.cookie || "").split("; ").map((s) => s.split("=")),
   );
@@ -96,31 +78,10 @@ app.use("/api", (req, res, next) => {
     req.owner = token();
     res.cookie("student", req.owner, { ...cookie, maxAge: 31536000000 });
   }
-  req.sid = cookies.admin;
-  req.admin = admins.get(req.sid) > Date.now();
   next();
 });
+await installSecurity(app, db, dir);
 installAccounts(app, db, cookie);
-app.post("/api/login", (req, res) => {
-  const now = Date.now();
-  const hits = (failures.get(req.ip) || []).filter((t) => now - t < 300000);
-  if (hits.length >= 6)
-    return res.status(429).send("Tente de novo em cinco minutos.");
-  if (
-    !timingSafeEqual(password, scryptSync(String(req.body.password), salt, 32))
-  ) {
-    failures.set(req.ip, [...hits, now]);
-    return res.status(401).send("Senha inválida.");
-  }
-  failures.delete(req.ip);
-  const sid = token();
-  admins.set(sid, now + 28800000);
-  res.cookie("admin", sid, { ...cookie, maxAge: 28800000 }).json(true);
-});
-app.post("/api/logout", (req, res) => {
-  admins.delete(req.sid);
-  res.clearCookie("admin", cookie).json(true);
-});
 const byId = new Map([...questions, ...essentials].map((q) => [q.id, q]));
 function shuffle(items) {
   const a = [...items];
@@ -188,15 +149,15 @@ app.get("/api/home", (req, res) => {
     });
   const posts = db
     .prepare(
-      "SELECT id,title,kind,body,published,filename FROM posts WHERE published=1 OR ? ORDER BY id DESC",
+      "SELECT id,title,kind,body,published,filename FROM posts WHERE published=1 ORDER BY id DESC",
     )
-    .all(+req.admin);
+    .all();
   const plan = JSON.parse(
     db.prepare("SELECT items FROM plans WHERE owner=?").get(req.owner)?.items ||
       "[]",
   );
   res.json({
-    admin: req.admin,
+    siteKey,
     email: req.user?.email,
     history,
     posts,
@@ -360,25 +321,22 @@ app.get("/api/attempts/:id/pdf", (req, res) => {
   });
   pdf.end();
 });
-app.get("/api/files/:id", (req, res) => {
+app.get(["/api/files/:id", "/api/admin/files/:id"], (req, res) => {
   const item = db
     .prepare(
       "SELECT filename,file FROM posts WHERE id=? AND (published=1 OR ?)",
     )
-    .get(req.params.id, +req.admin);
+    .get(req.params.id, Number(Boolean(req.admin)));
   if (!item?.file) return res.sendStatus(404);
   res
     .attachment(item.filename)
     .set("X-Content-Type-Options", "nosniff")
     .send(Buffer.from(item.file));
 });
-app.use("/api/posts", (req, res, next) =>
-  req.admin ? next() : res.sendStatus(401),
-);
 const upload = multer({
   limits: { fileSize: 20 * 1024 * 1024, files: 1, fields: 6 },
 });
-app.post("/api/posts", upload.single("file"), (req, res) => {
+app.post("/api/admin/posts", upload.single("file"), (req, res) => {
   const { id, title, body, kind, published } = req.body;
   const old = id ? db.prepare("SELECT * FROM posts WHERE id=?").get(id) : null;
   const filename = req.file
@@ -411,7 +369,7 @@ app.post("/api/posts", upload.single("file"), (req, res) => {
     ).run(...values);
   res.json(true);
 });
-app.delete("/api/posts/:id", (req, res) => {
+app.delete("/api/admin/posts/:id", (req, res) => {
   db.prepare("DELETE FROM posts WHERE id=?").run(req.params.id);
   res.json(true);
 });
@@ -425,6 +383,9 @@ app.use((err, req, res, next) => {
         : "Não foi possível processar os dados.",
     );
 });
-app.listen(process.env.PORT || 3000, process.env.HOST || "127.0.0.1", () =>
-  console.log("LinuxLab disponível na porta " + (process.env.PORT || 3000)),
+app.listen(
+  process.env.PORT || 3000,
+  process.env.HOST || (production ? "0.0.0.0" : "127.0.0.1"),
+  () =>
+    console.log("LinuxLab disponível na porta " + (process.env.PORT || 3000)),
 );

@@ -1,10 +1,12 @@
+import { Publications } from "./publications.jsx";
+import { api } from "./api.js";
+import { Captcha } from "./captcha.jsx";
 import React, { useState, useEffect, useRef } from "react";
 import { createRoot } from "react-dom/client";
 import {
   Terminal,
   Sun,
   Moon,
-  LockKeyhole,
   ArrowRight,
   ArrowUpRight,
   Clock3,
@@ -15,10 +17,7 @@ import {
   Flag,
   Download,
   Layers,
-  Plus,
   History,
-  Trash2,
-  Pencil,
   CodeXml,
   Network,
   Cpu,
@@ -77,16 +76,6 @@ const date = (n) =>
     dateStyle: "short",
     timeStyle: "short",
   });
-async function api(path, data, method) {
-  const form = data instanceof FormData;
-  const r = await fetch("/api/" + path, {
-    method: method || (data ? "POST" : "GET"),
-    headers: form ? {} : { "Content-Type": "application/json" },
-    body: form ? data : JSON.stringify(data),
-  });
-  if (!r.ok) throw Error(await r.text());
-  return r.json();
-}
 const essentialsTopics = [
   [
     "Comunidade Linux e código aberto",
@@ -152,6 +141,7 @@ function Resources() {
 }
 function Account({ home, run, refresh, go }) {
   const [register, toggle] = useState(false);
+  const [challenge, reset] = useState(0);
   const [pending, setPending] = useState(false);
   async function submit(e) {
     e.preventDefault();
@@ -159,6 +149,7 @@ function Account({ home, run, refresh, go }) {
     setPending(true);
     await run(async () => {
       await api("account/" + (register ? "register" : "login"), {
+        captcha: data.get("g-recaptcha-response"),
         email: data.get("email"),
         password: data.get("password"),
         importGuest: data.has("importGuest"),
@@ -166,6 +157,7 @@ function Account({ home, run, refresh, go }) {
       await refresh();
       go("Início");
     });
+    reset((n) => n + 1);
     setPending(false);
   }
   if (home.email)
@@ -218,6 +210,7 @@ function Account({ home, run, refresh, go }) {
           Transferir o histórico e o progresso deste navegador para a conta
         </label>
       )}
+      <Captcha key={challenge} siteKey={home.siteKey} />
       <div className="actions">
         <button disabled={pending} className="primary">
           {register ? "Cadastrar" : "Entrar"}
@@ -460,10 +453,6 @@ function App() {
             >
               {dark ? <Sun /> : <Moon />}
             </button>
-            <button className="admin" onClick={() => go("Administração")}>
-              <LockKeyhole />
-              Admin
-            </button>
           </div>
         </div>
       </header>
@@ -654,13 +643,7 @@ function App() {
         {page === "Tentativa" && (
           <Quiz key={attempt.id} initial={attempt} run={run} go={go} />
         )}
-        {["Biblioteca", "Administração"].includes(page) && (
-          <LibraryPage
-            key={page}
-            admin={page === "Administração"}
-            {...{ home, refresh, run }}
-          />
-        )}
+        {page === "Biblioteca" && <Publications posts={home.posts} />}
       </main>
     </>
   );
@@ -887,157 +870,6 @@ function Quiz({ initial, run, go }) {
           )}
         </aside>
       </div>
-    </>
-  );
-}
-function LibraryPage({ admin, home, refresh, run }) {
-  const [edit, editing] = useState(null),
-    [filter, select] = useState("Todos");
-  async function submit(e) {
-    e.preventDefault();
-    const form = new FormData(e.currentTarget);
-    run(async () => {
-      if (home.admin) {
-        form.set("published", e.nativeEvent.submitter.value);
-        await api("posts", form);
-        editing(null);
-      } else await api("login", { password: form.get("password") });
-      await refresh();
-    });
-  }
-  if (admin && !home.admin)
-    return (
-      <form onSubmit={submit} className="box spaced login">
-        <h2>Administração</h2>
-        <label>
-          Senha de administrador
-          <input name="password" type="password" required />
-        </label>
-        <button className="primary">Entrar</button>
-      </form>
-    );
-  const posts = home.posts.filter(
-    (p) => (admin || p.published) && (filter === "Todos" || filter === p.kind),
-  );
-  return (
-    <>
-      <div className="heading">
-        <h1>{admin ? "Administração" : "Biblioteca"}</h1>
-        {admin && (
-          <div className="actions">
-            <button className="primary" onClick={() => editing({})}>
-              <Plus />
-              Criar conteúdo
-            </button>
-            <button
-              onClick={() =>
-                run(async () => {
-                  await api("logout", {});
-                  editing(null);
-                  await refresh();
-                })
-              }
-            >
-              Sair
-            </button>
-          </div>
-        )}
-      </div>
-      {admin && edit && (
-        <form className="box spaced" key={edit.id || "new"} onSubmit={submit}>
-          <input type="hidden" name="id" value={edit.id || ""} />
-          <label>
-            Categoria
-            <select name="kind" defaultValue={edit.kind}>
-              <option>Guia</option>
-              <option>Blog</option>
-              <option>Documento</option>
-            </select>
-          </label>
-          <label>
-            Título
-            <input required name="title" defaultValue={edit.title} />
-          </label>
-          <label>
-            Conteúdo
-            <textarea name="body" rows="8" defaultValue={edit.body} />
-          </label>
-          <label>
-            Anexo · até 20 MB {edit.filename}
-            <input
-              type="file"
-              name="file"
-              accept=".pdf,.doc,.docx,.txt,.md,.odt,.pptx"
-            />
-          </label>
-          <div className="actions">
-            <button className="primary" value="1">
-              Publicar
-            </button>
-            <button className="secondary" value="0">
-              Salvar rascunho
-            </button>
-            <button type="button" onClick={() => editing(null)}>
-              Cancelar
-            </button>
-          </div>
-        </form>
-      )}
-      <div className="actions">
-        {["Todos", "Guia", "Documento", "Blog"].map((f) => (
-          <button
-            key={f}
-            className={filter === f ? "primary" : "secondary"}
-            onClick={() => select(f)}
-          >
-            {f}
-          </button>
-        ))}
-      </div>
-      {!posts.length && <p>Nenhuma publicação nesta categoria.</p>}
-      {posts.map((p) => (
-        <details className="box spaced" key={p.id}>
-          <summary>
-            {p.title}{" "}
-            <small>
-              {p.kind} {p.published ? "" : "· Rascunho"}
-            </small>
-          </summary>
-          <article>{p.body}</article>
-          {p.filename && (
-            <a href={"/api/files/" + p.id}>
-              <Download />
-              {p.filename}
-            </a>
-          )}
-          {admin && (
-            <div className="actions">
-              <button
-                onClick={() => {
-                  editing(p);
-                  window.scrollTo(0, 0);
-                }}
-              >
-                <Pencil />
-                Editar
-              </button>
-              <button
-                onClick={() =>
-                  confirm("Excluir esta publicação?") &&
-                  run(async () => {
-                    await api("posts/" + p.id, undefined, "DELETE");
-                    editing(null);
-                    await refresh();
-                  })
-                }
-              >
-                <Trash2 />
-                Excluir
-              </button>
-            </div>
-          )}
-        </details>
-      ))}
     </>
   );
 }
