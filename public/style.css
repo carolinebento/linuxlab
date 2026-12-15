@@ -637,3 +637,48 @@ form,
   padding-block: 16px;
   min-height: 68px;
 }
+.submission,
+.discussion {
+  overflow-wrap: anywhere;
+}
+.submission .row {
+  justify-content: space-between;
+}
+.discussion,
+.review {
+  border-top: 1px solid var(--line);
+  padding-top: 18px;
+  margin-top: 18px;
+}
+.discussion h3 {
+  margin-bottom: 14px;
+}
+.discussion article {
+  margin: 5px 0 16px;
+}
+.submission .heading {
+  margin-top: 0;
+}
+.submission a {
+  justify-content: flex-start;
+}
+form [role="status"]:empty {
+  display: none;
+}
+@media (max-width: 1160px) {
+  .top:has(nav button:nth-child(6)) {
+    flex-wrap: wrap;
+    height: auto;
+    padding-top: 14px;
+  }
+  nav:has(button:nth-child(6)) {
+    order: 3;
+    overflow: auto;
+    width: 100%;
+    height: 54px;
+    gap: 24px;
+  }
+  nav button {
+    white-space: nowrap;
+  }
+}

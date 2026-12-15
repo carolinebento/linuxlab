@@ -55,3 +55,13 @@ No [Serverless](https://masterdaweb.com/serverless), escolha o repositório e a 
 5. Se a plataforma encaminhar o IP real por proxy, configure TRUST_PROXY com os endereços ou redes CIDR confiáveis informados pelo provedor. Sem isso, a limitação de tentativas considera o IP da conexão e pode ser compartilhada por usuários do mesmo proxy.
 
 O LinuxLab autentica alunos e administradores localmente. As sessões administrativas expiram em oito horas. O servidor limita as tentativas de login e cadastro por endereço IP. Para uso local com HTTP, deixe NODE_ENV sem definição.
+
+## Contribuições da comunidade
+
+Após entrar com uma conta de aluno, escolha **Contribuir**. Envie um artigo, guia, documento, livro ou outro material. Os anexos podem ter até 20 MB em PDF, DOC, DOCX, ODT, PPTX, TXT ou MD. Para comentar, abra um artigo do blog na Biblioteca. Acompanhe a decisão e a mensagem do administrador em **Meus envios**.
+
+Para questões, baixe o [modelo JSON](public/modelo-questoes.json). Envie até 50 questões por arquivo de até 1 MB. Cada conta pode ter até 50 itens pendentes. Use tópicos de 1 a 5 para Linux Essentials e de 101 a 110 para LPIC-1. Em `corretas`, use números a partir de 1. Para preenchimento, deixe `alternativas` vazio e liste em `corretas` os textos aceitos. Se algum item for inválido, o arquivo inteiro é recusado antes da gravação.
+
+Em **/admin → Contribuições pendentes**, abra cada envio, confira o conteúdo e os anexos e escolha **Aprovar e publicar** ou **Recusar**. Cada questão recebe uma decisão individual. Questões aprovadas entram na prática por tópico e nos sorteios da certificação correspondente. Para LPIC-1, selecione **Todos os bancos**. Os comentários usam um identificador público de participante. O e-mail fica disponível para a moderação.
+
+A aplicação cria a tabela de contribuições no SQLite durante a inicialização. Use o volume persistente existente e uma única instância.

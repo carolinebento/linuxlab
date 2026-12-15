@@ -1,3 +1,4 @@
+import { installContributions } from "./contributions.mjs";
 import { protect, installSecurity, production, cookie } from "./security.mjs";
 import express from "express";
 import multer from "multer";
@@ -148,6 +149,12 @@ app.get("/api/home", (req, res) => {
       "SELECT id,title,kind,body,published,filename FROM posts WHERE published=1 ORDER BY id DESC",
     )
     .all();
+  const comments = db
+    .prepare(
+      `SELECT c.id,c.parent,c.body,c.created,c.author FROM contributions c
+  JOIN posts p ON p.id=c.parent WHERE c.status='Aprovado' AND p.kind='Blog' AND p.published=1 ORDER BY c.id`,
+    )
+    .all();
   const plan = JSON.parse(
     db.prepare("SELECT items FROM plans WHERE owner=?").get(req.owner)?.items ||
       "[]",
@@ -155,10 +162,20 @@ app.get("/api/home", (req, res) => {
   res.json({
     email: req.user?.email,
     history,
-    posts,
+    posts: posts.map((p) =>
+      p.kind === "Blog"
+        ? { ...p, comments: comments.filter((c) => c.parent === p.id) }
+        : p,
+    ),
     plan,
     objectives,
-    counts: [...questions, ...essentials].reduce((acc, q) => {
+    studyCounts: questions
+      .filter((q) => q.source !== "LCNSQR")
+      .reduce((acc, q) => {
+        acc[q.topic] = (acc[q.topic] || 0) + 1;
+        return acc;
+      }, {}),
+    counts: [...byId.values()].reduce((acc, q) => {
       acc[q.topic] = (acc[q.topic] || 0) + 1;
       return acc;
     }, {}),
@@ -179,11 +196,11 @@ app.post("/api/plan", (req, res) => {
 });
 app.post("/api/attempts", (req, res) => {
   const { exam, topic, bank } = req.body;
-  const pool = questions.filter((q) =>
+  const pool = [...byId.values()].filter((q) =>
     bank === "site"
       ? q.source === "LCNSQR"
       : bank === "study"
-        ? q.source !== "LCNSQR"
+        ? q.source !== "LCNSQR" && q.source !== "Comunidade"
         : true,
   );
   const weights = {};
@@ -194,7 +211,7 @@ app.post("/api/attempts", (req, res) => {
   const isEssentials = exam === "010-160" || [1, 2, 3, 4, 5].includes(topic);
   const selected = isEssentials
     ? [1, 2, 3, 4, 5].flatMap((t) => {
-        const group = essentials.filter((q) => q.topic === t);
+        const group = [...byId.values()].filter((q) => q.topic === t);
         if (topic) return topic === t ? group : [];
         return shuffle(group).slice(0, [7, 9, 9, 8, 7][t - 1]);
       })
@@ -349,6 +366,7 @@ function validAttachment(file) {
 const upload = multer({
   limits: { fileSize: 20 * 1024 * 1024, files: 1, fields: 6 },
 });
+installContributions(app, db, upload, validAttachment, byId);
 app.post("/api/admin/posts", upload.single("file"), (req, res) => {
   const { id, title, body, kind, published } = req.body;
   if (req.file && !validAttachment(req.file))
@@ -359,7 +377,7 @@ app.post("/api/admin/posts", upload.single("file"), (req, res) => {
     : old?.filename;
   if (
     !title?.trim() ||
-    !["Guia", "Blog", "Documento"].includes(kind) ||
+    !["Guia", "Blog", "Documento", "Livro", "Outro"].includes(kind) ||
     (!body?.trim() && !filename) ||
     (filename && !/\.(pdf|docx?|txt|md|odt|pptx)$/i.test(filename))
   )
