@@ -22,7 +22,7 @@ COPY --from=build --chown=1000:1000 /data /data
 WORKDIR /app
 COPY --from=build /app/node_modules ./node_modules
 COPY --from=build /app/public ./public
-COPY --chmod=0444 server.mjs security.mjs accounts.mjs admin.html questions.json essentials.json objectives.json ./
+COPY --chmod=0444 server.mjs security.mjs accounts.mjs contributions.mjs admin.html questions.json essentials.json objectives.json ./
 COPY --from=runtime /usr/local/bin/node /usr/local/bin/node
 ENV NODE_ENV=production HOST=0.0.0.0 PORT=3000 DATA_DIR=/data
 USER 1000:1000

@@ -1,3 +1,4 @@
+import { ReviewQueue } from "./contributions.jsx";
 import React, { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { Terminal, Plus, Pencil, Trash2 } from "lucide-react";
@@ -111,6 +112,7 @@ function Editor({ home, edit, editing, pending, refresh, run }) {
           </div>
         }
       </div>
+      <ReviewQueue {...{ refresh, run, pending }} />
       {edit && (
         <form className="box spaced" key={edit.id || "new"} onSubmit={submit}>
           <input type="hidden" name="id" value={edit.id || ""} />
@@ -120,6 +122,8 @@ function Editor({ home, edit, editing, pending, refresh, run }) {
               <option>Guia</option>
               <option>Blog</option>
               <option>Documento</option>
+              <option>Livro</option>
+              <option>Outro</option>
             </select>
           </label>
           <label>

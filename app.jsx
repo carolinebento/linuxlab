@@ -1,3 +1,4 @@
+import { Contribute, Discussion } from "./contributions.jsx";
 import { Publications } from "./publications.jsx";
 import { api } from "./api.js";
 import React, { useState, useEffect, useRef } from "react";
@@ -403,7 +404,9 @@ function App() {
                     ? home.counts[topic]
                     : bank === "site"
                       ? 10
-                      : home.counts[101 + i] - (bank === "study" ? 10 : 0)}{" "}
+                      : bank === "study"
+                        ? home.studyCounts[topic]
+                        : home.counts[topic]}{" "}
                   questões
                 </small>
                 <ChevronRight />
@@ -425,7 +428,7 @@ function App() {
             LinuxLab
           </button>
           <nav>
-            {pages.map((p) => (
+            {(home.email ? [...pages, "Contribuir"] : pages).map((p) => (
               <button
                 className={p === page ? "selected" : ""}
                 key={p}
@@ -638,7 +641,15 @@ function App() {
         {page === "Tentativa" && (
           <Quiz key={attempt.id} initial={attempt} run={run} go={go} />
         )}
-        {page === "Biblioteca" && <Publications posts={home.posts} />}
+        {page === "Contribuir" && home.email && <Contribute />}
+        {page === "Biblioteca" && (
+          <Publications
+            posts={home.posts}
+            discussion={(post) => (
+              <Discussion post={post} loggedIn={!!home.email} go={go} />
+            )}
+          />
+        )}
       </main>
     </>
   );

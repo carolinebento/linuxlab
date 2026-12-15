@@ -3,6 +3,7 @@ import { Download } from "lucide-react";
 export function Publications({
   posts: all,
   actions,
+  discussion,
   fileBase = "/api/files/",
 }) {
   const [filter, select] = useState("Todos");
@@ -11,7 +12,7 @@ export function Publications({
     <>
       {!actions && <h1>Biblioteca</h1>}
       <div className="actions">
-        {["Todos", "Guia", "Documento", "Blog"].map((f) => (
+        {["Todos", "Guia", "Documento", "Livro", "Blog", "Outro"].map((f) => (
           <button
             key={f}
             className={filter === f ? "primary" : "secondary"}
@@ -37,6 +38,7 @@ export function Publications({
               {p.filename}
             </a>
           )}
+          {p.kind === "Blog" && discussion?.(p)}
           {actions?.(p)}
         </details>
       ))}

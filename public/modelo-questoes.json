@@ -1,0 +1,25 @@
+{
+  "questoes": [
+    {
+      "topico": 103,
+      "enunciado": "Qual comando informa o diretório de trabalho atual?",
+      "alternativas": ["pwd", "cd", "ls", "cat"],
+      "corretas": [1],
+      "explicacao": "pwd exibe o caminho do diretório atual."
+    },
+    {
+      "topico": 3,
+      "enunciado": "Quais comandos podem exibir linhas de um arquivo? Escolha duas opções.",
+      "alternativas": ["head", "mkdir", "tail", "rmdir"],
+      "corretas": [1, 3],
+      "explicacao": "head mostra as primeiras linhas e tail mostra as últimas."
+    },
+    {
+      "topico": 109,
+      "enunciado": "Qual arquivo associa nomes de hosts a endereços locais? Digite o caminho completo.",
+      "alternativas": [],
+      "corretas": ["/etc/hosts"],
+      "explicacao": "O resolvedor pode consultar os mapeamentos em /etc/hosts."
+    }
+  ]
+}
