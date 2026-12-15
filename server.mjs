@@ -4,7 +4,7 @@ import express from "express";
 import multer from "multer";
 import PDFDocument from "pdfkit";
 import { DatabaseSync } from "node:sqlite";
-import { randomBytes, randomInt } from "node:crypto";
+import { createHash, randomBytes, randomInt } from "node:crypto";
 import fs from "node:fs";
 
 import { installAccounts } from "./accounts.mjs";
@@ -58,10 +58,28 @@ if (db.prepare("PRAGMA user_version").get().user_version === 0) {
 }
 const token = () => randomBytes(32).toString("hex");
 protect(app);
+
+// A CDN pode manter o JS e o CSS em cache entre deploys.
+function versionedPage(file) {
+  return fs
+    .readFileSync(file, "utf8")
+    .replace(/\/(?:app\.js|admin\.js|style\.css)"/g, (match) => {
+      const path = match.slice(0, -1);
+      const hash = createHash("sha256")
+        .update(fs.readFileSync("public" + path))
+        .digest("hex");
+      return path + "?v=" + hash.slice(0, 16) + '"';
+    });
+}
+const indexPage = versionedPage("public/index.html");
+const adminPage = versionedPage("admin.html");
+app.get(["/", "/index.html"], (req, res) =>
+  res.set("Cache-Control", "no-store").send(indexPage),
+);
 app.get("/admin", (req, res) =>
   res
     .set({ "Cache-Control": "no-store", "X-Robots-Tag": "noindex, nofollow" })
-    .sendFile("admin.html", { root: process.cwd() }),
+    .send(adminPage),
 );
 app.use(express.static("public"), express.json({ limit: "256kb" }));
 app.use("/api", (req, res, next) => {

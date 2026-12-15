@@ -162,18 +162,23 @@ function Account({ home, run, refresh, go }) {
       <section className="box spaced login">
         <h2>Minha conta</h2>
         <p>{home.email}</p>
-        <button
-          className="secondary"
-          onClick={() =>
-            run(async () => {
-              await api("account/logout", {});
-              await refresh();
-              go("Início");
-            })
-          }
-        >
-          Sair da conta
-        </button>
+        <div className="actions">
+          <button className="primary" onClick={() => go("Contribuir")}>
+            Contribuir
+          </button>
+          <button
+            className="secondary"
+            onClick={() =>
+              run(async () => {
+                await api("account/logout", {});
+                await refresh();
+                go("Início");
+              })
+            }
+          >
+            Sair da conta
+          </button>
+        </div>
       </section>
     );
   return (
