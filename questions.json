@@ -1,0 +1,4402 @@
+[
+  {
+    "id": "2",
+    "topic": 101,
+    "prompt": "Qual dos comandos a seguir lista os módulos do kernel atualmente carregados pelo sistema?",
+    "options": [
+      "insmod",
+      "lsmod",
+      "modprobe -l",
+      "cat /etc/modprobe.conf",
+      "depmod -m"
+    ],
+    "key": [
+      1
+    ],
+    "source": "LCNSQR",
+    "explanation": "A lista de módulos ativos vem de /proc/modules."
+  },
+  {
+    "id": "28",
+    "topic": 101,
+    "prompt": "Qual dos comandos a seguir carrega um módulo do kernel e automaticamente carrega demais módulos que sejam necessários para seu funcionamento?",
+    "options": [
+      "modprobe",
+      "apt",
+      "modload",
+      "insmod",
+      "rpm"
+    ],
+    "key": [
+      0
+    ],
+    "source": "LCNSQR",
+    "explanation": "O modprobe resolve dependências antes de inserir o módulo."
+  },
+  {
+    "id": "3",
+    "topic": 101,
+    "prompt": "Considere o seguinte texto exibido num terminal:\n\n\nBus 001 Device 004: ID 093a:2521 Pixart Imaging, Inc. Optical Mouse\nBus 001 Device 006: ID 1131:1001 Integrated System Solution Corp. KY-BT100 Bluetooth Adapter\nBus 001 Device 005: ID 046d:c31c Logitech, Inc. Keyboard K120\nBus 001 Device 002: ID 0424:2514 Standard Microsystems Corp. USB 2.0 Hub\nBus 001 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub\nQual das alternativas a seguir produz uma saída como essa?",
+    "options": [
+      "Exibir o conteúdo do arquivo /proc/devices",
+      "Listar o conteúdo do diretório /sys/bus/usb/devices/",
+      "Exibir o conteúdo do arquivo /proc/usb",
+      "Executar o comando lspci",
+      "Executar o comando lsusb"
+    ],
+    "key": [
+      4
+    ],
+    "source": "LCNSQR",
+    "explanation": "A saída agrupa dispositivos USB por barramento e número."
+  },
+  {
+    "id": "32",
+    "topic": 101,
+    "prompt": "Considere o seguinte texto exibido num terminal:\n\n\n01:00.0 VGA compatible controller: NVIDIA Corporation GM107 [GeForce GTX 750 Ti] (rev a2)\nQual das alternativas a seguir produz uma saída como essa?",
+    "options": [
+      "Exibir o conteúdo do arquivo /proc/pci/01.00.0",
+      "Executar o comando lspci VGA*",
+      "Executar o comando lspci -v 01:00.0",
+      "Executar o comando lspci -s 01:00.0",
+      "Exibir o conteúdo do arquivo /sys/bus/pci/01:00.0"
+    ],
+    "key": [
+      3
+    ],
+    "source": "LCNSQR",
+    "explanation": "A opção -s seleciona o endereço PCI solicitado."
+  },
+  {
+    "id": "4",
+    "topic": 101,
+    "prompt": "Qual é o comando usado para verificar o nível de execução atual em um sistema que utiliza o SysVinit? (Escreva somente o comando, sem opções ou parâmetros.)",
+    "options": [],
+    "key": [
+      "runlevel"
+    ],
+    "source": "LCNSQR",
+    "explanation": "O runlevel exibe o nível anterior e o atual."
+  },
+  {
+    "id": "27",
+    "topic": 101,
+    "prompt": "Qual é o arquivo que pode ser consultado para verificar quais opções foram passadas para o kernel pelo carregador de boot? (Escreva o caminho completo para o arquivo.)",
+    "options": [],
+    "key": [
+      "/proc/cmdline"
+    ],
+    "source": "LCNSQR",
+    "explanation": "O kernel expõe a linha de boot nesse arquivo virtual."
+  },
+  {
+    "id": "5",
+    "topic": 101,
+    "prompt": "Qual linha dentro do arquivo /etc/inittab que define o nível de execução 3 como padrão do sistema?",
+    "options": [
+      "id:telinit:3:",
+      "id:initdefault:3:",
+      "id:3:init:",
+      "id:default:3:",
+      "id:3:initdefault:"
+    ],
+    "key": [
+      4
+    ],
+    "source": "LCNSQR",
+    "explanation": "No inittab o segundo campo indica o nível e initdefault define o padrão."
+  },
+  {
+    "id": "33",
+    "topic": 101,
+    "prompt": "Qual é o nível de execução que corresponde ao desligamento do sistema no init SysV?",
+    "options": [
+      "6",
+      "1",
+      "0",
+      "3",
+      "5"
+    ],
+    "key": [
+      2
+    ],
+    "source": "LCNSQR",
+    "explanation": "O nível 0 corresponde à parada e o 6 à reinicialização."
+  },
+  {
+    "id": "35",
+    "topic": 101,
+    "prompt": "Qual é o subcomando do comando systemctl que define o alvo de boot padrão do  systemd?",
+    "options": [
+      "set-initdefault",
+      "set-default",
+      "set-boot-target",
+      "set-default-runlevel",
+      "set-target"
+    ],
+    "key": [
+      1
+    ],
+    "source": "LCNSQR",
+    "explanation": "set-default altera o destino associado ao próximo boot."
+  },
+  {
+    "id": "34",
+    "topic": 101,
+    "prompt": "Quais das alternativas a seguir são comandos que podem ser utilizados para desligar o sistema? (Escolha três respostas corretas.)",
+    "options": [
+      "systemctl",
+      "telinit",
+      "runlevel",
+      "sysctl",
+      "shutdown"
+    ],
+    "key": [
+      0,
+      1,
+      4
+    ],
+    "source": "LCNSQR",
+    "explanation": "Os três podem solicitar a parada por meio do sistema de inicialização."
+  },
+  {
+    "id": "36",
+    "topic": 102,
+    "prompt": "Qual dos comandos a seguir pode ser utilizado para listar as partições do dispositivo /dev/sda?",
+    "options": [
+      "fdisk -p /dev/sda",
+      "cat /dev/sda",
+      "fdisk -l /dev/sda",
+      "ls /dev/sda",
+      "cat /proc/partitions/sda"
+    ],
+    "key": [
+      2
+    ],
+    "source": "LCNSQR",
+    "explanation": "A opção -l lista a tabela de partições do disco indicado."
+  },
+  {
+    "id": "41",
+    "topic": 102,
+    "prompt": "Um novo repositório de software foi incluído num sistema que utiliza o gerenciador de pacotes do Debian. Qual das alternativas a seguir deve ser realizada para que os pacotes desse repositório estejam disponíveis para instalação no sistema local?",
+    "options": [
+      "Executar o comando apt-get refresh",
+      "Executar o comando apt-get update",
+      "Executar o comando apt-get repo-update",
+      "Executar o comando apt-get dist-upgrade",
+      "Executar o comando apt-get upgrade"
+    ],
+    "key": [
+      1
+    ],
+    "source": "LCNSQR",
+    "explanation": "update sincroniza os índices dos repositórios."
+  },
+  {
+    "id": "39",
+    "topic": 102,
+    "prompt": "Qual é o comando utilizado para exibir as bibliotecas compartilhadas que um programa necessita? (Escreva somente o comando, sem opções ou parâmetros.)",
+    "options": [],
+    "key": [
+      "ldd"
+    ],
+    "source": "LCNSQR",
+    "explanation": "ldd resolve as dependências dinâmicas do executável."
+  },
+  {
+    "id": "40",
+    "topic": 102,
+    "prompt": "Qual é a variável de ambiente do shell utilizada pelo ld.so para localizar bibliotecas compartilhadas carregadas dinamicamente? (Escreva somente o nome da variável.)",
+    "options": [],
+    "key": [
+      "LD_LIBRARY_PATH"
+    ],
+    "source": "LCNSQR",
+    "explanation": "O carregador consulta essa variável para procurar bibliotecas."
+  },
+  {
+    "id": "37",
+    "topic": 102,
+    "prompt": "Qual é o código hexadecimal que identifica uma partição Linux Swap em um disco particionado no padrão MBR?",
+    "options": [
+      "00",
+      "82",
+      "81",
+      "8e",
+      "83"
+    ],
+    "key": [
+      1
+    ],
+    "source": "LCNSQR",
+    "explanation": "82 é o código hexadecimal tradicional de swap Linux no MBR."
+  },
+  {
+    "id": "42",
+    "topic": 102,
+    "prompt": "Qual é a opção do comando dpkg que mostra qual pacote instalou um arquivo indicado?",
+    "options": [
+      "-L",
+      "--contents",
+      "--file",
+      "--search",
+      "-S"
+    ],
+    "key": [
+      4
+    ],
+    "source": "LCNSQR",
+    "explanation": "-S pesquisa o pacote responsável por um caminho."
+  },
+  {
+    "id": "44",
+    "topic": 102,
+    "prompt": "Qual é o primeiro programa que é executado pelo kernel num sistema que utiliza o padrão SysV?",
+    "options": [
+      "/boot/grub",
+      "/boot/initramfs",
+      "/etc/inittab",
+      "/sbin/init",
+      "/sbin/systemd"
+    ],
+    "key": [
+      3
+    ],
+    "source": "LCNSQR",
+    "explanation": "O init tradicional é executado como primeiro processo do espaço de usuário."
+  },
+  {
+    "id": "38",
+    "topic": 102,
+    "prompt": "Quais das alternativas a seguir são diretórios na partição raiz que podem ser pontos de montagem para partições em outros dispositivos? (Escolha três respostas corretas.)",
+    "options": [
+      "/opt",
+      "/sbin",
+      "/home",
+      "/etc",
+      "/var"
+    ],
+    "key": [
+      0,
+      2,
+      4
+    ],
+    "source": "LCNSQR",
+    "explanation": "Essas árvores podem ter volumes próprios sem separar a configuração essencial da raiz."
+  },
+  {
+    "id": "43",
+    "topic": 102,
+    "prompt": "Quais das alternativas a seguir são comandos que podem ser utilizados para instalar novos programas num sistema que utiliza o gerenciamento de pacotes Red Hat? (Escolha três respostas corretas.)",
+    "options": [
+      "apt-get",
+      "yum",
+      "dnf",
+      "zypper",
+      "dpkg"
+    ],
+    "key": [
+      1,
+      2,
+      3
+    ],
+    "source": "LCNSQR",
+    "explanation": "São gerenciadores usados no ecossistema RPM, incluindo SUSE."
+  },
+  {
+    "id": "45",
+    "topic": 102,
+    "prompt": "Quais das alternativas a seguir são informações corretas a respeito do KVM? (Escolha duas respostas corretas.)",
+    "options": [
+      "Como o D-BUS, O KVM é um sistema de comunicação entre processos (IPC).",
+      "O KVM é um sistema de acesso remoto, como o VNC.",
+      "O KVM permite escolher qual sistema operacional será carregado assim que a máquina é ligada.",
+      "O KVM simula um ambiente de hardware para executar um sistema virtualizado",
+      "Diferente do LXC, no KVM o kernel do hospedeiro não controla os processos do convidado."
+    ],
+    "key": [
+      3,
+      4
+    ],
+    "source": "LCNSQR",
+    "explanation": "Uma VM executa seu próprio kernel sobre dispositivos virtualizados."
+  },
+  {
+    "id": "46",
+    "topic": 103,
+    "prompt": "Qual dos comandos a seguir é uma maneira correta de atribuir o conteúdo Linux Professional Institute à variável LPI no shell Bash?",
+    "options": [
+      "LPI=\"Linux Professional Institute\"",
+      "LPI=Linux Professional Institute",
+      "$LPI=Linux Professional Institute",
+      "$LPI=\"Linux Professional Institute\"",
+      "LPI"
+    ],
+    "key": [
+      0
+    ],
+    "source": "LCNSQR",
+    "explanation": "A atribuição não admite espaços junto ao igual e as aspas preservam as palavras."
+  },
+  {
+    "id": "49",
+    "topic": 103,
+    "prompt": "Qual dos comandos a seguir exibe continuamente o final do arquivo /var/log/httpd/access_log conforme novos conteúdos são acrescentados a ele?",
+    "options": [
+      "tail -d /var/log/httpd/access_log",
+      "tail -n /var/log/httpd/access_log",
+      "tail -f /var/log/httpd/access_log",
+      "tail -e /var/log/httpd/access_log",
+      "tail -c /var/log/httpd/access_log"
+    ],
+    "key": [
+      2
+    ],
+    "source": "LCNSQR",
+    "explanation": "-f continua lendo as linhas acrescentadas ao arquivo."
+  },
+  {
+    "id": "52",
+    "topic": 103,
+    "prompt": "Qual dos comandos a seguir direciona a saída padrão do comando zcat access_log.gz para a entrada padrão do comando grep -i denied?",
+    "options": [
+      "zcat access_log.gz || grep -i denied",
+      "zcat access_log.gz 1| grep -i denied",
+      "zcat access_log.gz > grep -i denied",
+      "zcat access_log.gz | grep -i denied",
+      "zcat access_log.gz >> grep -i denied"
+    ],
+    "key": [
+      3
+    ],
+    "source": "LCNSQR",
+    "explanation": "zcat descompacta na saída padrão e grep -i ignora diferenças de caixa."
+  },
+  {
+    "id": "48",
+    "topic": 103,
+    "prompt": "Um usuário com acesso de root deseja reiniciar o sistema após uma atualização bem sucedida realizada com o comando apt-get dist-upgrade -y.Qual das alternativas a seguir cumpre adequadamente essa tarefa?",
+    "options": [
+      "Executar o comando apt-get dist-upgrade -y || systemctl reboot",
+      "Executar o comando if [ `apt-get dist-upgrade -y` -eq 0  ]; then systemctl reboot; fi",
+      "Executar o comando apt-get dist-upgrade -y && systemctl reboot",
+      "Executar o comando apt-get dist-upgrade -y & systemctl reboot",
+      "Executar o comando apt-get dist-upgrade -y ; systemctl reboot"
+    ],
+    "key": [
+      2
+    ],
+    "source": "LCNSQR",
+    "explanation": "O operador && condiciona a reinicialização ao sucesso da atualização."
+  },
+  {
+    "id": "50",
+    "topic": 103,
+    "prompt": "Qual é o comando que redireciona o conteúdo recebido na entrada padrão para a saída padrão e ao mesmo tempo salva o conteúdo num arquivo indicado? (Escreva somente o comando, sem opções ou parâmetros.)",
+    "options": [],
+    "key": [
+      "tee"
+    ],
+    "source": "LCNSQR",
+    "explanation": "tee copia o fluxo para a saída padrão e para o arquivo."
+  },
+  {
+    "id": "51",
+    "topic": 103,
+    "prompt": "Qual é a opção do comando tar que indica a utilização da compactação com bzip2?",
+    "options": [
+      "-z",
+      "-bz",
+      "-J",
+      "-j",
+      "-Z"
+    ],
+    "key": [
+      3
+    ],
+    "source": "LCNSQR",
+    "explanation": "A opção -j do tar seleciona bzip2."
+  },
+  {
+    "id": "6",
+    "topic": 103,
+    "prompt": "Qual das alternativas a seguir descreve a finalidade do comando paste?",
+    "options": [
+      "Enviar um texto para outro usuário",
+      "Exibir o histórico de comandos",
+      "Exibir o conteúdo de dois arquivos lado a lado",
+      "Juntar dois ou mais arquivos",
+      "Colar o conteúdo da área de transferência"
+    ],
+    "key": [
+      2
+    ],
+    "source": "LCNSQR",
+    "explanation": "paste combina as linhas correspondentes dos arquivos."
+  },
+  {
+    "id": "26",
+    "topic": 103,
+    "prompt": "Qual das alternativas a seguir descreve a finalidade do comando tac?",
+    "options": [
+      "Enviar um texto para outro usuário",
+      "Exibir o conteúdo de um arquivo sem tabulações",
+      "Receber um arquivo via rede",
+      "Exibir o conteúdo de um arquivo na ordem inversa",
+      "Exibir o conteúdo de um arquivo"
+    ],
+    "key": [
+      3
+    ],
+    "source": "LCNSQR",
+    "explanation": "tac começa pela última linha e termina pela primeira."
+  },
+  {
+    "id": "47",
+    "topic": 103,
+    "prompt": "Qual das alternativas a seguir descreve o escopo de uma variável exportada no Bash?",
+    "options": [
+      "Uma variável exportada pode ser acessada numa sessão remota do Bash.",
+      "Uma variável exportada é salva em ~/.bash_history e fica disponível mesmo depois do usuário sair da sessão do Bash.",
+      "Uma variável exportada é acessível em novas sessões não interativas criadas a partir da sessão atual do Bash.",
+      "Uma variável exportada é acessível por todas as sessões ativas do Bash.",
+      "Uma variável exportada fica disponível para outros usuários do mesmo grupo do usuário que a exportou."
+    ],
+    "key": [
+      2
+    ],
+    "source": "LCNSQR",
+    "explanation": "A exportação inclui a variável no ambiente dos processos filhos."
+  },
+  {
+    "id": "7",
+    "topic": 103,
+    "prompt": "Quais das alternativas a seguir são comandos que podem alterar a prioridade de um processo em execução? (Escolha duas respostas corretas.)",
+    "options": [
+      "ps",
+      "nice",
+      "ulimit",
+      "top",
+      "renice"
+    ],
+    "key": [
+      3,
+      4
+    ],
+    "source": "LCNSQR",
+    "explanation": "top permite ajustar prioridades interativamente e renice altera processos existentes."
+  },
+  {
+    "id": "57",
+    "topic": 104,
+    "prompt": "Qual dos comandos a seguir mostra o espaço livre num sistema de arquivos?",
+    "options": [
+      "du",
+      "df",
+      "ls -f",
+      "free",
+      "lsblk"
+    ],
+    "key": [
+      1
+    ],
+    "source": "LCNSQR",
+    "explanation": "df relata a ocupação por sistema de arquivos."
+  },
+  {
+    "id": "61",
+    "topic": 104,
+    "prompt": "Um usuário do sistema verificou que alguns dos links simbólicos em seu diretório pessoal deixaram de funcionar.Qual das alternativas a seguir foi uma possível causa desse problema?",
+    "options": [
+      "O nome do link simbólico foi alterado.",
+      "O link simbólico foi criado tendo um diretório como alvo.",
+      "O alvo do link simbólico foi movido para outra localização.",
+      "O conteúdo do alvo do link simbólico foi alterado.",
+      "O link simbólico foi criado com um alvo que está num sistema de arquivos diferente."
+    ],
+    "key": [
+      2
+    ],
+    "source": "LCNSQR",
+    "explanation": "Links simbólicos guardam caminhos que podem deixar de existir."
+  },
+  {
+    "id": "62",
+    "topic": 104,
+    "prompt": "Considere o seguinte texto exibido num terminal:\n\n\nbash é /usr/bin/bash\nQual das alternativas a seguir produz uma saída como essa?",
+    "options": [
+      "Executar o comando which bash",
+      "Executar o comando whatis bash",
+      "Executar o comando type bash",
+      "Executar o comando ls -i /usr/bin/bash",
+      "Executar o comando file /usr/bin/bash"
+    ],
+    "key": [
+      2
+    ],
+    "source": "LCNSQR",
+    "explanation": "type identifica como o shell resolve um nome."
+  },
+  {
+    "id": "54",
+    "topic": 104,
+    "prompt": "Qual é o comando que converte um sistema de arquivos ext2 em /dev/sdx1 para ext3 sem perda de dados? (Escreva o comando completo, incluindo as opções e parâmetros.)",
+    "options": [],
+    "key": [
+      "tune2fs -j /dev/sdx1"
+    ],
+    "source": "LCNSQR",
+    "explanation": "O diário adicionado por -j é a diferença essencial entre ext2 e ext3."
+  },
+  {
+    "id": "55",
+    "topic": 104,
+    "prompt": "Qual é o comando que ativa uma área de memória swap em um dispositivo já formatado para esse fim? (Escreva somente o comando, sem opções ou parâmetros.)",
+    "options": [],
+    "key": [
+      "swapon"
+    ],
+    "source": "LCNSQR",
+    "explanation": "swapon ativa uma área de troca previamente preparada."
+  },
+  {
+    "id": "53",
+    "topic": 104,
+    "prompt": "Qual é o comando interno do fdisk que cria uma nova partição no disco atual?",
+    "options": [
+      "c",
+      "n",
+      "a",
+      "p",
+      "w"
+    ],
+    "key": [
+      1
+    ],
+    "source": "LCNSQR",
+    "explanation": "No menu interativo do fdisk, n inicia a criação de uma partição."
+  },
+  {
+    "id": "60",
+    "topic": 104,
+    "prompt": "Qual será a permissão padrão que será utilizada para novos arquivos caso o valor da máscara umask esteja definido em 0002?",
+    "options": [
+      "u=rw,g=r,o=r",
+      "u=rwx,g=rwx,o=r",
+      "u=rwx,g=rwx,o=rx",
+      "u=rw,g=rw,o=r",
+      "u=r,g=r,o=r"
+    ],
+    "key": [
+      3
+    ],
+    "source": "LCNSQR",
+    "explanation": "O modo concede leitura e escrita a dono e grupo, e leitura aos demais."
+  },
+  {
+    "id": "58",
+    "topic": 104,
+    "prompt": "Qual das alternativas a seguir descreve o propósito do terceiro campo em uma linha do arquivo /etc/fstab?",
+    "options": [
+      "Indicar as opções de checagem do sistema de arquivos.",
+      "Indicar as opções de montagem.",
+      "Indicar a prioridade de montagem.",
+      "Indicar o sistema de arquivos da partição.",
+      "Indicar o ponto de montagem."
+    ],
+    "key": [
+      3
+    ],
+    "source": "LCNSQR",
+    "explanation": "O terceiro campo do fstab descreve o tipo de sistema de arquivos."
+  },
+  {
+    "id": "59",
+    "topic": 104,
+    "prompt": "Qual das alternativas a seguir descreve a finalidade do comando chgrp?",
+    "options": [
+      "Alterar o grupo do usuário atual.",
+      "Alterar o grupo dono de um arquivo ou diretório.",
+      "Alterar o nome de um grupo de usuários.",
+      "Alterar as propriedades de um grupo de usuários.",
+      "Alterar o shell padrão para um grupo de usuários."
+    ],
+    "key": [
+      1
+    ],
+    "source": "LCNSQR",
+    "explanation": "chgrp troca o grupo associado ao inode."
+  },
+  {
+    "id": "56",
+    "topic": 104,
+    "prompt": "Quais das alternativas a seguir são comandos que verificam a integridade de sistemas de arquivos no Linux ? (Escolha três respostas corretas.)",
+    "options": [
+      "e2fsck",
+      "fdisk",
+      "fsck",
+      "scandisk",
+      "fsck.msdos"
+    ],
+    "key": [
+      0,
+      2,
+      4
+    ],
+    "source": "LCNSQR",
+    "explanation": "fsck coordena verificadores específicos para cada sistema de arquivos."
+  },
+  {
+    "id": "69",
+    "topic": 105,
+    "prompt": "Considere a seguinte sequência de comandos do Bash a ser executada:\n\nif [ -z \"$ANS\" ]; then unset ANS; fi\nQual das alternativas a seguir provocará a execução do comando unset ANS?",
+    "options": [
+      "Atribuir um valor não vazio para a variável ANS.",
+      "Atribuir o valor \"z\" para a variável ANS.",
+      "Apagar o arquivo indicado na variável ANS.",
+      "Atribuir um valor vazio para a variável ANS.",
+      "Atribuir um valor maior que zero para a variável ANS."
+    ],
+    "key": [
+      3
+    ],
+    "source": "LCNSQR",
+    "explanation": "A atribuição sem conteúdo produz uma variável definida com valor vazio."
+  },
+  {
+    "id": "63",
+    "topic": 105,
+    "prompt": "Qual é o arquivo de configuração do Bash que contém os comandos executados para todos os usuários do sistema no início das sessões interativas?",
+    "options": [
+      "/etc/profile",
+      "/etc/nologin",
+      "/etc/motd",
+      "/etc/login.defs",
+      "/etc/rc.local"
+    ],
+    "key": [
+      0
+    ],
+    "source": "LCNSQR",
+    "explanation": "O perfil global é carregado por shells de login compatíveis."
+  },
+  {
+    "id": "64",
+    "topic": 105,
+    "prompt": "Qual é o arquivo de configuração do Bash que contém os comandos executados no início das sessões interativas de um usuário específico?",
+    "options": [
+      "~/.login.defs",
+      "~/.config",
+      "/etc/$USER/profile",
+      "~/.bash_profile",
+      "~/.profile_bash"
+    ],
+    "key": [
+      3
+    ],
+    "source": "LCNSQR",
+    "explanation": "O Bash procura esse perfil pessoal antes de .bash_login e .profile."
+  },
+  {
+    "id": "66",
+    "topic": 105,
+    "prompt": "Qual é a linha no início de um arquivo de script que define o programa /usr/bin/bash como o interpretador do script?",
+    "options": [
+      "#!/usr/bin/bash",
+      "#/usr/bin/bash",
+      "/usr/bin/bash",
+      "export SHELL=/usr/bin/bash",
+      "export SHELL=/usr/bin/bash"
+    ],
+    "key": [
+      0
+    ],
+    "source": "LCNSQR",
+    "explanation": "A primeira linha com #! seleciona o interpretador pelo caminho."
+  },
+  {
+    "id": "68",
+    "topic": 105,
+    "prompt": "Qual é o termo que fecha uma estrutura de teste if no Bash?",
+    "options": [
+      "done",
+      "then",
+      "end",
+      "fi",
+      "EOF"
+    ],
+    "key": [
+      3
+    ],
+    "source": "LCNSQR",
+    "explanation": "fi fecha o bloco iniciado por if."
+  },
+  {
+    "id": "70",
+    "topic": 105,
+    "prompt": "Qual é o termo que fecha uma estrutura case no Bash?",
+    "options": [
+      "done",
+      "esac",
+      "then",
+      "end",
+      "fi"
+    ],
+    "key": [
+      1
+    ],
+    "source": "LCNSQR",
+    "explanation": "esac encerra a construção case."
+  },
+  {
+    "id": "65",
+    "topic": 105,
+    "prompt": "Qual das alternativas a seguir descreve a consequência de executar o comando alias delete=\"rm -i\"?",
+    "options": [
+      "A variável delete vai armazenar o nome do arquivo excluído.",
+      "O comando rm não poderá apagar arquivos de sistema.",
+      "O comando rm -i será substituído pelo comando delete.",
+      "O comando rm -i será invocado ao executar delete.",
+      "O comando rm sempre exigirá confirmação de exclusão."
+    ],
+    "key": [
+      3
+    ],
+    "source": "LCNSQR",
+    "explanation": "O alias expande o nome para rm com confirmação interativa."
+  },
+  {
+    "id": "67",
+    "topic": 105,
+    "prompt": "Qual das alternativas a seguir descreve a finalidade da variável $! no Bash?",
+    "options": [
+      "Definir um limitador de campos padrão.",
+      "Disponibilizar o número ID do último processo colocado em segundo plano.",
+      "Disponibilizar todas as opções fornecidas como parâmetros ao invocar o script.",
+      "Disponibilizar o número ID do processo do script em execução.",
+      "Disponibilizar o código de saída do último processo encerrado na sessão."
+    ],
+    "key": [
+      1
+    ],
+    "source": "LCNSQR",
+    "explanation": "A expansão $! retorna o PID do último trabalho iniciado em segundo plano."
+  },
+  {
+    "id": "71",
+    "topic": 105,
+    "prompt": "Qual das alternativas a seguir descreve a finalidade do comando seq?",
+    "options": [
+      "Exibir uma sequência ordenada de números.",
+      "Unir vários arquivo em um só.",
+      "Executar comandos em sequência.",
+      "Segmentar um arquivo.",
+      "Ordenar um arquivo de texto em ordem alfabética."
+    ],
+    "key": [
+      0
+    ],
+    "source": "LCNSQR",
+    "explanation": "seq gera uma sequência numérica."
+  },
+  {
+    "id": "72",
+    "topic": 105,
+    "prompt": "Quais das alternativas a seguir são comandos que colocam a saída padrão do comando uuid na variável ID em uma sessão do Bash? (Escolha duas respostas corretas.)",
+    "options": [
+      "ID=`uuid`",
+      "ID=$(uuid)",
+      "uuid > ID",
+      "ID=$((uuid))",
+      "ID=uuid"
+    ],
+    "key": [
+      0,
+      1
+    ],
+    "source": "LCNSQR",
+    "explanation": "Ambas as formas substituem o comando por sua saída padrão no Bash."
+  },
+  {
+    "id": "78",
+    "topic": 106,
+    "prompt": "Qual dos comandos a seguir permite que a janela de um aplicativo num computador remoto seja exibido na sessão atual do X11?",
+    "options": [
+      "DISPLAY",
+      "netcat",
+      "xload",
+      "xhost",
+      "xdm"
+    ],
+    "key": [
+      3
+    ],
+    "source": "LCNSQR",
+    "explanation": "xhost gerencia o controle de acesso ao servidor X."
+  },
+  {
+    "id": "75",
+    "topic": 106,
+    "prompt": "A partir de um emulador de terminal rodando no ambiente gráfico, verifica-se que a variável de ambiente DISPLAY possui o valor 192.168.1.18:1.0.Qual das alternativas a seguir é consequência desse fato?",
+    "options": [
+      "As janela serão exibidas no segundo display do host 192.168.1.18.",
+      "As janela serão exibidas no primeiro display do host 192.168.1.18.",
+      "O servidor de janelas não aceita conexões fora da rede local.",
+      "O servidor de janelas só aceita conexões da máquina 192.168.1.18.",
+      "A versão do Xorg no host 192.168.1.18 é 1.0."
+    ],
+    "key": [
+      0
+    ],
+    "source": "LCNSQR",
+    "explanation": "A numeração de displays começa em zero."
+  },
+  {
+    "id": "74",
+    "topic": 106,
+    "prompt": "Qual é a seção do arquivo de configuração do Xorg que contém os caminhos das fontes utilizadas na interface gráfica?",
+    "options": [
+      "Module",
+      "Files",
+      "Display",
+      "Fonts",
+      "Screen"
+    ],
+    "key": [
+      1
+    ],
+    "source": "LCNSQR",
+    "explanation": "A seção Files contém caminhos de fontes e módulos do servidor."
+  },
+  {
+    "id": "76",
+    "topic": 106,
+    "prompt": "Qual é o diretório dentro do diretório pessoal de cada usuário que pode ser utilizado para instalar novas fontes para a interface gráfica?",
+    "options": [
+      "~/.xorg/fonts",
+      "~/.etc/X11/fonts",
+      "~/.local/xorg/fonts",
+      "~/.local/share/fonts",
+      "~/.xorg/files/fonts"
+    ],
+    "key": [
+      3
+    ],
+    "source": "LCNSQR",
+    "explanation": "Esse diretório segue a hierarquia de dados pessoais do usuário."
+  },
+  {
+    "id": "81",
+    "topic": 106,
+    "prompt": "Qual das alternativas a seguir descreve a finalidade de uma interface Braille?",
+    "options": [
+      "Reconhecer comandos de voz.",
+      "Apresentar o texto em tamanho grande para facilitar a leitura.",
+      "Aumentar o contraste para facilitar a usabilidade",
+      "Ler o texto exibido na tela.",
+      "Representar fisicamente os caracteres utilizando pequenos pontos."
+    ],
+    "key": [
+      4
+    ],
+    "source": "LCNSQR",
+    "explanation": "O dispositivo braille representa caracteres por pontos táteis."
+  },
+  {
+    "id": "77",
+    "topic": 106,
+    "prompt": "Quais das alternativas a seguir são caminhos padrão para os arquivos de configuração do servidor Xorg? (Escolha duas respostas corretas.)",
+    "options": [
+      "/etc/xorg.conf",
+      "/etc/X11/xorg.conf.d/*.conf",
+      "/etc/X11/xorg.conf",
+      "/etc/X11.conf",
+      "/etc/default/xorg.conf"
+    ],
+    "key": [
+      1,
+      2
+    ],
+    "source": "LCNSQR",
+    "explanation": "O Xorg admite arquivo principal e fragmentos em /etc/X11. Algumas versões também consultam /etc/xorg.conf."
+  },
+  {
+    "id": "79",
+    "topic": 106,
+    "prompt": "Quais das alternativas a seguir são ambientes de desktop gráfico do Linux? (Escolha três respostas corretas.)",
+    "options": [
+      "Spice",
+      "KDE",
+      "Gnome",
+      "Xfce",
+      "Screen"
+    ],
+    "key": [
+      1,
+      2,
+      3
+    ],
+    "source": "LCNSQR",
+    "explanation": "São ambientes completos de trabalho gráfico."
+  },
+  {
+    "id": "80",
+    "topic": 106,
+    "prompt": "Quais das alternativas a seguir são protocolos utilizados para acessar um ambiente gráfico remoto? (Escolha três respostas corretas.)",
+    "options": [
+      "VNC",
+      "RDP",
+      "Spice",
+      "XDM",
+      "GDM"
+    ],
+    "key": [
+      0,
+      1,
+      2
+    ],
+    "source": "LCNSQR",
+    "explanation": "Esses protocolos transportam sessões gráficas pela rede."
+  },
+  {
+    "id": "82",
+    "topic": 106,
+    "prompt": "Quais das alternativas a seguir são recursos de um ambiente gráfico que podem melhorar a acessibilidade ? (Escolha duas respostas corretas.)",
+    "options": [
+      "Acelerar o movimento do mouse.",
+      "Ajustar o tamanho das fontes.",
+      "Permitir o acesso remoto ao ambiente gráfico.",
+      "Liberar o acesso sem senha.",
+      "Definir um tema visual com alto contraste de cores."
+    ],
+    "key": [
+      1,
+      4
+    ],
+    "source": "LCNSQR",
+    "explanation": "Tamanho de fonte e contraste melhoram a legibilidade."
+  },
+  {
+    "id": "83",
+    "topic": 106,
+    "prompt": "Quais das alternativas a seguir são informações corretas a respeito do servidor X11? (Escolha duas respostas corretas.)",
+    "options": [
+      "O X11 pode definir configurações de teclado e mouse.",
+      "O X11 pode ser substituído por outros servidores gráficos, como o KDE ou Gnome.",
+      "O X11 pode permitir acesso remoto ao ambiente gráfico.",
+      "O X11 pode configurar e compartilhar impressoras locais.",
+      "O X11 pode configurar e ajustar o sistema de áudio local."
+    ],
+    "key": [
+      0,
+      2
+    ],
+    "source": "LCNSQR",
+    "explanation": "O servidor X gerencia dispositivos de entrada e permite clientes remotos."
+  },
+  {
+    "id": "94",
+    "topic": 107,
+    "prompt": "Qual dos comandos a seguir lista todos os grupos de usuários existentes no sistema?",
+    "options": [
+      "groups",
+      "groups all",
+      "getent group",
+      "getent groups",
+      "getent /etc/group"
+    ],
+    "key": [
+      2
+    ],
+    "source": "LCNSQR",
+    "explanation": "getent consulta as fontes de grupos configuradas pelo NSS."
+  },
+  {
+    "id": "92",
+    "topic": 107,
+    "prompt": "Um script do shell será executado em sistemas configurados com diferentes idiomas.Qual das alternativas a seguir é recomendada para garantir que o comportamento do script será sempre o mesmo nos diferentes sistemas?",
+    "options": [
+      "Definir LANG=C",
+      "Definir LANG=en_US",
+      "Definir LANG=ISO-8859-1",
+      "Definir LANG=pt_BR",
+      "Definir LANG=UTF-8"
+    ],
+    "key": [
+      0
+    ],
+    "source": "LCNSQR",
+    "explanation": "O locale C usa as convenções básicas do ambiente POSIX."
+  },
+  {
+    "id": "91",
+    "topic": 107,
+    "prompt": "Qual é o comando que bloqueia alterações no arquivo /etc/group para que possa ser modificado com o editor padrão do sistema? (Escreva somente o comando, sem opções ou parâmetros.)",
+    "options": [],
+    "key": [
+      "vigr"
+    ],
+    "source": "LCNSQR",
+    "explanation": "vigr coordena o bloqueio durante a edição da base de grupos."
+  },
+  {
+    "id": "95",
+    "topic": 107,
+    "prompt": "Qual é o diretório onde são armazenados os arquivos contendo os agendamentos crontab dos usuários do sistema? (Escreva o caminho completo do diretório.)",
+    "options": [],
+    "key": [
+      "/var/spool/cron",
+      "/var/spool/cron/crontabs",
+      "/var/spool/cron/tabs"
+    ],
+    "source": "LCNSQR",
+    "explanation": "O spool guarda os agendamentos individuais. O subdiretório varia entre distribuições."
+  },
+  {
+    "id": "93",
+    "topic": 107,
+    "prompt": "Qual é o arquivo que define o fuso horário e horário de verão do sistema?",
+    "options": [
+      "/etc/timezone",
+      "/etc/default/time",
+      "/usr/share/zoneinfo",
+      "/etc/localtime",
+      "/etc/locale.conf"
+    ],
+    "key": [
+      3
+    ],
+    "source": "LCNSQR",
+    "explanation": "O arquivo representa a zona horária usada pelo sistema."
+  },
+  {
+    "id": "96",
+    "topic": 107,
+    "prompt": "Qual é o diretório que contém os arquivos de horário de verão e fuso horário disponíveis no sistema?",
+    "options": [
+      "/usr/share/zoneinfo",
+      "/usr/share/tz",
+      "/usr/share/timezones",
+      "/usr/share/localtime",
+      "/usr/share/timezone"
+    ],
+    "key": [
+      0
+    ],
+    "source": "LCNSQR",
+    "explanation": "A base de fusos contém os arquivos de regras de cada região."
+  },
+  {
+    "id": "88",
+    "topic": 107,
+    "prompt": "Qual das alternativas a seguir descreve a finalidade do diretório /etc/skel?",
+    "options": [
+      "Manter um modelo para novos diretórios de usuários.",
+      "Armazenar as tarefas agendadas.",
+      "Manter uma cópia dos diretórios do usuário.",
+      "Identificar usuários inativos ou bloqueados.",
+      "Armazenar os diretórios dos usuários removidos do sistema."
+    ],
+    "key": [
+      0
+    ],
+    "source": "LCNSQR",
+    "explanation": "O conteúdo de skel é copiado na criação do diretório pessoal."
+  },
+  {
+    "id": "90",
+    "topic": 107,
+    "prompt": "Qual das alternativas a seguir descreve o terceiro campo de uma linha no arquivo /etc/passwd?",
+    "options": [
+      "A senha do usuário",
+      "O número de identificação do grupo principal do usuário (GID)",
+      "O shell padrão do usuário",
+      "O diretório pessoal do usuário",
+      "O número de identificação do usuário (UID)"
+    ],
+    "key": [
+      4
+    ],
+    "source": "LCNSQR",
+    "explanation": "O terceiro campo de passwd identifica numericamente a conta."
+  },
+  {
+    "id": "87",
+    "topic": 107,
+    "prompt": "Quais das alternativas a seguir são comandos que podem criar novas contas de usuários? (Escolha três respostas corretas.)",
+    "options": [
+      "createuser",
+      "useradd",
+      "newusers",
+      "adduser",
+      "passwd"
+    ],
+    "key": [
+      1,
+      2,
+      3
+    ],
+    "source": "LCNSQR",
+    "explanation": "Esses utilitários criam contas locais, inclusive em lote."
+  },
+  {
+    "id": "89",
+    "topic": 107,
+    "prompt": "Quais das alternativas a seguir são comandos que podem alterar as configurações de uma conta de usuário? (Escolha três respostas corretas.)",
+    "options": [
+      "passwd",
+      "usermod",
+      "change",
+      "chage",
+      "usered"
+    ],
+    "key": [
+      0,
+      1,
+      3
+    ],
+    "source": "LCNSQR",
+    "explanation": "Os comandos alteram propriedades, validade ou senha da conta."
+  },
+  {
+    "id": "84",
+    "topic": 108,
+    "prompt": "Qual dos comandos a seguir é utilizado para definir a data e a hora do sistema?",
+    "options": [
+      "date",
+      "clock",
+      "time",
+      "ctime",
+      "setdate"
+    ],
+    "key": [
+      0
+    ],
+    "source": "LCNSQR",
+    "explanation": "date consulta e pode ajustar o relógio do sistema."
+  },
+  {
+    "id": "85",
+    "topic": 108,
+    "prompt": "Qual dos comandos a seguir ajusta o relógio da máquina a partir do relógio controlado pelo sistema operacional?",
+    "options": [
+      "hwclock -h",
+      "hwclock -b",
+      "hwclock -w",
+      "hwclock -s",
+      "hwclock -a"
+    ],
+    "key": [
+      2
+    ],
+    "source": "LCNSQR",
+    "explanation": "-w copia a hora do sistema para o relógio de hardware."
+  },
+  {
+    "id": "100",
+    "topic": 108,
+    "prompt": "Qual dos comandos a seguir exibe as entradas no log do sistema acompanhadas de informações adicionais, quando disponíveis?",
+    "options": [
+      "journalctl --system -v",
+      "journalctl --system --info",
+      "journalctl --system -h",
+      "journalctl --system -x",
+      "journalctl --system -i"
+    ],
+    "key": [
+      3
+    ],
+    "source": "LCNSQR",
+    "explanation": "--system seleciona o journal do sistema e -x acrescenta explicações disponíveis."
+  },
+  {
+    "id": "103",
+    "topic": 108,
+    "prompt": "Qual dos comandos a seguir imprime três cópias do arquivo documento.txt na impressora padrão do sistema local?",
+    "options": [
+      "lpr +3 documento.txt",
+      "lpr -c 3 documento.txt",
+      "lpr -# 3 documento.txt",
+      "lpr -n 3 documento.txt",
+      "lpr -3 documento.txt"
+    ],
+    "key": [
+      2
+    ],
+    "source": "LCNSQR",
+    "explanation": "A opção -# especifica o número de cópias no lpr."
+  },
+  {
+    "id": "86",
+    "topic": 108,
+    "prompt": "Qual é o arquivo de configuração do ntpd onde são definidos os servidores de tempo do protocolo NTP? (Escreva o caminho completo para o arquivo.)",
+    "options": [],
+    "key": [
+      "/etc/ntp.conf"
+    ],
+    "source": "LCNSQR",
+    "explanation": "O ntpd lê as diretivas server de seu arquivo de configuração."
+  },
+  {
+    "id": "97",
+    "topic": 108,
+    "prompt": "Qual é o comando que atualiza imediatamente a data e hora locais a partir de um servidor NTP? (Escreva somente o comando, sem opções ou parâmetros.)",
+    "options": [],
+    "key": [
+      "ntpdate"
+    ],
+    "source": "LCNSQR",
+    "explanation": "ntpdate faz um ajuste pontual usando um servidor de tempo."
+  },
+  {
+    "id": "99",
+    "topic": 108,
+    "prompt": "Qual é o comando que insere manualmente entradas no log do sistema? (Escreva somente o comando, sem opções ou parâmetros.)",
+    "options": [],
+    "key": [
+      "logger"
+    ],
+    "source": "LCNSQR",
+    "explanation": "logger envia uma mensagem ao serviço de registro."
+  },
+  {
+    "id": "101",
+    "topic": 108,
+    "prompt": "Qual é o arquivo onde são definidos os aliases de email para todo o sistema? (Escreva o caminho completo para o arquivo.)",
+    "options": [],
+    "key": [
+      "/etc/aliases"
+    ],
+    "source": "LCNSQR",
+    "explanation": "A tabela de aliases redireciona destinatários locais."
+  },
+  {
+    "id": "98",
+    "topic": 108,
+    "prompt": "Qual é a prioridade do syslog que corresponde à prioridade mais urgente?",
+    "options": [
+      "EMERG",
+      "ALERT",
+      "ERR",
+      "CRIT",
+      "WARNING"
+    ],
+    "key": [
+      0
+    ],
+    "source": "LCNSQR",
+    "explanation": "O nível de emergência indica um sistema inutilizável."
+  },
+  {
+    "id": "102",
+    "topic": 108,
+    "prompt": "Qual das alternativas a seguir descreve a finalidade do comando newaliases?",
+    "options": [
+      "Localizar os aliases de email criados recentemente.",
+      "Incluir um novo arquivo que contém aliases de email.",
+      "Abrir o assistente de criação de aliases de email.",
+      "Apagar a tabela antiga de aliases.",
+      "Atualizar os novos aliases de email no sistema."
+    ],
+    "key": [
+      4
+    ],
+    "source": "LCNSQR",
+    "explanation": "newaliases reconstrói a base consultada pelo agente de correio."
+  },
+  {
+    "id": "112",
+    "topic": 109,
+    "prompt": "Qual dos comandos a seguir tem a finalidade de identificar os nós na rede por onde trafegou um pacote de dados?",
+    "options": [
+      "nmap",
+      "traceroute",
+      "netstat",
+      "ping",
+      "route"
+    ],
+    "key": [
+      1
+    ],
+    "source": "LCNSQR",
+    "explanation": "O utilitário mostra os saltos do caminho até o destino."
+  },
+  {
+    "id": "104",
+    "topic": 109,
+    "prompt": "Uma rede IPv4 interna foi definida como 192.168.1.0/25.Qual das alternativas a seguir corresponde ao número de endereços IP que podem ser atribuídos a estações de trabalho dentro dessa rede?",
+    "options": [
+      "25",
+      "128",
+      "24",
+      "126",
+      "253"
+    ],
+    "key": [
+      3
+    ],
+    "source": "LCNSQR",
+    "explanation": "Dos 128 endereços da sub-rede tradicional, dois são reservados para rede e broadcast."
+  },
+  {
+    "id": "111",
+    "topic": 109,
+    "prompt": "Considere o seguinte texto exibido num terminal:\n\n\n;; QUESTION SECTION:\n;lpi.org.\t\t\tIN\tNS\n\n;; ANSWER SECTION:\nlpi.org.\t\t591\tIN\tNS\tdns2.easydns.net.\nlpi.org.\t\t591\tIN\tNS\tdns3.easydns.ca.\nlpi.org.\t\t591\tIN\tNS\tdns1.easydns.com.\nQual das alternativas a seguir produz uma saída como essa?",
+    "options": [
+      "Executar o comando dig lpi.org NS",
+      "Executar o comando dig lpi.org A",
+      "Executar o comando dig lpi.org MX",
+      "Executar o comando dig lpi.org DNS",
+      "Executar o comando dig lpi.org ."
+    ],
+    "key": [
+      0
+    ],
+    "source": "LCNSQR",
+    "explanation": "O tipo NS identifica os servidores autoritativos do domínio."
+  },
+  {
+    "id": "105",
+    "topic": 109,
+    "prompt": "Qual é o protocolo que é utilizado pelo comando ping para verificar a disponibilidade de nós na rede?",
+    "options": [
+      "TCP",
+      "UDP",
+      "PNG",
+      "ECHO_REQUEST",
+      "ICMP"
+    ],
+    "key": [
+      4
+    ],
+    "source": "LCNSQR",
+    "explanation": "As solicitações e respostas Echo pertencem ao ICMP."
+  },
+  {
+    "id": "106",
+    "topic": 109,
+    "prompt": "Qual é o serviço IP que está associado à porta de rede 443?",
+    "options": [
+      "HTTPS",
+      "SMTP",
+      "HTTP",
+      "IMAP",
+      "SSH"
+    ],
+    "key": [
+      0
+    ],
+    "source": "LCNSQR",
+    "explanation": "HTTPS usa HTTP protegido por TLS."
+  },
+  {
+    "id": "108",
+    "topic": 109,
+    "prompt": "Qual é o arquivo que define quais serão os servidores DNS utilizados pelo sistema local?",
+    "options": [
+      "/etc/resolv.conf",
+      "/etc/hosts",
+      "/etc/dns.conf",
+      "/etc/networks",
+      "/etc/nsswitch.conf"
+    ],
+    "key": [
+      0
+    ],
+    "source": "LCNSQR",
+    "explanation": "As diretivas nameserver indicam os resolvedores."
+  },
+  {
+    "id": "107",
+    "topic": 109,
+    "prompt": "Qual das alternativas a seguir descreve o tamanho de um endereço IPv6?",
+    "options": [
+      "8 bits",
+      "32 bits",
+      "256 bits",
+      "64 bits",
+      "128 bits"
+    ],
+    "key": [
+      4
+    ],
+    "source": "LCNSQR",
+    "explanation": "O IPv6 possui oito grupos de 16 bits."
+  },
+  {
+    "id": "113",
+    "topic": 109,
+    "prompt": "Qual das alternativas a seguir descreve a finalidade do comando ss?",
+    "options": [
+      "Identificar os nós na rede por onde trafegou um pacote de dados.",
+      "Estabelecer uma conexão segura com um computador remoto.",
+      "Exibir estatísticas dos sockets no sistema local.",
+      "Identificar portas de rede abertas em computadores remotos.",
+      "Abrir um socket do tipo Unix para uso no sistema local."
+    ],
+    "key": [
+      2
+    ],
+    "source": "LCNSQR",
+    "explanation": "O utilitário ss consulta os sockets do kernel."
+  },
+  {
+    "id": "109",
+    "topic": 109,
+    "prompt": "Quais das alternativas a seguir são comandos que podem ser utilizados para exibir as interfaces de rede ativas na máquina local? (Escolha três respostas corretas.)",
+    "options": [
+      "netstat",
+      "netconf",
+      "ip",
+      "ipconfig",
+      "ifconfig"
+    ],
+    "key": [
+      0,
+      2,
+      4
+    ],
+    "source": "LCNSQR",
+    "explanation": "ip addr, ifconfig e netstat -i fornecem informações das interfaces."
+  },
+  {
+    "id": "110",
+    "topic": 109,
+    "prompt": "Quais das alternativas a seguir são tipos de conexão que podem constar na saída do comando nmcli connection show? (Escolha três respostas corretas.)",
+    "options": [
+      "wpa",
+      "bridge",
+      "p2p",
+      "ethernet",
+      "wifi"
+    ],
+    "key": [
+      1,
+      3,
+      4
+    ],
+    "source": "LCNSQR",
+    "explanation": "Esses tipos identificam perfis cabeados, sem fio e de ponte."
+  },
+  {
+    "id": "120",
+    "topic": 110,
+    "prompt": "Qual dos comandos a seguir tem a finalidade de gerar chaves pessoais no formato RSA para o SSH?",
+    "options": [
+      "keygen -t rsa",
+      "ssh-keygen -f rsa",
+      "ssh -t rsa",
+      "ssh-keygen -t rsa",
+      "ssh --keygen -t rsa"
+    ],
+    "key": [
+      3
+    ],
+    "source": "LCNSQR",
+    "explanation": "A opção -t seleciona o algoritmo do par de chaves."
+  },
+  {
+    "id": "123",
+    "topic": 110,
+    "prompt": "Qual dos comandos a seguir copia a chave pública GnuPG com o id 3A4C681C do servidor de chaves keys.gnupg.net?",
+    "options": [
+      "gpg --keyserver hkp://keys.gnupg.net --retr-key 3A4C681C",
+      "gpg --keyserver hkp://keys.gnupg.net --copy-key 3A4C681C",
+      "gpg --keyserver hkp://keys.gnupg.net --receive-key 3A4C681C",
+      "gpg --keyserver hkp://keys.gnupg.net --recv-key 3A4C681C",
+      "gpg --keyserver hkp://keys.gnupg.net --get-key 3A4C681C"
+    ],
+    "key": [
+      3
+    ],
+    "source": "LCNSQR",
+    "explanation": "A operação de recebimento importa a chave pública identificada do servidor indicado."
+  },
+  {
+    "id": "118",
+    "topic": 110,
+    "prompt": "Ao tentar desmontar um dispositivo de armazenamento externo USB montado em /media/usb, o usuário é informado que o dispositivo está ocupado e não pôde ser desmontado.Qual das alternativas a seguir pode identificar o processo que está usando o dispositivo?",
+    "options": [
+      "Executar o comando lsof /media/usb",
+      "Executar o comando file /media/usb",
+      "Executar o comando ls -l /media/usb",
+      "Executar o comando pidof /media/usb",
+      "Executar o comando umount -o pid /media/usb"
+    ],
+    "key": [
+      0
+    ],
+    "source": "LCNSQR",
+    "explanation": "lsof associa arquivos abertos aos processos que os utilizam."
+  },
+  {
+    "id": "115",
+    "topic": 110,
+    "prompt": "Qual é o comando utilizado para identificar portas abertas no sistema local ou em máquinas remotas? (Escreva somente o comando, sem opções ou parâmetros.)",
+    "options": [],
+    "key": [
+      "nmap"
+    ],
+    "source": "LCNSQR",
+    "explanation": "A ferramenta consulta portas de rede e informa o estado observado."
+  },
+  {
+    "id": "117",
+    "topic": 110,
+    "prompt": "Qual é o arquivo que define as políticas de segurança do sudo? (Escreva o caminho completo para o arquivo.)",
+    "options": [],
+    "key": [
+      "/etc/sudoers"
+    ],
+    "source": "LCNSQR",
+    "explanation": "A política sudoers define quais comandos cada conta pode autorizar."
+  },
+  {
+    "id": "119",
+    "topic": 110,
+    "prompt": "Qual é o arquivo que, se existir e possuir permissão de leitura, bloqueia a entrada de usuários comuns ao sistema? (Escreva o caminho completo para o arquivo.)",
+    "options": [],
+    "key": [
+      "/etc/nologin"
+    ],
+    "source": "LCNSQR",
+    "explanation": "O arquivo sinaliza uma restrição temporária de login para usuários comuns."
+  },
+  {
+    "id": "122",
+    "topic": 110,
+    "prompt": "Qual é o arquivo que contém as configurações do servidor OpenSSH?",
+    "options": [
+      "/etc/sshd.config",
+      "/etc/ssh/sshd_config",
+      "/etc/sshd/sshd.conf",
+      "/etc/ssh/sshd.conf",
+      "/etc/sshd/sshd_config"
+    ],
+    "key": [
+      1
+    ],
+    "source": "LCNSQR",
+    "explanation": "O serviço SSH lê as opções do servidor em sshd_config."
+  },
+  {
+    "id": "114",
+    "topic": 110,
+    "prompt": "Qual das alternativas a seguir descreve um recurso que pode ser limitado pelo ulimit?",
+    "options": [
+      "O número UID atribuído a uma conta de usuário.",
+      "O número de processos utilizados por um usuário.",
+      "O número de conexões UDP abertas no sistema local.",
+      "A quantidade de memória RAM ocupada pelo sistema.",
+      "O número de tentativas de login mal sucedidas."
+    ],
+    "key": [
+      1
+    ],
+    "source": "LCNSQR",
+    "explanation": "O limite nproc restringe a quantidade de processos por usuário."
+  },
+  {
+    "id": "116",
+    "topic": 110,
+    "prompt": "Qual das alternativas a seguir descreve a finalidade do comando lsof -i :4321?",
+    "options": [
+      "Exibir todas as conexões de rede na porta de destino 4321.",
+      "Exibir uma sequência retroativa de números.",
+      "Exibir qual processo está utilizando a porta de rede 4321.",
+      "Identificar as máquinas na rede com a porta 4321 aberta.",
+      "Localizar o arquivo com inode 4321."
+    ],
+    "key": [
+      2
+    ],
+    "source": "LCNSQR",
+    "explanation": "A consulta associa a porta informada ao processo local."
+  },
+  {
+    "id": "121",
+    "topic": 110,
+    "prompt": "Qual das alternativas a seguir descreve a finalidade do comando ssh-copy-id?",
+    "options": [
+      "Copiar a chave pública local para o arquivo ~/.ssh/authorized_keys numa máquina remota para permitir o login sem uso de senha.",
+      "Copiar o arquivo local ~/.ssh/authorized_keys para o arquivo ~/.ssh/authorized_keys numa máquina remota para permitir o login sem uso de senha.",
+      "Duplicar a chave privada do usuário para que seja enviada de forma segura por uma rede pública.",
+      "Copiar a chave privada do usuário de destino para criptografar um arquivo que só poderá ser aberto por ele.",
+      "Copiar o arquivo ~/.ssh/authorized_keys numa máquina remota para a conta local de modo a permitir o login sem uso de senha."
+    ],
+    "key": [
+      0
+    ],
+    "source": "LCNSQR",
+    "explanation": "A chave pública é adicionada às chaves autorizadas da conta de destino."
+  },
+  {
+    "id": "CB-101-001",
+    "source": "Complementar",
+    "topic": 101,
+    "prompt": "Uma placa PCI recém-instalada aparece no barramento, mas seu driver não é conhecido. Qual comando mostra o driver em uso por dispositivo?",
+    "options": [
+      "lsmod",
+      "lspci -k",
+      "uname -r",
+      "lsusb -t"
+    ],
+    "key": [
+      1
+    ],
+    "explanation": "lspci -k associa dispositivos PCI aos drivers e módulos do kernel.",
+    "reference": "https://learning.lpi.org/pdfstore/LPI-Learning-Material-101-500-pt.pdf"
+  },
+  {
+    "id": "CB-101-002",
+    "source": "Complementar",
+    "topic": 101,
+    "prompt": "O initramfs não encontra o volume raiz. Qual é o papel esperado dele nesse estágio?",
+    "options": [
+      "Iniciar o display manager",
+      "Registrar os serviços no crontab",
+      "Montar definitivamente todos os sistemas de arquivos de usuários",
+      "Disponibilizar o ambiente inicial e os drivers para localizar a raiz real"
+    ],
+    "key": [
+      3
+    ],
+    "explanation": "O kernel usa o sistema de arquivos inicial antes da transição para a raiz definitiva.",
+    "reference": "https://learning.lpi.org/pdfstore/LPI-Learning-Material-101-500-pt.pdf"
+  },
+  {
+    "id": "CB-101-003",
+    "source": "Complementar",
+    "topic": 101,
+    "prompt": "Em systemd, qual comando consulta o alvo padrão sem mudar o estado da máquina?",
+    "options": [
+      "systemctl daemon-reload",
+      "systemctl get-default",
+      "systemctl isolate default.target",
+      "systemctl list-jobs"
+    ],
+    "key": [
+      1
+    ],
+    "explanation": "get-default consulta o alvo de inicialização; isolate altera o estado atual.",
+    "reference": "https://learning.lpi.org/pdfstore/LPI-Learning-Material-101-500-pt.pdf"
+  },
+  {
+    "id": "CB-101-004",
+    "source": "Complementar",
+    "topic": 101,
+    "prompt": "Complete a linha para programar um reboot daqui a 10 minutos: shutdown ___ +10. Digite só a opção.",
+    "options": [],
+    "key": [
+      "-r"
+    ],
+    "explanation": "-r solicita reinicialização, em contraste com -h.",
+    "reference": "https://learning.lpi.org/pdfstore/LPI-Learning-Material-101-500-pt.pdf"
+  },
+  {
+    "id": "CB-101-005",
+    "source": "Complementar",
+    "topic": 102,
+    "prompt": "O /var cresce por causa de logs. Qual desenho protege melhor o espaço da raiz sem depender de limpeza imediata?",
+    "options": [
+      "Aumentar somente a swap",
+      "Montar /var em um sistema de arquivos próprio",
+      "Mover /etc para /var",
+      "Criar outro diretório dentro da mesma partição"
+    ],
+    "key": [
+      1
+    ],
+    "explanation": "Uma montagem separada isola o consumo de blocos do /var da raiz.",
+    "reference": "https://learning.lpi.org/pdfstore/LPI-Learning-Material-101-500-pt.pdf"
+  },
+  {
+    "id": "CB-101-006",
+    "source": "Complementar",
+    "topic": 102,
+    "prompt": "No GRUB 2 em Debian, qual arquivo costuma receber alterações persistentes em GRUB_CMDLINE_LINUX_DEFAULT antes de executar update-grub?",
+    "options": [
+      "/etc/grub.conf",
+      "/boot/grub/grub.cfg",
+      "/etc/default/grub",
+      "/etc/fstab"
+    ],
+    "key": [
+      2
+    ],
+    "explanation": "O grub.cfg é gerado; /etc/default/grub fornece a configuração de entrada.",
+    "reference": "https://learning.lpi.org/pdfstore/LPI-Learning-Material-101-500-pt.pdf"
+  },
+  {
+    "id": "CB-101-007",
+    "source": "Complementar",
+    "topic": 102,
+    "prompt": "Selecione duas ferramentas: uma lista as dependências resolvidas de um executável dinâmico confiável; a outra consulta o cache de bibliotecas sem alterá-lo.",
+    "options": [
+      "lsblk",
+      "modinfo",
+      "ldconfig -p",
+      "ldd",
+      "depmod"
+    ],
+    "key": [
+      2,
+      3
+    ],
+    "explanation": "ldd lista dependências; ldconfig -p imprime entradas do cache.",
+    "reference": "https://learning.lpi.org/pdfstore/LPI-Learning-Material-101-500-pt.pdf"
+  },
+  {
+    "id": "CB-101-008",
+    "source": "Complementar",
+    "topic": 102,
+    "prompt": "Em Debian, você quer descobrir qual pacote instalado é dono de /usr/bin/ssh. Qual comando consulta essa relação?",
+    "options": [
+      "dpkg -L /usr/bin/ssh",
+      "dpkg -S /usr/bin/ssh",
+      "apt update /usr/bin/ssh",
+      "apt-cache depends /usr/bin/ssh"
+    ],
+    "key": [
+      1
+    ],
+    "explanation": "dpkg -S pesquisa caminhos na base de pacotes instalados; -L lista arquivos a partir de um pacote.",
+    "reference": "https://learning.lpi.org/pdfstore/LPI-Learning-Material-101-500-pt.pdf"
+  },
+  {
+    "id": "CB-101-009",
+    "source": "Complementar",
+    "topic": 102,
+    "prompt": "Em uma VM Debian, qual comando apenas atualiza os índices dos repositórios APT?",
+    "options": [
+      "apt install",
+      "apt update",
+      "apt upgrade",
+      "dpkg --configure -a"
+    ],
+    "key": [
+      1
+    ],
+    "explanation": "apt update atualiza índices; não atualiza os pacotes instalados.",
+    "reference": "https://learning.lpi.org/pdfstore/LPI-Learning-Material-101-500-pt.pdf"
+  },
+  {
+    "id": "CB-101-010",
+    "source": "Complementar",
+    "topic": 102,
+    "prompt": "Qual consulta descobre o pacote RPM instalado que fornece um caminho conhecido?",
+    "options": [
+      "rpm -qR /usr/bin/bash",
+      "rpm -qf /usr/bin/bash",
+      "rpm -ql /usr/bin/bash",
+      "rpm -qa /usr/bin/bash"
+    ],
+    "key": [
+      1
+    ],
+    "explanation": "-qf consulta pelo arquivo; -ql requer o nome do pacote para listar arquivos.",
+    "reference": "https://learning.lpi.org/pdfstore/LPI-Learning-Material-101-500-pt.pdf"
+  },
+  {
+    "id": "CB-101-011",
+    "source": "Complementar",
+    "topic": 102,
+    "prompt": "Qual afirmação diferencia uma VM com kernel próprio de um contêiner Linux comum?",
+    "options": [
+      "A VM e o contêiner sempre compartilham o kernel do host",
+      "O contêiner normalmente compartilha o kernel do host",
+      "O contêiner precisa emular BIOS para iniciar",
+      "A VM usa somente namespaces do host"
+    ],
+    "key": [
+      1
+    ],
+    "explanation": "O contêiner isola processos, tipicamente no mesmo kernel; a VM executa um kernel convidado.",
+    "reference": "https://learning.lpi.org/pdfstore/LPI-Learning-Material-101-500-pt.pdf"
+  },
+  {
+    "id": "CB-101-012",
+    "source": "Complementar",
+    "topic": 103,
+    "prompt": "Qual variável Bash contém o status de saída do último comando? Digite na forma de expansão, incluindo o cifrão.",
+    "options": [],
+    "key": [
+      "$?"
+    ],
+    "explanation": "A expansão $? retorna o status mais recente; zero indica sucesso por convenção.",
+    "reference": "https://learning.lpi.org/pdfstore/LPI-Learning-Material-101-500-pt.pdf"
+  },
+  {
+    "id": "CB-101-013",
+    "source": "Complementar",
+    "topic": 103,
+    "prompt": "Um arquivo com campos separados por dois-pontos contém ana:ops:1001. Qual comando extrai apenas ops?",
+    "options": [
+      "tr ':' '\\n' < arquivo",
+      "cut -d: -f2 arquivo",
+      "cut -c2 arquivo",
+      "sort -t: -k2 arquivo"
+    ],
+    "key": [
+      1
+    ],
+    "explanation": "-d define o separador e -f2 seleciona o segundo campo.",
+    "reference": "https://learning.lpi.org/pdfstore/LPI-Learning-Material-101-500-pt.pdf"
+  },
+  {
+    "id": "CB-101-014",
+    "source": "Complementar",
+    "topic": 103,
+    "prompt": "Qual comando ordena 9 antes de 10, considerando cada linha como número?",
+    "options": [
+      "sort arquivo",
+      "sort -r arquivo",
+      "sort -u arquivo",
+      "sort -n arquivo"
+    ],
+    "key": [
+      3
+    ],
+    "explanation": "A ordenação lexical não é a mesma que a numérica.",
+    "reference": "https://learning.lpi.org/pdfstore/LPI-Learning-Material-101-500-pt.pdf"
+  },
+  {
+    "id": "CB-101-015",
+    "source": "Complementar",
+    "topic": 103,
+    "prompt": "Qual opção de find descobre arquivos regulares .log, inclusive em subdiretórios, mantendo o padrão para o find interpretar?",
+    "options": [
+      "find /var/log -type f -name '*.log'",
+      "find /var/log -maxdepth 1 -name '*.log'",
+      "find /var/log -type l -name '*.log'",
+      "find /var/log -type d -name '*.log'"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "-type f restringe a arquivos regulares; as aspas impedem expansão antecipada pelo shell.",
+    "reference": "https://learning.lpi.org/pdfstore/LPI-Learning-Material-101-500-pt.pdf"
+  },
+  {
+    "id": "CB-101-016",
+    "source": "Complementar",
+    "topic": 103,
+    "prompt": "Em Bash, qual comando grava stdout e stderr no mesmo arquivo, truncando-o uma vez?",
+    "options": [
+      "job 2> exec.log",
+      "job >> exec.log",
+      "job 2>&1 > exec.log",
+      "job > exec.log 2>&1"
+    ],
+    "key": [
+      3
+    ],
+    "explanation": "Depois de redirecionar stdout, 2>&1 copia seu destino para stderr; a ordem importa.",
+    "reference": "https://learning.lpi.org/pdfstore/LPI-Learning-Material-101-500-pt.pdf"
+  },
+  {
+    "id": "CB-101-017",
+    "source": "Complementar",
+    "topic": 103,
+    "prompt": "Você quer ver a lista de arquivos no terminal e acrescentá-la a um log. Qual pipeline faz isso?",
+    "options": [
+      "find . -type f | tee lista.log",
+      "find . -type f > lista.log",
+      "find . -type f >> lista.log",
+      "find . -type f | tee -a lista.log"
+    ],
+    "key": [
+      3
+    ],
+    "explanation": "tee duplica a saída, e -a acrescenta em vez de sobrescrever.",
+    "reference": "https://learning.lpi.org/pdfstore/LPI-Learning-Material-101-500-pt.pdf"
+  },
+  {
+    "id": "CB-101-018",
+    "source": "Complementar",
+    "topic": 103,
+    "prompt": "No Bash com controle de jobs, qual comando, sem argumentos, traz o job atual suspenso de volta ao primeiro plano?",
+    "options": [],
+    "key": [
+      "fg"
+    ],
+    "explanation": "fg retoma no primeiro plano; bg retoma em segundo plano.",
+    "reference": "https://learning.lpi.org/pdfstore/LPI-Learning-Material-101-500-pt.pdf"
+  },
+  {
+    "id": "CB-101-019",
+    "source": "Complementar",
+    "topic": 103,
+    "prompt": "Um processo já iniciado com nice 0 deve cooperar com os demais recebendo uma prioridade de CPU menor. Qual comando muda o nice para 10 no Linux?",
+    "options": [
+      "kill -STOP 4321",
+      "renice -5 -p 4321",
+      "renice 10 -p 4321",
+      "nice -n -10 programa"
+    ],
+    "key": [
+      2
+    ],
+    "explanation": "Em Linux, nice maior significa menor prioridade relativa de escalonamento para processos comuns.",
+    "reference": "https://learning.lpi.org/pdfstore/LPI-Learning-Material-101-500-pt.pdf"
+  },
+  {
+    "id": "CB-101-020",
+    "source": "Complementar",
+    "topic": 103,
+    "prompt": "Com o locale C, qual expressão estendida aceita somente linhas com exatamente três dígitos ASCII?",
+    "options": [
+      "grep -E '^[0-9]+$' arquivo",
+      "grep -E '^[0-9]{3}' arquivo",
+      "grep -E '^[0-9]{3}$' arquivo",
+      "grep -E '[0-9]{3}' arquivo"
+    ],
+    "key": [
+      2
+    ],
+    "explanation": "Os dois delimitadores ancoram a linha inteira; {3} exige a contagem exata.",
+    "reference": "https://learning.lpi.org/pdfstore/LPI-Learning-Material-101-500-pt.pdf"
+  },
+  {
+    "id": "CB-101-021",
+    "source": "Complementar",
+    "topic": 103,
+    "prompt": "No vi, em modo normal, qual sequência de duas teclas apaga a linha atual?",
+    "options": [],
+    "key": [
+      "dd"
+    ],
+    "explanation": "dd apaga a linha inteira; x geralmente apaga um caractere.",
+    "reference": "https://learning.lpi.org/pdfstore/LPI-Learning-Material-101-500-pt.pdf"
+  },
+  {
+    "id": "CB-101-022",
+    "source": "Complementar",
+    "topic": 104,
+    "prompt": "Qual comando cria um sistema de arquivos ext4 em uma partição de laboratório vazia e desmontada?",
+    "options": [
+      "mkswap /dev/vdb1",
+      "mkfs.ext4 /dev/vdb1",
+      "fsck.ext4 /dev/vdb1",
+      "mount -t ext4 /dev/vdb1 /mnt/lab"
+    ],
+    "key": [
+      1
+    ],
+    "explanation": "mkfs cria o sistema de arquivos e pode destruir dados; em produção, identifique e valide o dispositivo antes.",
+    "reference": "https://learning.lpi.org/pdfstore/LPI-Learning-Material-101-500-pt.pdf"
+  },
+  {
+    "id": "CB-101-023",
+    "source": "Complementar",
+    "topic": 104,
+    "prompt": "Um ext4 está com espaço livre, mas não aceita novos arquivos. Selecione duas verificações úteis: uma vê inodes; outra vê blocos disponíveis.",
+    "options": [
+      "df -h /dados",
+      "du -sh /dados",
+      "lsblk -o NAME,TYPE",
+      "pwd",
+      "df -i /dados"
+    ],
+    "key": [
+      0,
+      4
+    ],
+    "explanation": "O esgotamento de inodes pode impedir novos arquivos mesmo com blocos livres.",
+    "reference": "https://learning.lpi.org/pdfstore/LPI-Learning-Material-101-500-pt.pdf"
+  },
+  {
+    "id": "CB-101-024",
+    "source": "Complementar",
+    "topic": 104,
+    "prompt": "Qual identificador no /etc/fstab evita depender de /dev/sdX após a ordem dos discos mudar?",
+    "options": [
+      "MAJOR=",
+      "PID=",
+      "UUID=",
+      "PATH=$HOME"
+    ],
+    "key": [
+      2
+    ],
+    "explanation": "UUID= aponta para o identificador do sistema de arquivos, que pode ser consultado com blkid.",
+    "reference": "https://learning.lpi.org/pdfstore/LPI-Learning-Material-101-500-pt.pdf"
+  },
+  {
+    "id": "CB-101-025",
+    "source": "Complementar",
+    "topic": 104,
+    "prompt": "Com umask 027 e criação padrão solicitando 0666, qual o modo inicial de um arquivo comum sem ACL padrão?",
+    "options": [
+      "0750",
+      "0666",
+      "0644",
+      "0640"
+    ],
+    "key": [
+      3
+    ],
+    "explanation": "A máscara retira escrita do grupo e todos os bits de outros; não adiciona execução.",
+    "reference": "https://learning.lpi.org/pdfstore/LPI-Learning-Material-101-500-pt.pdf"
+  },
+  {
+    "id": "CB-101-026",
+    "source": "Complementar",
+    "topic": 104,
+    "prompt": "Num diretório de equipe, qual bit faz os novos arquivos herdarem o grupo do diretório?",
+    "options": [
+      "sticky",
+      "setuid",
+      "somente o bit de leitura",
+      "setgid"
+    ],
+    "key": [
+      3
+    ],
+    "explanation": "No Linux, setgid no diretório propaga a propriedade de grupo aos novos itens.",
+    "reference": "https://learning.lpi.org/pdfstore/LPI-Learning-Material-101-500-pt.pdf"
+  },
+  {
+    "id": "CB-101-027",
+    "source": "Complementar",
+    "topic": 104,
+    "prompt": "Selecione duas afirmações corretas sobre hard links para um arquivo regular no Linux.",
+    "options": [
+      "Compartilham o inode do mesmo sistema de arquivos",
+      "Precisam apontar para um nome original armazenado no link",
+      "Continuam funcionando após remover outro nome do mesmo inode",
+      "Podem atravessar sistemas de arquivos",
+      "São sempre exibidos por ls como link simbólico"
+    ],
+    "key": [
+      0,
+      2
+    ],
+    "explanation": "Cada hard link é um nome para o inode, não um apontador para outro nome.",
+    "reference": "https://learning.lpi.org/pdfstore/LPI-Learning-Material-101-500-pt.pdf"
+  },
+  {
+    "id": "CB-101-028",
+    "source": "Complementar",
+    "topic": 104,
+    "prompt": "Qual comando encontra o caminho do executável que está no PATH, assumindo que não há função ou alias de mesmo nome?",
+    "options": [
+      "find / -type d -name ssh",
+      "locate -b ssh",
+      "ls -l ssh",
+      "command -v ssh"
+    ],
+    "key": [
+      3
+    ],
+    "explanation": "command -v consulta a resolução do shell; locate pesquisa um índice de caminhos.",
+    "reference": "https://learning.lpi.org/pdfstore/LPI-Learning-Material-101-500-pt.pdf"
+  },
+  {
+    "id": "CB-101-029",
+    "source": "Complementar",
+    "topic": 104,
+    "prompt": "Em qual diretório do FHS ficam os dados variáveis de logs do sistema? Digite o caminho absoluto sem barra final.",
+    "options": [],
+    "key": [
+      "/var/log"
+    ],
+    "explanation": "Logs variáveis usam /var/log; o journal também pode usar armazenamento volátil dependendo da configuração.",
+    "reference": "https://learning.lpi.org/pdfstore/LPI-Learning-Material-101-500-pt.pdf"
+  },
+  {
+    "id": "CB-102-001",
+    "source": "Complementar",
+    "topic": 105,
+    "prompt": "Uma variável local SITE deve ficar disponível para processos filhos do Bash. Qual comando expõe o valor existente?",
+    "options": [
+      "export SITE",
+      "set SITE",
+      "alias SITE",
+      "unset SITE"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "export marca a variável para inclusão no ambiente dos filhos.",
+    "reference": "https://learning.lpi.org/pdfstore/LPI-Learning-Material-102-500-pt.pdf"
+  },
+  {
+    "id": "CB-102-002",
+    "source": "Complementar",
+    "topic": 105,
+    "prompt": "Um script está perdendo nomes de arquivos com espaços ao chamar cp com a origem em $1. Qual linha preserva esse argumento?",
+    "options": [
+      "cp '$1' /tmp/",
+      "cp -- \"$1\" /tmp/",
+      "cp $1 /tmp/",
+      "cp $(echo $1) /tmp/"
+    ],
+    "key": [
+      1
+    ],
+    "explanation": "Aspas duplas preservam o argumento; -- encerra o processamento de opções.",
+    "reference": "https://learning.lpi.org/pdfstore/LPI-Learning-Material-102-500-pt.pdf"
+  },
+  {
+    "id": "CB-102-003",
+    "source": "Complementar",
+    "topic": 105,
+    "prompt": "Complete em um script Bash: if [ ___ \"$arquivo\" ]; then ...; fi. Use apenas o operador que testa se o caminho resolve para arquivo regular.",
+    "options": [],
+    "key": [
+      "-f"
+    ],
+    "explanation": "-f testa arquivo regular; -e aceita outros tipos, e -d testa diretório.",
+    "reference": "https://learning.lpi.org/pdfstore/LPI-Learning-Material-102-500-pt.pdf"
+  },
+  {
+    "id": "CB-102-004",
+    "source": "Complementar",
+    "topic": 105,
+    "prompt": "No Bash, o que representa \"$@\" quando passado a outro comando?",
+    "options": [
+      "Cada argumento posicional se mantém separado",
+      "Todos os argumentos viram uma única string",
+      "Somente o primeiro argumento",
+      "O código de saída do último comando"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "\"$@\" preserva fronteiras; \"$*\" forma uma única palavra com separador.",
+    "reference": "https://learning.lpi.org/pdfstore/LPI-Learning-Material-102-500-pt.pdf"
+  },
+  {
+    "id": "CB-102-005",
+    "source": "Complementar",
+    "topic": 106,
+    "prompt": "Em uma sessão gráfica X11 local, o que normalmente representa DISPLAY=:0?",
+    "options": [
+      "O display X local número 0",
+      "A porta TCP zero",
+      "A versão zero do servidor",
+      "A tela do terminal virtual tty0"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "DISPLAY identifica o servidor/display gráfico, não o número de terminal virtual.",
+    "reference": "https://learning.lpi.org/pdfstore/LPI-Learning-Material-102-500-pt.pdf"
+  },
+  {
+    "id": "CB-102-006",
+    "source": "Complementar",
+    "topic": 106,
+    "prompt": "Qual componente normalmente exibe a tela de login gráfica e inicia a sessão escolhida?",
+    "options": [
+      "Servidor DNS",
+      "Display manager, como GDM",
+      "Emulador de terminal",
+      "Gerenciador APT"
+    ],
+    "key": [
+      1
+    ],
+    "explanation": "GDM é um display manager; o ambiente de desktop é a sessão iniciada.",
+    "reference": "https://learning.lpi.org/pdfstore/LPI-Learning-Material-102-500-pt.pdf"
+  },
+  {
+    "id": "CB-102-007",
+    "source": "Complementar",
+    "topic": 106,
+    "prompt": "Qual recurso é mais apropriado para operar uma interface gráfica por voz sintetizada sem depender da visão?",
+    "options": [
+      "Tema escuro",
+      "Bloqueio de tela",
+      "Aumento de resolução",
+      "Leitor de tela"
+    ],
+    "key": [
+      3
+    ],
+    "explanation": "Um leitor de tela anuncia conteúdo e elementos interativos via acessibilidade.",
+    "reference": "https://learning.lpi.org/pdfstore/LPI-Learning-Material-102-500-pt.pdf"
+  },
+  {
+    "id": "CB-102-008",
+    "source": "Complementar",
+    "topic": 107,
+    "prompt": "Para adicionar ana ao grupo existente plantao sem remover grupos suplementares atuais, quais duas opções precisam acompanhar usermod, além dos argumentos do grupo e usuário?",
+    "options": [
+      "-L",
+      "-G",
+      "-g",
+      "-a",
+      "-s"
+    ],
+    "key": [
+      1,
+      3
+    ],
+    "explanation": "-G informa grupos suplementares; -a faz append em vez de substituir.",
+    "reference": "https://learning.lpi.org/pdfstore/LPI-Learning-Material-102-500-pt.pdf"
+  },
+  {
+    "id": "CB-102-009",
+    "source": "Complementar",
+    "topic": 107,
+    "prompt": "No crontab do próprio usuário, qual expressão roda um comando às 07:15 de segunda a sexta?",
+    "options": [
+      "15 7 * 1-5 * comando",
+      "15 7 * * 1-5 comando",
+      "7 15 * * 1-5 comando",
+      "15 7 1-5 * * comando"
+    ],
+    "key": [
+      1
+    ],
+    "explanation": "Os campos são minuto, hora, dia do mês, mês e dia da semana.",
+    "reference": "https://learning.lpi.org/pdfstore/LPI-Learning-Material-102-500-pt.pdf"
+  },
+  {
+    "id": "CB-102-010",
+    "source": "Complementar",
+    "topic": 107,
+    "prompt": "Que ferramenta agenda uma execução única para as 22h em um sistema com atd disponível?",
+    "options": [
+      "crontab -l",
+      "anacron -T",
+      "at 22:00",
+      "nice -n 10"
+    ],
+    "key": [
+      2
+    ],
+    "explanation": "at agenda execução pontual; cron geralmente usa recorrência.",
+    "reference": "https://learning.lpi.org/pdfstore/LPI-Learning-Material-102-500-pt.pdf"
+  },
+  {
+    "id": "CB-102-011",
+    "source": "Complementar",
+    "topic": 107,
+    "prompt": "Qual variável tem precedência sobre todas as categorias de locale, inclusive LC_TIME e LC_COLLATE? Digite apenas seu nome.",
+    "options": [],
+    "key": [
+      "LC_ALL"
+    ],
+    "explanation": "LC_ALL substitui valores de categorias individuais e o fallback LANG.",
+    "reference": "https://learning.lpi.org/pdfstore/LPI-Learning-Material-102-500-pt.pdf"
+  },
+  {
+    "id": "CB-102-012",
+    "source": "Complementar",
+    "topic": 108,
+    "prompt": "Qual comando consulta de forma direta o fuso configurado e o estado de sincronização de tempo num host com systemd?",
+    "options": [
+      "locale",
+      "uptime",
+      "timedatectl status",
+      "date -u"
+    ],
+    "key": [
+      2
+    ],
+    "explanation": "timedatectl status apresenta timezone e informações de sincronização quando disponíveis.",
+    "reference": "https://learning.lpi.org/pdfstore/LPI-Learning-Material-102-500-pt.pdf"
+  },
+  {
+    "id": "CB-102-013",
+    "source": "Complementar",
+    "topic": 108,
+    "prompt": "Com journal persistente e logs de vários boots, qual comando mostra apenas as mensagens da unidade ssh.service no boot anterior?",
+    "options": [
+      "journalctl -u ssh.service -b",
+      "dmesg -w",
+      "journalctl -u ssh.service --since today",
+      "journalctl -u ssh.service -b -1"
+    ],
+    "key": [
+      3
+    ],
+    "explanation": "-u filtra a unidade e -b -1 seleciona o boot anterior.",
+    "reference": "https://learning.lpi.org/pdfstore/LPI-Learning-Material-102-500-pt.pdf"
+  },
+  {
+    "id": "CB-102-014",
+    "source": "Complementar",
+    "topic": 108,
+    "prompt": "Qual comando, sem opções, envia uma mensagem ao sistema de logs a partir da linha de comando? Digite apenas o nome do programa.",
+    "options": [],
+    "key": [
+      "logger"
+    ],
+    "explanation": "logger encaminha mensagens ao mecanismo de logs; a configuração define os destinos.",
+    "reference": "https://learning.lpi.org/pdfstore/LPI-Learning-Material-102-500-pt.pdf"
+  },
+  {
+    "id": "CB-102-015",
+    "source": "Complementar",
+    "topic": 108,
+    "prompt": "Qual arquivo define redirecionamentos locais como root: admin para um MTA que respeita a base tradicional de aliases?",
+    "options": [
+      "/etc/services",
+      "/etc/resolv.conf",
+      "/etc/hosts",
+      "/etc/aliases"
+    ],
+    "key": [
+      3
+    ],
+    "explanation": "/etc/aliases define aliases de destinatários locais; alguns MTAs exigem recompilar a base.",
+    "reference": "https://learning.lpi.org/pdfstore/LPI-Learning-Material-102-500-pt.pdf"
+  },
+  {
+    "id": "CB-102-016",
+    "source": "Complementar",
+    "topic": 108,
+    "prompt": "Qual comando consulta trabalhos pendentes do CUPS na fila impressora1?",
+    "options": [
+      "lpadmin -x impressora1",
+      "lpr -P impressora1",
+      "lpstat -o impressora1",
+      "cancel -a impressora1"
+    ],
+    "key": [
+      2
+    ],
+    "explanation": "lpstat -o lista trabalhos; os demais submetem, cancelam ou removem a fila.",
+    "reference": "https://learning.lpi.org/pdfstore/LPI-Learning-Material-102-500-pt.pdf"
+  },
+  {
+    "id": "CB-102-017",
+    "source": "Complementar",
+    "topic": 109,
+    "prompt": "No endereço 10.30.40.65/26, qual é o endereço da rede?",
+    "options": [
+      "10.30.40.128",
+      "10.30.40.64",
+      "10.30.40.63",
+      "10.30.40.0"
+    ],
+    "key": [
+      1
+    ],
+    "explanation": "/26 cria blocos de 64 endereços; 65 pertence ao bloco iniciado em 64.",
+    "reference": "https://learning.lpi.org/pdfstore/LPI-Learning-Material-102-500-pt.pdf"
+  },
+  {
+    "id": "CB-102-018",
+    "source": "Complementar",
+    "topic": 109,
+    "prompt": "Em um host gerenciado pelo NetworkManager, qual comando mostra os nomes das conexões atualmente ativas?",
+    "options": [
+      "ss -lnt",
+      "hostnamectl status",
+      "ip route show",
+      "nmcli connection show --active"
+    ],
+    "key": [
+      3
+    ],
+    "explanation": "nmcli consulta o estado das conexões no próprio NetworkManager.",
+    "reference": "https://learning.lpi.org/pdfstore/LPI-Learning-Material-102-500-pt.pdf"
+  },
+  {
+    "id": "CB-102-019",
+    "source": "Complementar",
+    "topic": 109,
+    "prompt": "Selecione dois comandos: um mostra a rota que o kernel usaria para um destino, e outro lista sockets TCP em escuta sem traduzir portas em nomes.",
+    "options": [
+      "ss -lnt",
+      "ip link set eth0 down",
+      "ping -n 192.0.2.20",
+      "ip route get 192.0.2.20",
+      "dig 192.0.2.20"
+    ],
+    "key": [
+      0,
+      3
+    ],
+    "explanation": "ip route get consulta o caminho efetivo; ss -lnt mostra sockets de escuta TCP numericamente.",
+    "reference": "https://learning.lpi.org/pdfstore/LPI-Learning-Material-102-500-pt.pdf"
+  },
+  {
+    "id": "CB-102-020",
+    "source": "Complementar",
+    "topic": 109,
+    "prompt": "Com NSS em Linux, qual linha controla a ordem de consulta de arquivos locais e DNS para nomes de hosts?",
+    "options": [
+      "nameserver em /etc/resolv.conf",
+      "search em /etc/resolv.conf",
+      "hosts: em /etc/nsswitch.conf",
+      "127.0.0.1 em /etc/hosts"
+    ],
+    "key": [
+      2
+    ],
+    "explanation": "A linha hosts: define fontes e ordem; resolv.conf configura o resolvedor DNS.",
+    "reference": "https://learning.lpi.org/pdfstore/LPI-Learning-Material-102-500-pt.pdf"
+  },
+  {
+    "id": "CB-102-021",
+    "source": "Complementar",
+    "topic": 109,
+    "prompt": "Qual tipo de registro DNS contém diretamente um endereço IPv6? Digite só o tipo.",
+    "options": [],
+    "key": [
+      "AAAA"
+    ],
+    "explanation": "AAAA contém IPv6; A contém IPv4 e PTR é utilizado em resolução reversa.",
+    "reference": "https://learning.lpi.org/pdfstore/LPI-Learning-Material-102-500-pt.pdf"
+  },
+  {
+    "id": "CB-102-022",
+    "source": "Complementar",
+    "topic": 110,
+    "prompt": "Qual comando mostra a idade, o vencimento e as demais regras de expiração da senha de ana sem alterá-las?",
+    "options": [
+      "chage -E 0 ana",
+      "chage -l ana",
+      "passwd -l ana",
+      "usermod -L ana"
+    ],
+    "key": [
+      1
+    ],
+    "explanation": "chage -l lista informações; as outras opções mostradas podem alterar o acesso.",
+    "reference": "https://learning.lpi.org/pdfstore/LPI-Learning-Material-102-500-pt.pdf"
+  },
+  {
+    "id": "CB-102-023",
+    "source": "Complementar",
+    "topic": 110,
+    "prompt": "Qual ferramenta protege contra erros de sintaxe ao editar as regras principais de sudo?",
+    "options": [
+      "sudo -l",
+      "chmod 0440",
+      "visudo",
+      "su -"
+    ],
+    "key": [
+      2
+    ],
+    "explanation": "visudo usa bloqueio e verifica sintaxe antes de salvar.",
+    "reference": "https://learning.lpi.org/pdfstore/LPI-Learning-Material-102-500-pt.pdf"
+  },
+  {
+    "id": "CB-102-024",
+    "source": "Complementar",
+    "topic": 110,
+    "prompt": "Num host com systemd, qual comando lista unidades de socket carregadas, inclusive as inativas, sem modificar o estado?",
+    "options": [
+      "systemctl start sockets.target",
+      "systemctl disable --now foo.socket",
+      "ss -lun",
+      "systemctl list-units --type=socket --all"
+    ],
+    "key": [
+      3
+    ],
+    "explanation": "list-units consulta o estado carregado; ss mostra sockets de execução, não unidades inativas.",
+    "reference": "https://learning.lpi.org/pdfstore/LPI-Learning-Material-102-500-pt.pdf"
+  },
+  {
+    "id": "CB-102-025",
+    "source": "Complementar",
+    "topic": 110,
+    "prompt": "Para acessar outro servidor por SSH usando autenticação por chave, qual material deve ser registrado no authorized_keys da conta remota?",
+    "options": [
+      "A senha do usuário local",
+      "A chave privada do servidor",
+      "A chave privada do cliente",
+      "A chave pública do cliente"
+    ],
+    "key": [
+      3
+    ],
+    "explanation": "A chave privada fica com o cliente; o servidor autoriza a chave pública correspondente.",
+    "reference": "https://learning.lpi.org/pdfstore/LPI-Learning-Material-102-500-pt.pdf"
+  },
+  {
+    "id": "CB-102-026",
+    "source": "Complementar",
+    "topic": 110,
+    "prompt": "Para cifrar um arquivo com GnuPG de modo que só Bruno possa decifrá-lo, qual chave pública é usada na cifragem assimétrica?",
+    "options": [
+      "Nenhuma; sua chave privada basta",
+      "A chave pública de quem envia",
+      "A chave pública do servidor SMTP",
+      "A chave pública de Bruno"
+    ],
+    "key": [
+      3
+    ],
+    "explanation": "O destinatário usa a chave privada correspondente à sua própria chave pública para decifrar.",
+    "reference": "https://learning.lpi.org/pdfstore/LPI-Learning-Material-102-500-pt.pdf"
+  },
+  {
+    "id": "CB-101-030",
+    "source": "Complementar",
+    "topic": 101,
+    "prompt": "Em Linux, qual arquivo virtual mostra os argumentos que o carregador passou ao kernel no boot atual? Digite o caminho absoluto.",
+    "options": [],
+    "key": [
+      "/proc/cmdline"
+    ],
+    "explanation": "/proc/cmdline expõe a linha de comando do kernel em execução.",
+    "reference": "https://learning.lpi.org/pdfstore/LPI-Learning-Material-101-500-pt.pdf"
+  },
+  {
+    "id": "CB-101-031",
+    "source": "Complementar",
+    "topic": 102,
+    "prompt": "Em uma distribuição RPM com DNF, qual ferramenta resolve dependências de um pacote que você vai instalar pelo repositório configurado?",
+    "options": [
+      "rpm -q",
+      "dnf install",
+      "ldd",
+      "dpkg -i"
+    ],
+    "key": [
+      1
+    ],
+    "explanation": "DNF resolve dependências pelo repositório; rpm -q faz consultas e não instala.",
+    "reference": "https://learning.lpi.org/pdfstore/LPI-Learning-Material-101-500-pt.pdf"
+  },
+  {
+    "id": "CB-101-032",
+    "source": "Complementar",
+    "topic": 103,
+    "prompt": "Você quer compactar um diretório chamado projeto em um tar gzip. Qual linha cria o arquivo em vez de extraí-lo?",
+    "options": [
+      "tar -tzf projeto.tar.gz projeto",
+      "tar -czf projeto.tar.gz projeto",
+      "tar -xzf projeto.tar.gz projeto",
+      "gzip -d projeto.tar.gz"
+    ],
+    "key": [
+      1
+    ],
+    "explanation": "-c cria o tar, -z comprime com gzip e -f recebe o nome do arquivo.",
+    "reference": "https://learning.lpi.org/pdfstore/LPI-Learning-Material-101-500-pt.pdf"
+  },
+  {
+    "id": "CB-102-027",
+    "source": "Complementar",
+    "topic": 109,
+    "prompt": "A aplicação não resolve app.exemplo.test, mas dig retorna o IP esperado. Qual comando ajuda a testar a resolução pela configuração NSS do host, como a aplicação pode usar?",
+    "options": [
+      "ss -ln",
+      "dig -x 192.0.2.5",
+      "ip addr show",
+      "getent hosts app.exemplo.test"
+    ],
+    "key": [
+      3
+    ],
+    "explanation": "getent consulta a base hosts pelo NSS; dig consulta DNS diretamente.",
+    "reference": "https://learning.lpi.org/pdfstore/LPI-Learning-Material-102-500-pt.pdf"
+  },
+  {
+    "id": "CB-102-028",
+    "source": "Complementar",
+    "topic": 110,
+    "prompt": "Selecione duas práticas corretas ao configurar acesso administrativo por chave SSH.",
+    "options": [
+      "Publicar a chave privada no authorized_keys",
+      "Verificar a identidade da chave do host antes de aceitá-la",
+      "Desabilitar a verificação de chaves de host para todos os destinos",
+      "Manter a chave privada protegida no cliente"
+    ],
+    "key": [
+      1,
+      3
+    ],
+    "explanation": "A chave privada autentica o cliente e não deve ser compartilhada; a chave do host autentica o servidor.",
+    "reference": "https://learning.lpi.org/pdfstore/LPI-Learning-Material-102-500-pt.pdf"
+  },
+  {
+    "id": "4l-1",
+    "topic": 101,
+    "source": "4Linux",
+    "prompt": "Que sistema virtual expõe atributos de dispositivos?",
+    "options": [
+      "/sys",
+      "/boot",
+      "/var",
+      "/etc"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "O sysfs apresenta objetos e atributos do kernel."
+  },
+  {
+    "id": "4l-2",
+    "topic": 101,
+    "source": "4Linux",
+    "prompt": "Que serviço aplica regras ao conectar um dispositivo?",
+    "options": [
+      "udev",
+      "cron",
+      "GRUB",
+      "CUPS"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "O udev trata eventos de dispositivos do kernel."
+  },
+  {
+    "id": "4l-3",
+    "topic": 101,
+    "source": "4Linux",
+    "prompt": "Que caminho indica boot por EFI em um kernel com suporte EFI ativo?",
+    "options": [
+      "/sys/firmware/efi",
+      "/boot/grub",
+      "/dev/efi",
+      "/proc/efi"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "O kernel expõe as interfaces do firmware nesse diretório."
+  },
+  {
+    "id": "4l-4",
+    "topic": 101,
+    "source": "4Linux",
+    "prompt": "Como consultar o journal do boot atual com a opção curta?",
+    "options": [],
+    "key": [
+      "journalctl -b"
+    ],
+    "explanation": "O filtro -b sem índice seleciona a inicialização atual."
+  },
+  {
+    "id": "4l-5",
+    "topic": 101,
+    "source": "4Linux",
+    "prompt": "Que comando lê o buffer de mensagens do kernel?",
+    "options": [],
+    "key": [
+      "dmesg"
+    ],
+    "explanation": "Ele consulta o buffer circular de mensagens."
+  },
+  {
+    "id": "4l-6",
+    "topic": 101,
+    "source": "4Linux",
+    "prompt": "Como mudar imediatamente para modo multiusuário sem interface gráfica?",
+    "options": [
+      "systemctl isolate multi-user.target",
+      "systemctl get-default",
+      "systemctl set-default multi-user.target",
+      "systemctl enable graphical.target"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "isolate ativa o alvo e interrompe unidades dispensáveis."
+  },
+  {
+    "id": "4l-7",
+    "topic": 101,
+    "source": "4Linux",
+    "prompt": "Qual alvo oferece o ambiente mínimo do systemd para recuperação?",
+    "options": [
+      "emergency.target",
+      "graphical.target",
+      "default.target",
+      "reboot.target"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "O modo de emergência inicia o mínimo de serviços."
+  },
+  {
+    "id": "4l-8",
+    "topic": 101,
+    "source": "4Linux",
+    "prompt": "Que comando envia um aviso a todos os terminais disponíveis dos usuários conectados?",
+    "options": [],
+    "key": [
+      "wall"
+    ],
+    "explanation": "wall distribui uma mensagem aos terminais que aceitam avisos."
+  },
+  {
+    "id": "4l-9",
+    "topic": 102,
+    "source": "4Linux",
+    "prompt": "Que montagem isola os arquivos pessoais dos usuários?",
+    "options": [
+      "/home",
+      "/var",
+      "/boot",
+      "/run"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "As contas comuns costumam ter seus diretórios sob /home."
+  },
+  {
+    "id": "4l-10",
+    "topic": 102,
+    "source": "4Linux",
+    "prompt": "No LVM, que camada agrega volumes físicos?",
+    "options": [
+      "VG",
+      "LV",
+      "ESP",
+      "MBR"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "Um grupo de volumes reúne espaço de um ou mais PVs."
+  },
+  {
+    "id": "4l-11",
+    "topic": 102,
+    "source": "4Linux",
+    "prompt": "Que utilitário instala o GRUB 2?",
+    "options": [
+      "grub-install",
+      "grub-mkconfig",
+      "update-grub",
+      "ldconfig"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "A instalação do carregador é distinta da geração do menu."
+  },
+  {
+    "id": "4l-12",
+    "topic": 102,
+    "source": "4Linux",
+    "prompt": "Onde ficam os scripts de geração do menu GRUB 2 no Debian?",
+    "options": [
+      "/etc/grub.d",
+      "/etc/default",
+      "/var/grub",
+      "/boot/efi"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "O gerador executa os scripts habilitados nesse diretório."
+  },
+  {
+    "id": "4l-13",
+    "topic": 102,
+    "source": "4Linux",
+    "prompt": "Que comando atualiza o cache de bibliotecas compartilhadas?",
+    "options": [],
+    "key": [
+      "ldconfig"
+    ],
+    "explanation": "Ele atualiza o cache do carregador dinâmico e os links necessários."
+  },
+  {
+    "id": "4l-14",
+    "topic": 102,
+    "source": "4Linux",
+    "prompt": "Como listar arquivos de um pacote Debian instalado?",
+    "options": [
+      "dpkg -L demo",
+      "dpkg -S demo",
+      "apt search demo",
+      "dpkg -r demo"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "A opção -L lista os caminhos registrados para o pacote."
+  },
+  {
+    "id": "4l-15",
+    "topic": 102,
+    "source": "4Linux",
+    "prompt": "Que operação APT remove também as configurações gerenciadas pelo pacote?",
+    "options": [
+      "purge",
+      "remove",
+      "update",
+      "search"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "purge solicita a exclusão dos arquivos de configuração registrados."
+  },
+  {
+    "id": "4l-16",
+    "topic": 102,
+    "source": "4Linux",
+    "prompt": "Que ferramenta consulta o conteúdo de pacotes Debian ainda não instalados a partir de índices Contents?",
+    "options": [
+      "apt-file",
+      "dpkg -L",
+      "ldd",
+      "apt-mark"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "apt-file pesquisa índices de arquivos dos repositórios."
+  },
+  {
+    "id": "4l-17",
+    "topic": 102,
+    "source": "4Linux",
+    "prompt": "Como listar o conteúdo de demo.rpm antes de instalar?",
+    "options": [
+      "rpm -qpl demo.rpm",
+      "rpm -ql demo.rpm",
+      "rpm -qi demo.rpm",
+      "rpm -V demo.rpm"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "-p seleciona um arquivo de pacote e -l lista arquivos."
+  },
+  {
+    "id": "4l-18",
+    "topic": 102,
+    "source": "4Linux",
+    "prompt": "Qual comando lista os repositórios DNF habilitados?",
+    "options": [
+      "dnf repolist",
+      "dnf history",
+      "dnf clean all",
+      "dnf check"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "repolist consulta os repositórios habilitados por padrão."
+  },
+  {
+    "id": "4l-19",
+    "topic": 102,
+    "source": "4Linux",
+    "prompt": "Qual gerenciador é típico do openSUSE?",
+    "options": [
+      "zypper",
+      "apt",
+      "dpkg",
+      "pacman"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "Zypper trabalha com pacotes RPM no ecossistema SUSE."
+  },
+  {
+    "id": "4l-20",
+    "topic": 102,
+    "source": "4Linux",
+    "prompt": "O que precisa ter identidade própria após clonar uma VM? Escolha duas opções.",
+    "options": [
+      "Chaves SSH do host",
+      "machine-id",
+      "Nome do kernel Linux",
+      "Nome do diretório /etc"
+    ],
+    "key": [
+      0,
+      1
+    ],
+    "explanation": "A máquina clonada deve ter identificadores e chaves de host únicos."
+  },
+  {
+    "id": "4l-21",
+    "topic": 103,
+    "source": "4Linux",
+    "prompt": "Qual comando exibe o diretório de trabalho atual?",
+    "options": [],
+    "key": [
+      "pwd"
+    ],
+    "explanation": "pwd mostra o caminho do diretório corrente."
+  },
+  {
+    "id": "4l-22",
+    "topic": 103,
+    "source": "4Linux",
+    "prompt": "Que expansão fornece o PID do shell Bash principal?",
+    "options": [
+      "$$",
+      "$?",
+      "$!",
+      "$#"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "Dois cifrões expandem o identificador do shell."
+  },
+  {
+    "id": "4l-23",
+    "topic": 103,
+    "source": "4Linux",
+    "prompt": "Que comando identifica como o Bash interpreta um nome, inclusive aliases?",
+    "options": [
+      "type",
+      "find",
+      "locate",
+      "basename"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "type distingue funções, aliases, comandos internos e executáveis."
+  },
+  {
+    "id": "4l-24",
+    "topic": 103,
+    "source": "4Linux",
+    "prompt": "Que variável lista os diretórios de busca de executáveis?",
+    "options": [],
+    "key": [
+      "PATH"
+    ],
+    "explanation": "Os diretórios de PATH são separados por dois-pontos."
+  },
+  {
+    "id": "4l-25",
+    "topic": 103,
+    "source": "4Linux",
+    "prompt": "Como eliminar linhas repetidas mesmo quando estão separadas e ordenar a saída?",
+    "options": [
+      "sort -u dados",
+      "uniq dados",
+      "sort -r dados",
+      "uniq -c dados"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "A opção -u do sort retém uma linha por valor."
+  },
+  {
+    "id": "4l-26",
+    "topic": 103,
+    "source": "4Linux",
+    "prompt": "Qual comando troca todas as ocorrências de dev por prod em cada linha?",
+    "options": [
+      "sed 's/dev/prod/g' app",
+      "sed 's/dev/prod/' app",
+      "sed 's/prod/dev/g' app",
+      "grep -v dev app"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "O modificador g aplica a troca a cada ocorrência da linha."
+  },
+  {
+    "id": "4l-27",
+    "topic": 103,
+    "source": "4Linux",
+    "prompt": "Qual opção de cp preserva a árvore, links e atributos no GNU/Linux?",
+    "options": [
+      "cp -a",
+      "cp -L",
+      "cp -n",
+      "cp -l"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "O modo archive copia recursivamente e preserva atributos."
+  },
+  {
+    "id": "4l-28",
+    "topic": 103,
+    "source": "4Linux",
+    "prompt": "Que padrão corresponde apenas a a.log ou b.log?",
+    "options": [
+      "[ab].log",
+      "[ab]*.log",
+      "*.log",
+      "[ab]?.log"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "A classe entre colchetes ocupa um único caractere."
+  },
+  {
+    "id": "4l-29",
+    "topic": 103,
+    "source": "4Linux",
+    "prompt": "Qual comando cria inclusive os diretórios pais ausentes?",
+    "options": [
+      "mkdir -p a/b",
+      "mkdir -m a/b",
+      "touch a/b",
+      "rmdir -p a/b"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "-p cria os níveis necessários."
+  },
+  {
+    "id": "4l-30",
+    "topic": 103,
+    "source": "4Linux",
+    "prompt": "Como listar o conteúdo de um tar gzip sem extraí-lo?",
+    "options": [
+      "tar -tzf dados.tar.gz",
+      "tar -xzf dados.tar.gz",
+      "tar -czf dados.tar.gz",
+      "gzip -d dados.tar.gz"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "-t lista os membros do arquivo."
+  },
+  {
+    "id": "4l-31",
+    "topic": 103,
+    "source": "4Linux",
+    "prompt": "Qual operador acrescenta a saída padrão a um arquivo?",
+    "options": [
+      ">>",
+      ">",
+      "2>",
+      "<"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "O redirecionamento duplo abre em modo de acréscimo."
+  },
+  {
+    "id": "4l-32",
+    "topic": 103,
+    "source": "4Linux",
+    "prompt": "Como enviar apenas erros ao arquivo erros.log?",
+    "options": [
+      "cmd 2>erros.log",
+      "cmd >erros.log",
+      "cmd <erros.log",
+      "cmd &>erros.log"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "O descritor 2 representa stderr."
+  },
+  {
+    "id": "4l-33",
+    "topic": 103,
+    "source": "4Linux",
+    "prompt": "Que opções preservam nomes com espaços entre find e xargs? Escolha duas.",
+    "options": [
+      "find -print0",
+      "xargs -0",
+      "find -print",
+      "xargs -n 1"
+    ],
+    "key": [
+      0,
+      1
+    ],
+    "explanation": "O byte NUL separa os nomes em ambas as pontas."
+  },
+  {
+    "id": "4l-34",
+    "topic": 103,
+    "source": "4Linux",
+    "prompt": "Que descritor representa a entrada padrão?",
+    "options": [
+      "0",
+      "1",
+      "2",
+      "3"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "Os três descritores iniciais são entrada, saída e erro."
+  },
+  {
+    "id": "4l-35",
+    "topic": 103,
+    "source": "4Linux",
+    "prompt": "Como retomar o job 2 em segundo plano?",
+    "options": [
+      "bg %2",
+      "fg %2",
+      "jobs %2",
+      "kill -STOP %2"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "bg continua a tarefa em segundo plano."
+  },
+  {
+    "id": "4l-36",
+    "topic": 103,
+    "source": "4Linux",
+    "prompt": "Qual sinal é enviado por padrão por kill?",
+    "options": [
+      "SIGTERM",
+      "SIGKILL",
+      "SIGSTOP",
+      "SIGCONT"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "SIGTERM permite ao processo tratar o encerramento."
+  },
+  {
+    "id": "4l-37",
+    "topic": 103,
+    "source": "4Linux",
+    "prompt": "Como listar os jobs do shell atual? Digite só o comando.",
+    "options": [],
+    "key": [
+      "jobs"
+    ],
+    "explanation": "A tabela de jobs pertence à sessão do shell."
+  },
+  {
+    "id": "4l-38",
+    "topic": 103,
+    "source": "4Linux",
+    "prompt": "Que ferramenta mostra uma visão dinâmica dos processos?",
+    "options": [
+      "top",
+      "ps",
+      "jobs",
+      "uptime"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "top atualiza periodicamente a lista de processos."
+  },
+  {
+    "id": "4l-39",
+    "topic": 103,
+    "source": "4Linux",
+    "prompt": "Como iniciar tarefa com ajuste de niceness de mais 12?",
+    "options": [
+      "nice -n 12 tarefa",
+      "renice -p 12 tarefa",
+      "kill -12 tarefa",
+      "nice -n -12 tarefa"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "nice aplica o ajuste ao novo processo."
+  },
+  {
+    "id": "4l-40",
+    "topic": 103,
+    "source": "4Linux",
+    "prompt": "Que valor de nice concede menor prioridade entre estes?",
+    "options": [
+      "19",
+      "0",
+      "-10",
+      "-20"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "Valores maiores de nice reduzem a preferência de CPU."
+  },
+  {
+    "id": "4l-41",
+    "topic": 103,
+    "source": "4Linux",
+    "prompt": "Que ERE aceita apenas linhas com um ou mais dígitos?",
+    "options": [
+      "^[0-9]+$",
+      "^[0-9]?$",
+      "[0-9]+",
+      "^[0-9]$"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "As âncoras delimitam a linha e + exige pelo menos um dígito."
+  },
+  {
+    "id": "4l-42",
+    "topic": 103,
+    "source": "4Linux",
+    "prompt": "Qual opção do GNU grep imprime só os trechos encontrados?",
+    "options": [
+      "-o",
+      "-v",
+      "-l",
+      "-n"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "-o restringe a saída às ocorrências."
+  },
+  {
+    "id": "4l-43",
+    "topic": 103,
+    "source": "4Linux",
+    "prompt": "Que opção do grep inverte a seleção de linhas?",
+    "options": [],
+    "key": [
+      "-v"
+    ],
+    "explanation": "A inversão seleciona as linhas sem correspondência."
+  },
+  {
+    "id": "4l-44",
+    "topic": 103,
+    "source": "4Linux",
+    "prompt": "Como sair do vi descartando alterações? Inclua os dois-pontos.",
+    "options": [],
+    "key": [
+      ":q!"
+    ],
+    "explanation": "O ponto de exclamação força a saída."
+  },
+  {
+    "id": "4l-45",
+    "topic": 103,
+    "source": "4Linux",
+    "prompt": "Qual tecla do vi inicia inserção antes do cursor?",
+    "options": [
+      "i",
+      "a",
+      "x",
+      "u"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "i inicia inserção na posição atual."
+  },
+  {
+    "id": "4l-46",
+    "topic": 103,
+    "source": "4Linux",
+    "prompt": "Como salvar e sair do vi com um comando iniciado por dois-pontos e duas letras, começando por w?",
+    "options": [],
+    "key": [
+      ":wq"
+    ],
+    "explanation": "w grava e q encerra o editor."
+  },
+  {
+    "id": "4l-47",
+    "topic": 104,
+    "source": "4Linux",
+    "prompt": "Que ferramenta cria a assinatura de swap?",
+    "options": [],
+    "key": [
+      "mkswap"
+    ],
+    "explanation": "Ela prepara a área antes de swapon."
+  },
+  {
+    "id": "4l-48",
+    "topic": 104,
+    "source": "4Linux",
+    "prompt": "Como formatar uma partição de laboratório vazia em XFS?",
+    "options": [
+      "mkfs.xfs /dev/sdb1",
+      "xfs_repair /dev/sdb1",
+      "mkfs.ext4 /dev/sdb1",
+      "blkid /dev/sdb1"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "mkfs.xfs cria as estruturas do XFS."
+  },
+  {
+    "id": "4l-49",
+    "topic": 104,
+    "source": "4Linux",
+    "prompt": "Qual ferramenta repara um XFS desmontado?",
+    "options": [
+      "xfs_repair",
+      "e2fsck",
+      "tune2fs",
+      "mkswap"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "O utilitário é específico para XFS."
+  },
+  {
+    "id": "4l-50",
+    "topic": 104,
+    "source": "4Linux",
+    "prompt": "Como resumir o espaço usado pela árvore /dados?",
+    "options": [
+      "du -sh /dados",
+      "df -h /dados",
+      "du -ah /dados",
+      "ls -lh /dados"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "-s resume a árvore e -h formata os tamanhos."
+  },
+  {
+    "id": "4l-51",
+    "topic": 104,
+    "source": "4Linux",
+    "prompt": "Como montar /dados com uma entrada pronta no fstab?",
+    "options": [
+      "mount /dados",
+      "umount /dados",
+      "mount -t /dados",
+      "findmnt /dados"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "mount consulta a entrada pelo ponto de montagem."
+  },
+  {
+    "id": "4l-52",
+    "topic": 104,
+    "source": "4Linux",
+    "prompt": "Quais comandos exibem montagens ativas? Escolha dois.",
+    "options": [
+      "findmnt",
+      "mount sem argumentos",
+      "mkfs.ext4 -n",
+      "blkid -p"
+    ],
+    "key": [
+      0,
+      1
+    ],
+    "explanation": "Ambos consultam a tabela de montagens."
+  },
+  {
+    "id": "4l-53",
+    "topic": 104,
+    "source": "4Linux",
+    "prompt": "Qual opção do fstab evita a montagem automática com mount -a?",
+    "options": [
+      "noauto",
+      "defaults",
+      "auto",
+      "ro"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "noauto exclui a entrada da montagem em lote."
+  },
+  {
+    "id": "4l-54",
+    "topic": 104,
+    "source": "4Linux",
+    "prompt": "Qual modo representa rwxr-x---?",
+    "options": [
+      "750",
+      "705",
+      "754",
+      "740"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "Os campos valem 7, 5 e 0."
+  },
+  {
+    "id": "4l-55",
+    "topic": 104,
+    "source": "4Linux",
+    "prompt": "Que bit restringe a remoção de arquivos alheios em /tmp?",
+    "options": [
+      "sticky",
+      "SUID",
+      "SGID",
+      "exec"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "A remoção fica reservada ao dono do arquivo, do diretório ou a usuários privilegiados."
+  },
+  {
+    "id": "4l-56",
+    "topic": 104,
+    "source": "4Linux",
+    "prompt": "Que comando altera o proprietário de um arquivo?",
+    "options": [],
+    "key": [
+      "chown"
+    ],
+    "explanation": "chown altera o dono e opcionalmente o grupo."
+  },
+  {
+    "id": "4l-57",
+    "topic": 104,
+    "source": "4Linux",
+    "prompt": "Como criar atalho simbólico para /srv/dados?",
+    "options": [
+      "ln -s /srv/dados atalho",
+      "ln /srv/dados atalho",
+      "ln -s atalho /srv/dados",
+      "cp /srv/dados atalho"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "O destino vem antes do nome do link."
+  },
+  {
+    "id": "4l-58",
+    "topic": 104,
+    "source": "4Linux",
+    "prompt": "Qual link pode atravessar sistemas de arquivos?",
+    "options": [
+      "Simbólico",
+      "Físico",
+      "Hard link",
+      "Entrada de mesmo inode"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "Um link simbólico guarda um caminho."
+  },
+  {
+    "id": "4l-59",
+    "topic": 104,
+    "source": "4Linux",
+    "prompt": "Onde se instala software local segundo o FHS?",
+    "options": [
+      "/usr/local",
+      "/var/cache",
+      "/proc",
+      "/dev"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "Essa hierarquia é reservada ao administrador local."
+  },
+  {
+    "id": "4l-60",
+    "topic": 104,
+    "source": "4Linux",
+    "prompt": "Qual comando procura binários, fontes e manuais em caminhos usuais?",
+    "options": [],
+    "key": [
+      "whereis"
+    ],
+    "explanation": "O whereis consulta locais conhecidos para essas categorias."
+  },
+  {
+    "id": "4l-61",
+    "topic": 105,
+    "source": "4Linux",
+    "prompt": "Que arquivo pessoal o Bash interativo sem login lê normalmente?",
+    "options": [
+      "~/.bashrc",
+      "~/.bash_profile",
+      "~/.profile",
+      "~/.bash_logout"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "O bashrc inicializa a sessão interativa sem login."
+  },
+  {
+    "id": "4l-62",
+    "topic": 105,
+    "source": "4Linux",
+    "prompt": "Como remover o alias ll?",
+    "options": [
+      "unalias ll",
+      "unset ll",
+      "export ll",
+      "alias -p ll"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "unalias remove a definição do alias."
+  },
+  {
+    "id": "4l-63",
+    "topic": 105,
+    "source": "4Linux",
+    "prompt": "Como acrescentar /opt/bin ao fim do PATH?",
+    "options": [
+      "export PATH=\"$PATH:/opt/bin\"",
+      "export PATH=/opt/bin",
+      "export PATH=\"PATH:/opt/bin\"",
+      "export PATH=\"$PATH /opt/bin\""
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "A expansão conserva o valor anterior e o separador é dois-pontos."
+  },
+  {
+    "id": "4l-64",
+    "topic": 105,
+    "source": "4Linux",
+    "prompt": "Que comando lê um arquivo no próprio shell Bash, além de ponto?",
+    "options": [],
+    "key": [
+      "source"
+    ],
+    "explanation": "source aplica as alterações na sessão atual."
+  },
+  {
+    "id": "4l-65",
+    "topic": 105,
+    "source": "4Linux",
+    "prompt": "Qual operador de test significa maior que entre inteiros?",
+    "options": [],
+    "key": [
+      "-gt"
+    ],
+    "explanation": "O operador compara valores numéricos."
+  },
+  {
+    "id": "4l-66",
+    "topic": 105,
+    "source": "4Linux",
+    "prompt": "Quais palavras iniciam laços em Bash? Escolha duas.",
+    "options": [
+      "for",
+      "while",
+      "if",
+      "case"
+    ],
+    "key": [
+      0,
+      1
+    ],
+    "explanation": "for percorre itens e while repete enquanto o teste tem sucesso."
+  },
+  {
+    "id": "4l-67",
+    "topic": 105,
+    "source": "4Linux",
+    "prompt": "Qual expansão fornece a quantidade de argumentos posicionais?",
+    "options": [
+      "$#",
+      "$@",
+      "$$",
+      "$?"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "O símbolo # indica a contagem."
+  },
+  {
+    "id": "4l-68",
+    "topic": 105,
+    "source": "4Linux",
+    "prompt": "Qual comando encerra um script com sucesso explícito?",
+    "options": [
+      "exit 0",
+      "exit 1",
+      "false",
+      "break 1"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "O código zero indica sucesso."
+  },
+  {
+    "id": "4l-69",
+    "topic": 106,
+    "source": "4Linux",
+    "prompt": "Que variável seleciona o display do cliente X11?",
+    "options": [],
+    "key": [
+      "DISPLAY"
+    ],
+    "explanation": "O valor identifica o servidor e o display."
+  },
+  {
+    "id": "4l-70",
+    "topic": 106,
+    "source": "4Linux",
+    "prompt": "Qual ferramenta consulta e configura saídas de vídeo no X11?",
+    "options": [
+      "xrandr",
+      "xauth",
+      "xhost",
+      "startx"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "RandR permite alterar resolução e disposição das telas."
+  },
+  {
+    "id": "4l-71",
+    "topic": 106,
+    "source": "4Linux",
+    "prompt": "Quais são gerenciadores de login? Escolha dois.",
+    "options": [
+      "GDM",
+      "LightDM",
+      "Xfce",
+      "xrandr"
+    ],
+    "key": [
+      0,
+      1
+    ],
+    "explanation": "Ambos iniciam a sessão gráfica após a autenticação."
+  },
+  {
+    "id": "4l-72",
+    "topic": 106,
+    "source": "4Linux",
+    "prompt": "Que recurso permite digitar usando só o ponteiro?",
+    "options": [
+      "Teclado virtual",
+      "Alto contraste",
+      "Zoom",
+      "Leitor de tela"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "As teclas na tela podem ser acionadas pelo mouse."
+  },
+  {
+    "id": "4l-73",
+    "topic": 107,
+    "source": "4Linux",
+    "prompt": "Como criar ana com diretório pessoal?",
+    "options": [
+      "useradd -m ana",
+      "useradd -M ana",
+      "groupadd ana",
+      "usermod -d /home/ana ana"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "-m solicita a criação do diretório."
+  },
+  {
+    "id": "4l-74",
+    "topic": 107,
+    "source": "4Linux",
+    "prompt": "Onde ficam hashes locais de senha em sistemas shadow?",
+    "options": [],
+    "key": [
+      "/etc/shadow"
+    ],
+    "explanation": "O arquivo restringe acesso aos hashes e à validade."
+  },
+  {
+    "id": "4l-75",
+    "topic": 107,
+    "source": "4Linux",
+    "prompt": "Qual arquivo guarda dados protegidos dos grupos?",
+    "options": [
+      "/etc/gshadow",
+      "/etc/passwd",
+      "/etc/login.defs",
+      "/etc/skel"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "gshadow contém os campos protegidos dos grupos."
+  },
+  {
+    "id": "4l-76",
+    "topic": 107,
+    "source": "4Linux",
+    "prompt": "Que comando mostra UID e grupos da conta atual?",
+    "options": [],
+    "key": [
+      "id"
+    ],
+    "explanation": "id exibe identificadores de usuário e grupo."
+  },
+  {
+    "id": "4l-77",
+    "topic": 107,
+    "source": "4Linux",
+    "prompt": "Como definir /bin/bash como shell de ana com usermod?",
+    "options": [
+      "usermod -s /bin/bash ana",
+      "usermod -d /bin/bash ana",
+      "usermod -g bash ana",
+      "useradd -m ana"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "-s seleciona o shell de login."
+  },
+  {
+    "id": "4l-78",
+    "topic": 107,
+    "source": "4Linux",
+    "prompt": "Que expressão cron indica 08h30 de segunda a sexta?",
+    "options": [
+      "30 8 * * 1-5",
+      "8 30 * * 1-5",
+      "30 8 1-5 * *",
+      "30 8 * 1-5 *"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "Os primeiros campos indicam minuto e hora e o último indica o dia da semana."
+  },
+  {
+    "id": "4l-79",
+    "topic": 107,
+    "source": "4Linux",
+    "prompt": "Como listar o crontab pessoal?",
+    "options": [
+      "crontab -l",
+      "crontab -e",
+      "crontab -r",
+      "cron -f"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "-l lista as entradas do usuário."
+  },
+  {
+    "id": "4l-80",
+    "topic": 107,
+    "source": "4Linux",
+    "prompt": "Que campo extra existe em /etc/crontab após o horário?",
+    "options": [
+      "Usuário",
+      "Fuso",
+      "Código de saída",
+      "PID"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "A tabela global identifica a conta de execução."
+  },
+  {
+    "id": "4l-81",
+    "topic": 107,
+    "source": "4Linux",
+    "prompt": "Como listar tarefas pendentes do at com o comando dedicado?",
+    "options": [],
+    "key": [
+      "atq"
+    ],
+    "explanation": "atq exibe a fila de execuções."
+  },
+  {
+    "id": "4l-82",
+    "topic": 107,
+    "source": "4Linux",
+    "prompt": "Como listar os locales disponíveis?",
+    "options": [
+      "locale -a",
+      "locale -k",
+      "date -R",
+      "localectl status"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "-a enumera os locales instalados."
+  },
+  {
+    "id": "4l-83",
+    "topic": 107,
+    "source": "4Linux",
+    "prompt": "Que variável seleciona o fuso de um processo?",
+    "options": [],
+    "key": [
+      "TZ"
+    ],
+    "explanation": "TZ pode substituir o fuso herdado do sistema."
+  },
+  {
+    "id": "4l-84",
+    "topic": 107,
+    "source": "4Linux",
+    "prompt": "Qual categoria de locale controla a ordem de classificação?",
+    "options": [
+      "LC_COLLATE",
+      "LC_TIME",
+      "LC_NUMERIC",
+      "LC_MESSAGES"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "A colação define como ordenar caracteres."
+  },
+  {
+    "id": "4l-85",
+    "topic": 108,
+    "source": "4Linux",
+    "prompt": "Como ajustar o fuso com systemd?",
+    "options": [
+      "timedatectl set-timezone America/Sao_Paulo",
+      "date --set America/Sao_Paulo",
+      "locale America/Sao_Paulo",
+      "hwclock -w"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "set-timezone seleciona a zona pelo nome."
+  },
+  {
+    "id": "4l-86",
+    "topic": 108,
+    "source": "4Linux",
+    "prompt": "Como ajustar a hora do sistema a partir do relógio de hardware?",
+    "options": [
+      "hwclock --hctosys",
+      "hwclock --systohc",
+      "date --utc",
+      "timedatectl list-timezones"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "hctosys copia do hardware para o sistema."
+  },
+  {
+    "id": "4l-87",
+    "topic": 108,
+    "source": "4Linux",
+    "prompt": "Como consultar fontes de tempo do chronyd?",
+    "options": [
+      "chronyc sources",
+      "chronyc makestep",
+      "date +%s",
+      "hwclock --show"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "sources mostra medições e seleção das fontes."
+  },
+  {
+    "id": "4l-88",
+    "topic": 108,
+    "source": "4Linux",
+    "prompt": "Como filtrar o journal pela unidade cron.service?",
+    "options": [
+      "journalctl -u cron.service",
+      "journalctl -k cron.service",
+      "journalctl -p cron.service",
+      "journalctl -b cron.service"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "-u restringe por unidade."
+  },
+  {
+    "id": "4l-89",
+    "topic": 108,
+    "source": "4Linux",
+    "prompt": "Que seletor syslog inclui err e níveis mais graves de todas as origens?",
+    "options": [
+      "*.err",
+      "err.*",
+      "*.=err",
+      "*.info"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "O asterisco inclui as origens e err define o limite de gravidade."
+  },
+  {
+    "id": "4l-90",
+    "topic": 108,
+    "source": "4Linux",
+    "prompt": "Qual ferramenta gerencia a rotação de logs?",
+    "options": [],
+    "key": [
+      "logrotate"
+    ],
+    "explanation": "Ela aplica políticas de retenção e compactação."
+  },
+  {
+    "id": "4l-91",
+    "topic": 108,
+    "source": "4Linux",
+    "prompt": "Como enviar teste com prioridade user.notice?",
+    "options": [
+      "logger -p user.notice teste",
+      "logger -t user.notice teste",
+      "journalctl -p user.notice teste",
+      "dmesg -l teste"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "-p seleciona origem e prioridade."
+  },
+  {
+    "id": "4l-92",
+    "topic": 108,
+    "source": "4Linux",
+    "prompt": "Que comando reconstrói a base tradicional de aliases de e-mail?",
+    "options": [],
+    "key": [
+      "newaliases"
+    ],
+    "explanation": "Ele atualiza o mapa usado pelo MTA."
+  },
+  {
+    "id": "4l-93",
+    "topic": 108,
+    "source": "4Linux",
+    "prompt": "Que agente transfere mensagens entre servidores?",
+    "options": [
+      "MTA",
+      "MUA",
+      "NSS",
+      "NTP"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "O agente de transferência encaminha as mensagens."
+  },
+  {
+    "id": "4l-94",
+    "topic": 108,
+    "source": "4Linux",
+    "prompt": "Qual comando tradicional mostra a fila de correio?",
+    "options": [],
+    "key": [
+      "mailq"
+    ],
+    "explanation": "mailq lista as mensagens pendentes."
+  },
+  {
+    "id": "4l-95",
+    "topic": 108,
+    "source": "4Linux",
+    "prompt": "Como obter um panorama completo do CUPS?",
+    "options": [
+      "lpstat -t",
+      "lp -d",
+      "lprm -",
+      "cancel -a"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "-t reúne informações sobre destinos e trabalhos."
+  },
+  {
+    "id": "4l-96",
+    "topic": 108,
+    "source": "4Linux",
+    "prompt": "Que protocolo de impressão utiliza normalmente a porta 631?",
+    "options": [
+      "IPP",
+      "IMAP",
+      "NTP",
+      "DNS"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "IPP é o protocolo de impressão usado pelo CUPS."
+  },
+  {
+    "id": "4l-97",
+    "topic": 109,
+    "source": "4Linux",
+    "prompt": "Qual máscara corresponde a /26?",
+    "options": [
+      "255.255.255.192",
+      "255.255.255.224",
+      "255.255.255.128",
+      "255.255.255.0"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "Os dois bits de rede finais somam 128 e 64."
+  },
+  {
+    "id": "4l-98",
+    "topic": 109,
+    "source": "4Linux",
+    "prompt": "Qual transporte é usado em uma transferência DNS AXFR?",
+    "options": [
+      "TCP",
+      "UDP",
+      "ICMP",
+      "ARP"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "AXFR requer um fluxo confiável via TCP."
+  },
+  {
+    "id": "4l-99",
+    "topic": 109,
+    "source": "4Linux",
+    "prompt": "Qual prefixo IPv6 é link-local?",
+    "options": [
+      "fe80::/10",
+      "fc00::/7",
+      "ff00::/8",
+      "2001:db8::/32"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "Esse bloco é reservado ao enlace local."
+  },
+  {
+    "id": "4l-100",
+    "topic": 109,
+    "source": "4Linux",
+    "prompt": "Qual é o endereço de loopback IPv6 na forma comprimida?",
+    "options": [],
+    "key": [
+      "::1"
+    ],
+    "explanation": "Ele representa o próprio host."
+  },
+  {
+    "id": "4l-101",
+    "topic": 109,
+    "source": "4Linux",
+    "prompt": "Como listar rotas IPv4 com iproute2?",
+    "options": [
+      "ip -4 route show",
+      "ip -4 link show",
+      "ip -4 addr show",
+      "ip -4 neigh show"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "route consulta rotas e -4 seleciona IPv4."
+  },
+  {
+    "id": "4l-102",
+    "topic": 109,
+    "source": "4Linux",
+    "prompt": "Como consultar os endereços de enp0s3?",
+    "options": [
+      "ip addr show dev enp0s3",
+      "ip route get enp0s3",
+      "ip link set enp0s3 up",
+      "ip neigh show"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "addr show lista os endereços associados à interface."
+  },
+  {
+    "id": "4l-103",
+    "topic": 109,
+    "source": "4Linux",
+    "prompt": "Que comando lista todos os perfis do NetworkManager?",
+    "options": [
+      "nmcli connection show",
+      "nmcli device status",
+      "nmcli general status",
+      "nmcli networking connectivity"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "connection show inclui perfis inativos."
+  },
+  {
+    "id": "4l-104",
+    "topic": 109,
+    "source": "4Linux",
+    "prompt": "Que arquivo guarda mapeamentos locais de IP e nome?",
+    "options": [],
+    "key": [
+      "/etc/hosts"
+    ],
+    "explanation": "A fonte files do NSS consulta esse arquivo."
+  },
+  {
+    "id": "4l-105",
+    "topic": 109,
+    "source": "4Linux",
+    "prompt": "Que ferramenta envia solicitações ICMP Echo?",
+    "options": [],
+    "key": [
+      "ping"
+    ],
+    "explanation": "Ela mede a resposta do destino por ICMP."
+  },
+  {
+    "id": "4l-106",
+    "topic": 109,
+    "source": "4Linux",
+    "prompt": "Quais ferramentas permitem visualizar saltos de uma rota? Escolha duas.",
+    "options": [
+      "traceroute",
+      "tracepath",
+      "ethtool",
+      "hostname"
+    ],
+    "key": [
+      0,
+      1
+    ],
+    "explanation": "Elas usam respostas de expiração do limite de saltos."
+  },
+  {
+    "id": "4l-107",
+    "topic": 109,
+    "source": "4Linux",
+    "prompt": "Como consultar os vizinhos IP no Linux?",
+    "options": [
+      "ip neigh show",
+      "ip link show",
+      "ip addr show",
+      "ip route list"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "A tabela de vizinhos associa endereços de rede aos de enlace."
+  },
+  {
+    "id": "4l-108",
+    "topic": 109,
+    "source": "4Linux",
+    "prompt": "Como listar sockets TCP em escuta sem traduzir portas?",
+    "options": [
+      "ss -ltn",
+      "ss -uan",
+      "ss -lxp",
+      "ip -s link"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "-l seleciona escuta, -t TCP e -n números."
+  },
+  {
+    "id": "4l-109",
+    "topic": 109,
+    "source": "4Linux",
+    "prompt": "Como consultar o registro A diretamente em 192.0.2.53?",
+    "options": [
+      "dig @192.0.2.53 example.org A",
+      "ping example.org",
+      "ss 192.0.2.53 A",
+      "getent hosts example.org"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "O prefixo @ seleciona o servidor DNS consultado."
+  },
+  {
+    "id": "4l-110",
+    "topic": 109,
+    "source": "4Linux",
+    "prompt": "Que diretiva de resolv.conf configura um servidor DNS?",
+    "options": [],
+    "key": [
+      "nameserver"
+    ],
+    "explanation": "Cada entrada indica um resolvedor."
+  },
+  {
+    "id": "4l-111",
+    "topic": 110,
+    "source": "4Linux",
+    "prompt": "Como consultar os próprios privilégios sudo?",
+    "options": [
+      "sudo -l",
+      "sudo -k",
+      "sudo -v",
+      "sudo -b"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "-l lista as permissões da política."
+  },
+  {
+    "id": "4l-112",
+    "topic": 110,
+    "source": "4Linux",
+    "prompt": "Que comando tradicional exibe sessões de login atuais em utmp, sem detalhes de processos?",
+    "options": [],
+    "key": [
+      "who"
+    ],
+    "explanation": "O who consulta as sessões registradas."
+  },
+  {
+    "id": "4l-113",
+    "topic": 110,
+    "source": "4Linux",
+    "prompt": "Qual parâmetro de chmod deixa leitura e escrita apenas para o dono?",
+    "options": [
+      "600",
+      "644",
+      "660",
+      "400"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "6 combina leitura e escrita e os zeros retiram acesso dos demais."
+  },
+  {
+    "id": "4l-114",
+    "topic": 110,
+    "source": "4Linux",
+    "prompt": "Quais medidas reduzem a exposição de um host? Escolha duas.",
+    "options": [
+      "Desativar serviços desnecessários",
+      "Aplicar atualizações de segurança",
+      "Executar tudo como root",
+      "Compartilhar senhas"
+    ],
+    "key": [
+      0,
+      1
+    ],
+    "explanation": "Menos serviços e correções atualizadas reduzem riscos."
+  },
+  {
+    "id": "4l-115",
+    "topic": 110,
+    "source": "4Linux",
+    "prompt": "Como impedir a ativação de demo.service inclusive por dependências?",
+    "options": [
+      "systemctl mask demo.service",
+      "systemctl disable demo.service",
+      "systemctl stop demo.service",
+      "systemctl reload demo.service"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "mask bloqueia a ativação da unidade."
+  },
+  {
+    "id": "4l-116",
+    "topic": 110,
+    "source": "4Linux",
+    "prompt": "Que diretiva de sshd_config controla login direto de root?",
+    "options": [
+      "PermitRootLogin",
+      "Port",
+      "AllowGroupsOnly",
+      "UseDNS"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "A diretiva define a política para a conta root."
+  },
+  {
+    "id": "4l-117",
+    "topic": 110,
+    "source": "4Linux",
+    "prompt": "Que arquivo pessoal registra as chaves de hosts SSH conhecidos?",
+    "options": [
+      "~/.ssh/known_hosts",
+      "~/.ssh/authorized_keys",
+      "~/.ssh/id_ed25519",
+      "/etc/ssh/sshd_config"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "O cliente compara a identidade do servidor com as chaves registradas."
+  },
+  {
+    "id": "4l-118",
+    "topic": 110,
+    "source": "4Linux",
+    "prompt": "Como verificar uma assinatura destacada do GnuPG?",
+    "options": [
+      "gpg --verify arquivo.sig arquivo",
+      "gpg --decrypt arquivo.sig",
+      "gpg --import arquivo.sig",
+      "gpg --detach-sign arquivo"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "verify compara a assinatura com o conteúdo assinado."
+  },
+  {
+    "id": "4l-119",
+    "topic": 110,
+    "source": "4Linux",
+    "prompt": "Que chave é usada para assinar digitalmente um arquivo?",
+    "options": [
+      "Privada do remetente",
+      "Pública do remetente",
+      "Pública do destinatário",
+      "Privada do destinatário"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "A assinatura é criada com a chave privada e verificada com a pública correspondente."
+  },
+  {
+    "id": "4l-120",
+    "topic": 110,
+    "source": "4Linux",
+    "prompt": "Que agente mantém chaves SSH disponíveis na sessão?",
+    "options": [
+      "ssh-agent",
+      "ssh-keygen",
+      "ssh-copy-id",
+      "sshd"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "O agente efetua operações com as chaves carregadas para o cliente."
+  }
+]

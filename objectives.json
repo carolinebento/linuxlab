@@ -1,0 +1,170 @@
+[
+  [
+    "101.1 Identificar e editar configurações de hardware",
+    2
+  ],
+  [
+    "101.2 Início (boot) do sistema",
+    3
+  ],
+  [
+    "101.3 Alternar runlevels/boot targets, desligar e reiniciar o sistema",
+    3
+  ],
+  [
+    "102.1 Dimensionar partições de disco",
+    2
+  ],
+  [
+    "102.2 Instalar o gerenciador de inicialização",
+    2
+  ],
+  [
+    "102.3 Controle de bibliotecas compartilhadas",
+    1
+  ],
+  [
+    "102.4 Utilização do sistema de pacotes Debian",
+    3
+  ],
+  [
+    "102.5 Utilização do sistema de pacotes RPM e YUM",
+    3
+  ],
+  [
+    "102.6 Linux virtualizado",
+    1
+  ],
+  [
+    "103.1 Trabalhar na linha de comando",
+    4
+  ],
+  [
+    "103.2 Processar fluxos de texto usando filtros",
+    2
+  ],
+  [
+    "103.3 Gerenciamento básico de arquivos",
+    4
+  ],
+  [
+    "103.4 Fluxos, pipes (canalização) e redirecionamentos de saída",
+    4
+  ],
+  [
+    "103.5 Criar, monitorar e finalizar processos",
+    4
+  ],
+  [
+    "103.6 Modificar a prioridade de execução de um processo",
+    2
+  ],
+  [
+    "103.7 Procurar em arquivos de texto usando expressões regulares",
+    3
+  ],
+  [
+    "103.8 Edição básica de arquivos com o vi",
+    3
+  ],
+  [
+    "104.1 Criar partições e sistemas de arquivos",
+    2
+  ],
+  [
+    "104.2 Manutenção da integridade de sistemas de arquivos",
+    2
+  ],
+  [
+    "104.3 Controle da montagem e desmontagem dos sistemas de arquivos",
+    3
+  ],
+  [
+    "104.5 Controlar permissões e propriedades de arquivos",
+    3
+  ],
+  [
+    "104.6 Criar e alterar links simbólicos e hardlinks",
+    2
+  ],
+  [
+    "104.7 Encontrar arquivos de sistema e conhecer sua localização correta",
+    2
+  ],
+  [
+    "105.1 Personalizar e trabalhar no ambiente shell",
+    4
+  ],
+  [
+    "105.2 Editar e escrever scripts simples",
+    4
+  ],
+  [
+    "106.1 Instalar e configurar o X11",
+    2
+  ],
+  [
+    "106.2 Desktops gráficos",
+    1
+  ],
+  [
+    "106.3 Acessibilidade",
+    1
+  ],
+  [
+    "107.1 Administrar contas de usuário, grupos e arquivos de sistema relacionados",
+    5
+  ],
+  [
+    "107.2 Automatizar e agendar tarefas administrativas de sistema",
+    4
+  ],
+  [
+    "107.3 Localização e internacionalização",
+    3
+  ],
+  [
+    "108.1 Manutenção da data e hora do sistema",
+    3
+  ],
+  [
+    "108.2 Log do sistema",
+    4
+  ],
+  [
+    "108.3 Fundamentos de MTA (Mail Transfer Agent)",
+    3
+  ],
+  [
+    "108.4 Configurar impressoras e impressão",
+    2
+  ],
+  [
+    "109.1 Fundamentos de protocolos de internet",
+    4
+  ],
+  [
+    "109.2 Configuração persistente de rede",
+    4
+  ],
+  [
+    "109.3 Soluções para problemas simples de rede",
+    4
+  ],
+  [
+    "109.4 Configurar DNS cliente",
+    2
+  ],
+  [
+    "110.1 Tarefas administrativas de segurança",
+    3
+  ],
+  [
+    "110.2 Segurança do host",
+    3
+  ],
+  [
+    "110.3 Proteção de dados com criptografia",
+    4
+  ]
+]

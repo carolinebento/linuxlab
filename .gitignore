@@ -1,0 +1,6 @@
+node_modules/
+data/
+attachments/
+public/app.js
+public/font.woff2
+*.zip
