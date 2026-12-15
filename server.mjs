@@ -19,11 +19,13 @@ if (
 )
   await import("./build.mjs");
 const app = express();
+process.umask(0o077);
 const dir = process.env.DATA_DIR || "data";
 fs.mkdirSync(dir, { recursive: true, mode: 0o700 });
 const db = new DatabaseSync(dir + "/linux.db");
 db.exec("PRAGMA busy_timeout=5000");
 db.exec(`CREATE TABLE IF NOT EXISTS attempts(id INTEGER PRIMARY KEY,owner TEXT, state TEXT);
+CREATE INDEX IF NOT EXISTS attempts_owner ON attempts(owner,id);
 CREATE TABLE IF NOT EXISTS posts(id INTEGER PRIMARY KEY,title TEXT,kind TEXT,body TEXT,published INTEGER,filename TEXT,file BLOB);
 CREATE TABLE IF NOT EXISTS plans(owner TEXT PRIMARY KEY,items TEXT);`);
 if (db.prepare("PRAGMA user_version").get().user_version === 0) {
@@ -163,6 +165,8 @@ app.get("/api/home", (req, res) => {
   });
 });
 app.post("/api/plan", (req, res) => {
+  if (!Array.isArray(req.body?.items) || req.body.items.length > 47)
+    return res.sendStatus(400);
   const plan = [
     ...objectives.map(([name]) => name),
     ...[1, 2, 3, 4, 5].map((n) => "le-" + n),
@@ -323,14 +327,32 @@ app.get(["/api/files/:id", "/api/admin/files/:id"], (req, res) => {
   if (!item?.file) return res.sendStatus(404);
   res
     .attachment(item.filename)
+    .type("application/octet-stream")
+    .set(
+      "Content-Security-Policy",
+      "default-src 'none'; sandbox; frame-ancestors 'none'",
+    )
     .set("X-Content-Type-Options", "nosniff")
     .send(Buffer.from(item.file));
 });
+function validAttachment(file) {
+  const ext = file.originalname.split(".").pop().toLowerCase();
+  if (!file.size || /[\/\\\x00-\x1f\x7f]/.test(file.originalname)) return false;
+  const data = file.buffer;
+  if (ext === "pdf") return data.subarray(0, 5).toString() === "%PDF-";
+  if (ext === "doc")
+    return data.subarray(0, 8).toString("hex") === "d0cf11e0a1b11ae1";
+  if (["docx", "odt", "pptx"].includes(ext))
+    return data.subarray(0, 4).toString("hex") === "504b0304";
+  return ["txt", "md"].includes(ext) && !data.includes(0);
+}
 const upload = multer({
   limits: { fileSize: 20 * 1024 * 1024, files: 1, fields: 6 },
 });
 app.post("/api/admin/posts", upload.single("file"), (req, res) => {
   const { id, title, body, kind, published } = req.body;
+  if (req.file && !validAttachment(req.file))
+    return res.status(400).send("Confira o formato e a extensão do documento.");
   const old = id ? db.prepare("SELECT * FROM posts WHERE id=?").get(id) : null;
   const filename = req.file
     ? Buffer.from(req.file.originalname, "latin1").toString()
@@ -367,7 +389,7 @@ app.delete("/api/admin/posts/:id", (req, res) => {
   res.json(true);
 });
 app.use((err, req, res, next) => {
-  console.error(err.message);
+  console.error("Falha na requisição", err.code || err.name);
   res
     .status(400)
     .send(
