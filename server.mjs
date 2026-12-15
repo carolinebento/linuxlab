@@ -1,10 +1,4 @@
-import {
-  protect,
-  installSecurity,
-  production,
-  cookie,
-  siteKey,
-} from "./security.mjs";
+import { protect, installSecurity, production, cookie } from "./security.mjs";
 import express from "express";
 import multer from "multer";
 import PDFDocument from "pdfkit";
@@ -157,7 +151,6 @@ app.get("/api/home", (req, res) => {
       "[]",
   );
   res.json({
-    siteKey,
     email: req.user?.email,
     history,
     posts,

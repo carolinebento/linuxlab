@@ -10,24 +10,13 @@ import fs from "node:fs";
 const derive = promisify(scrypt);
 const digest = (value) => createHash("sha256").update(value).digest("hex");
 export const production = process.env.NODE_ENV === "production";
-export const siteKey = process.env.RECAPTCHA_SITE_KEY || "";
-const secret = process.env.RECAPTCHA_SECRET_KEY;
-const origin = process.env.PUBLIC_ORIGIN
-  ? new URL(process.env.PUBLIC_ORIGIN)
-  : null;
 if (
   production &&
-  (!siteKey ||
-    !secret ||
-    origin?.protocol !== "https:" ||
-    (process.env.ADMIN_PASSWORD?.length || 0) < 16 ||
-    !process.env.DATA_DIR)
+  ((process.env.ADMIN_PASSWORD?.length || 0) < 16 || !process.env.DATA_DIR)
 )
   throw Error(
-    "Produção requer PUBLIC_ORIGIN HTTPS, DATA_DIR, ADMIN_PASSWORD (mínimo 16 caracteres), RECAPTCHA_SITE_KEY e RECAPTCHA_SECRET_KEY.",
+    "Produção requer DATA_DIR e ADMIN_PASSWORD com pelo menos 16 caracteres.",
   );
-if (Boolean(siteKey) !== Boolean(secret))
-  throw Error("Configure as duas chaves do reCAPTCHA.");
 export const cookie = {
   httpOnly: true,
   sameSite: "strict",
@@ -44,12 +33,12 @@ export function protect(app) {
       "Referrer-Policy": "strict-origin-when-cross-origin",
       "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
       "Content-Security-Policy":
-        "default-src 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self' https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/; frame-src https://www.google.com/recaptcha/ https://recaptcha.google.com/recaptcha/; connect-src 'self' https://www.google.com/recaptcha/; style-src 'self' 'unsafe-inline'; img-src 'self' data:",
+        "default-src 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self'; frame-src 'none'; connect-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:",
     });
     if (production) res.set("Strict-Transport-Security", "max-age=31536000");
     if (req.method !== "GET" && req.method !== "HEAD") {
       const expected =
-        origin?.origin || req.protocol + "://" + req.headers.host;
+        (production ? "https" : req.protocol) + "://" + req.headers.host;
       if (
         req.headers["sec-fetch-site"] === "cross-site" ||
         ((production || req.headers.origin) && req.headers.origin !== expected)
@@ -58,38 +47,6 @@ export function protect(app) {
     }
     next();
   });
-}
-async function verify(req, res, next) {
-  if (!siteKey) return next();
-  const response = req.body?.captcha;
-  if (typeof response !== "string" || !response || response.length > 8192)
-    return res.status(403).send("Confirme o reCAPTCHA.");
-  try {
-    const check = await fetch(
-      "https://www.google.com/recaptcha/api/siteverify",
-      {
-        method: "POST",
-        body: new URLSearchParams({ secret, response }),
-        signal: AbortSignal.timeout(6000),
-      },
-    );
-    if (!check.ok) throw Error();
-    const result = await check.json();
-    if (
-      result.success !== true ||
-      result.hostname !== (origin?.hostname || req.hostname)
-    )
-      return res
-        .status(403)
-        .send(
-          "Validação recusada ou expirada. Confirme o reCAPTCHA novamente.",
-        );
-  } catch {
-    return res
-      .status(503)
-      .send("Serviço reCAPTCHA indisponível. Tente novamente.");
-  }
-  next();
 }
 export async function installSecurity(app, db, dir) {
   db.exec(`CREATE TABLE IF NOT EXISTS admin_sessions(digest TEXT PRIMARY KEY,expires INTEGER NOT NULL);
@@ -126,7 +83,6 @@ export async function installSecurity(app, db, dir) {
           .send("Limite de tentativas atingido. Aguarde cinco minutos.");
       next();
     },
-    verify,
   );
   app.use("/api/admin", (req, res, next) => {
     req.adminHash = sessionDigest(req.cookies.admin || "");
@@ -168,7 +124,7 @@ export async function installSecurity(app, db, dir) {
           )
           .all()
       : [];
-    res.json({ admin: req.admin, posts, siteKey });
+    res.json({ admin: req.admin, posts });
   });
   app.use("/api/admin", (req, res, next) =>
     req.admin ? next() : res.sendStatus(401),

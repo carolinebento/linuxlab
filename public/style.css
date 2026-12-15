@@ -633,9 +633,6 @@ form,
     font-size: 13px;
   }
 }
-.captcha {
-  margin: 16px 0;
-}
 .panel {
   padding-block: 16px;
   min-height: 68px;
