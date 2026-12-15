@@ -1,19 +1,22 @@
 {
   "dependencies": {
-    "@fontsource-variable/dm-sans": "^5.3.1",
-    "esbuild": "^0.28.2",
     "express": "^5.3.0",
-    "lucide-react": "^1.92.0",
     "multer": "^2.5.0",
-    "pdfkit": "^0.21.0",
-    "prettier": "^3.10.3",
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "pdfkit": "^0.21.0"
   },
   "scripts": {
-    "start": "node server.mjs"
+    "start": "node server.mjs",
+    "build": "node build.mjs"
   },
   "engines": {
     "node": ">=24"
+  },
+  "devDependencies": {
+    "@fontsource-variable/dm-sans": "^5.3.1",
+    "esbuild": "^0.28.2",
+    "lucide-react": "^1.92.0",
+    "prettier": "^3.10.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   }
 }
