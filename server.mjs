@@ -10,6 +10,8 @@ import {
 } from "node:crypto";
 import fs from "node:fs";
 import { build } from "esbuild";
+import { installAccounts } from "./accounts.mjs";
+import essentials from "./essentials.json" with { type: "json" };
 import questions from "./questions.json" with { type: "json" };
 import objectives from "./objectives.json" with { type: "json" };
 import { fileURLToPath } from "node:url";
@@ -88,6 +90,7 @@ app.use("/api", (req, res, next) => {
   const cookies = Object.fromEntries(
     (req.headers.cookie || "").split("; ").map((s) => s.split("=")),
   );
+  req.cookies = cookies;
   req.owner = cookies.student;
   if (!/^[a-f0-9]{64}$/.test(req.owner || "")) {
     req.owner = token();
@@ -97,6 +100,7 @@ app.use("/api", (req, res, next) => {
   req.admin = admins.get(req.sid) > Date.now();
   next();
 });
+installAccounts(app, db, cookie);
 app.post("/api/login", (req, res) => {
   const now = Date.now();
   const hits = (failures.get(req.ip) || []).filter((t) => now - t < 300000);
@@ -117,7 +121,7 @@ app.post("/api/logout", (req, res) => {
   admins.delete(req.sid);
   res.clearCookie("admin", cookie).json(true);
 });
-const byId = new Map(questions.map((q) => [q.id, q]));
+const byId = new Map([...questions, ...essentials].map((q) => [q.id, q]));
 function shuffle(items) {
   const a = [...items];
   for (let i = a.length - 1; i > 0; i--) {
@@ -193,20 +197,22 @@ app.get("/api/home", (req, res) => {
   );
   res.json({
     admin: req.admin,
+    email: req.user?.email,
     history,
     posts,
     plan,
     objectives,
-    counts: questions.reduce((acc, q) => {
+    counts: [...questions, ...essentials].reduce((acc, q) => {
       acc[q.topic] = (acc[q.topic] || 0) + 1;
       return acc;
     }, {}),
   });
 });
 app.post("/api/plan", (req, res) => {
-  const plan = objectives
-    .map(([name]) => name)
-    .filter((name) => req.body.items.includes(name));
+  const plan = [
+    ...objectives.map(([name]) => name),
+    ...[1, 2, 3, 4, 5].map((n) => "le-" + n),
+  ].filter((name) => req.body.items.includes(name));
   db.prepare("INSERT OR REPLACE INTO plans VALUES(?,?)").run(
     req.owner,
     JSON.stringify(plan),
@@ -227,20 +233,31 @@ app.post("/api/attempts", (req, res) => {
     const t = name.slice(0, 3);
     weights[t] = (weights[t] || 0) + w;
   }
-  const selected = topic
-    ? pool.filter((q) => q.topic === topic)
-    : Object.keys(weights)
-        .filter((t) => (+t < 105 ? 101 : 102) === exam)
-        .flatMap((t) => {
-          const available = shuffle(pool.filter((q) => q.topic === +t));
-          return bank === "site" ? available : available.slice(0, weights[t]);
-        });
+  const isEssentials = exam === "010-160" || [1, 2, 3, 4, 5].includes(topic);
+  const selected = isEssentials
+    ? [1, 2, 3, 4, 5].flatMap((t) => {
+        const group = essentials.filter((q) => q.topic === t);
+        if (topic) return topic === t ? group : [];
+        return shuffle(group).slice(0, [7, 9, 9, 8, 7][t - 1]);
+      })
+    : topic
+      ? pool.filter((q) => q.topic === topic)
+      : Object.keys(weights)
+          .filter((t) => (+t < 105 ? 101 : 102) === exam)
+          .flatMap((t) => {
+            const available = shuffle(pool.filter((q) => q.topic === +t));
+            return bank === "site" ? available : available.slice(0, weights[t]);
+          });
   if (!selected.length) return res.sendStatus(400);
   const date = Date.now();
   const a = {
     date,
-    title: topic ? "Tópico " + topic : "Exame " + exam + "-500",
-    end: topic ? null : date + 5400000,
+    title: isEssentials
+      ? "Linux Essentials 010-160" + (topic ? " · Tópico " + topic : "")
+      : topic
+        ? "Tópico " + topic
+        : "Exame " + exam + "-500",
+    end: topic ? null : date + (isEssentials ? 3600000 : 5400000),
     answers: {},
     checked: [],
     flags: [],

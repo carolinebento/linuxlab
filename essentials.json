@@ -1,0 +1,5160 @@
+[
+  {
+    "id": "le-1",
+    "source": "Linux Essentials 010-160 · Questão 1",
+    "topic": 1,
+    "prompt": "Quem criou o kernel Linux e em que ano ele foi anunciado?",
+    "options": [
+      "Linus Torvalds, em 1991",
+      "Richard Stallman, em 1983",
+      "Andrew Tanenbaum, em 1987",
+      "Ken Thompson, em 1969"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "Linus Torvalds anunciou o kernel Linux em 1991, quando era estudante na Universidade de Helsinque."
+  },
+  {
+    "id": "le-2",
+    "source": "Linux Essentials 010-160 · Questão 2",
+    "topic": 1,
+    "prompt": "Quem fundou o projeto GNU, cujo objetivo era criar um sistema operacional completamente livre?",
+    "options": [
+      "Richard Stallman",
+      "Ian Murdock",
+      "Linus Torvalds",
+      "Eric S. Raymond"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "Richard Stallman lançou o projeto GNU em 1983 e depois fundou a Free Software Foundation (FSF)."
+  },
+  {
+    "id": "le-3",
+    "source": "Linux Essentials 010-160 · Questão 3",
+    "topic": 1,
+    "prompt": "Em sentido estrito, o termo \"Linux\" se refere a:",
+    "options": [
+      "o kernel (núcleo) do sistema operacional",
+      "uma distribuição completa com interface gráfica",
+      "o gerenciador de pacotes padrão",
+      "o conjunto de utilitários GNU"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "Linux é o kernel. Uma distribuição junta esse kernel com utilitários GNU, bibliotecas, gerenciador de pacotes e outros programas."
+  },
+  {
+    "id": "le-4",
+    "source": "Linux Essentials 010-160 · Questão 4",
+    "topic": 1,
+    "prompt": "O que é uma distribuição Linux?",
+    "options": [
+      "Um contrato de licenciamento do Linux",
+      "Um ambiente gráfico para o Linux",
+      "Uma versão do kernel com correções de segurança",
+      "Um conjunto formado pelo kernel Linux, utilitários, bibliotecas, aplicativos e ferramentas de instalação e gerenciamento"
+    ],
+    "key": [
+      3
+    ],
+    "explanation": "A distribuição empacota o kernel com software de sistema e aplicativos, além de instalador e gerenciador de pacotes."
+  },
+  {
+    "id": "le-5",
+    "source": "Linux Essentials 010-160 · Questão 5",
+    "topic": 1,
+    "prompt": "Em qual distribuição o Ubuntu é baseado?",
+    "options": [
+      "Debian",
+      "Fedora",
+      "openSUSE",
+      "Slackware"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "O Ubuntu deriva do Debian e usa pacotes .deb e as ferramentas dpkg e APT."
+  },
+  {
+    "id": "le-6",
+    "source": "Linux Essentials 010-160 · Questão 6",
+    "topic": 1,
+    "prompt": "Qual distribuição é o projeto comunitário patrocinado pela Red Hat e que serve de base (upstream) para o Red Hat Enterprise Linux?",
+    "options": [
+      "Arch Linux",
+      "Debian",
+      "Fedora",
+      "Linux Mint"
+    ],
+    "key": [
+      2
+    ],
+    "explanation": "O Fedora é patrocinado pela Red Hat, e tecnologias testadas nele acabam entrando no RHEL."
+  },
+  {
+    "id": "le-7",
+    "source": "Linux Essentials 010-160 · Questão 7",
+    "topic": 1,
+    "prompt": "Qual formato de pacote é usado nativamente pelo Debian e pelo Ubuntu?",
+    "options": [
+      ".apk",
+      ".rpm",
+      ".tgz",
+      ".deb"
+    ],
+    "key": [
+      3
+    ],
+    "explanation": "Distribuições da família Debian usam pacotes .deb, gerenciados por dpkg e APT."
+  },
+  {
+    "id": "le-8",
+    "source": "Linux Essentials 010-160 · Questão 8",
+    "topic": 1,
+    "prompt": "Quais distribuições usam pacotes RPM nativamente? (Escolha duas.)",
+    "options": [
+      "Fedora",
+      "openSUSE",
+      "Ubuntu",
+      "Linux Mint",
+      "Debian"
+    ],
+    "key": [
+      0,
+      1
+    ],
+    "explanation": "RPM é o formato da família Red Hat (RHEL, Fedora, CentOS Stream, Rocky, Alma) e também do SUSE/openSUSE."
+  },
+  {
+    "id": "le-9",
+    "source": "Linux Essentials 010-160 · Questão 9",
+    "topic": 1,
+    "prompt": "Qual é a ferramenta de baixo nível para instalar um arquivo .deb local?",
+    "options": [
+      "yum",
+      "dpkg",
+      "rpm",
+      "zypper"
+    ],
+    "key": [
+      1
+    ],
+    "explanation": "O dpkg instala, remove e consulta pacotes .deb, mas não resolve dependências a partir de repositórios (isso é tarefa do APT)."
+  },
+  {
+    "id": "le-10",
+    "source": "Linux Essentials 010-160 · Questão 10",
+    "topic": 1,
+    "prompt": "Qual ferramenta de alto nível resolve dependências e baixa pacotes de repositórios no Debian e no Ubuntu?",
+    "options": [
+      "rpm",
+      "dnf",
+      "pacman",
+      "apt"
+    ],
+    "key": [
+      3
+    ],
+    "explanation": "O APT (apt, apt-get) trabalha sobre o dpkg, baixando pacotes e dependências dos repositórios configurados."
+  },
+  {
+    "id": "le-11",
+    "source": "Linux Essentials 010-160 · Questão 11",
+    "topic": 1,
+    "prompt": "Qual ferramenta de alto nível de gerenciamento de pacotes é usada no Fedora e no RHEL atuais?",
+    "options": [
+      "emerge",
+      "zypper",
+      "dnf",
+      "apt"
+    ],
+    "key": [
+      2
+    ],
+    "explanation": "O dnf substituiu o yum no Fedora e no RHEL 8+; o comando yum costuma continuar disponível como atalho para o dnf."
+  },
+  {
+    "id": "le-12",
+    "source": "Linux Essentials 010-160 · Questão 12",
+    "topic": 1,
+    "prompt": "Qual gerenciador de pacotes de linha de comando é característico do openSUSE e do SUSE Linux Enterprise?",
+    "options": [
+      "pacman",
+      "yum",
+      "zypper",
+      "apt"
+    ],
+    "key": [
+      2
+    ],
+    "explanation": "O zypper é o gerenciador de alto nível do SUSE e trabalha com pacotes RPM."
+  },
+  {
+    "id": "le-13",
+    "source": "Linux Essentials 010-160 · Questão 13",
+    "topic": 1,
+    "prompt": "O sistema operacional Android usa qual kernel?",
+    "options": [
+      "Linux",
+      "XNU",
+      "FreeBSD",
+      "Windows NT"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "O Android é construído sobre o kernel Linux, mas o espaço de usuário é bem diferente das distribuições tradicionais."
+  },
+  {
+    "id": "le-14",
+    "source": "Linux Essentials 010-160 · Questão 14",
+    "topic": 1,
+    "prompt": "O Raspberry Pi OS (antigo Raspbian) é baseado em qual distribuição?",
+    "options": [
+      "Debian",
+      "Gentoo",
+      "Arch Linux",
+      "Fedora"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "O Raspberry Pi OS é derivado do Debian e otimizado para o hardware Raspberry Pi."
+  },
+  {
+    "id": "le-15",
+    "source": "Linux Essentials 010-160 · Questão 15",
+    "topic": 1,
+    "prompt": "O que caracteriza um sistema embarcado?",
+    "options": [
+      "Um sistema que roda exclusivamente na nuvem",
+      "Um sistema computacional dedicado a uma função específica dentro de um dispositivo maior",
+      "Um servidor que roda várias máquinas virtuais",
+      "Um computador de mesa com Linux"
+    ],
+    "key": [
+      1
+    ],
+    "explanation": "Sistemas embarcados (roteadores, TVs, equipamentos industriais etc.) executam tarefas específicas e muitas vezes usam Linux."
+  },
+  {
+    "id": "le-16",
+    "source": "Linux Essentials 010-160 · Questão 16",
+    "topic": 1,
+    "prompt": "O que significa a sigla LTS em versões de distribuições como o Ubuntu?",
+    "options": [
+      "Local Terminal Session",
+      "Linux Test System",
+      "Long Term Support (suporte de longo prazo)",
+      "Latest Technology Stack"
+    ],
+    "key": [
+      2
+    ],
+    "explanation": "Versões LTS recebem atualizações de segurança e correções por um período estendido, o que é ideal para servidores e empresas."
+  },
+  {
+    "id": "le-17",
+    "source": "Linux Essentials 010-160 · Questão 17",
+    "topic": 1,
+    "prompt": "O que é uma distribuição \"rolling release\"?",
+    "options": [
+      "Uma distribuição que só lança novas versões a cada 5 anos",
+      "Uma distribuição atualizada continuamente, sem grandes versões numeradas",
+      "Uma distribuição que não recebe atualizações de segurança",
+      "Uma distribuição que só roda em live CD"
+    ],
+    "key": [
+      1
+    ],
+    "explanation": "Em rolling release (por exemplo, Arch Linux e openSUSE Tumbleweed), os pacotes são atualizados continuamente."
+  },
+  {
+    "id": "le-18",
+    "source": "Linux Essentials 010-160 · Questão 18",
+    "topic": 1,
+    "prompt": "Qual destas é uma suíte de escritório de código aberto?",
+    "options": [
+      "LibreOffice",
+      "iWork",
+      "Google Workspace",
+      "Microsoft Office"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "O LibreOffice inclui Writer, Calc, Impress, Draw, Base e Math e usa o formato aberto ODF."
+  },
+  {
+    "id": "le-19",
+    "source": "Linux Essentials 010-160 · Questão 19",
+    "topic": 1,
+    "prompt": "O LibreOffice surgiu como fork de qual projeto?",
+    "options": [
+      "KOffice",
+      "StarCalc",
+      "AbiWord",
+      "OpenOffice.org"
+    ],
+    "key": [
+      3
+    ],
+    "explanation": "Em 2010, a comunidade criou o LibreOffice a partir do OpenOffice.org, gerido pela The Document Foundation."
+  },
+  {
+    "id": "le-20",
+    "source": "Linux Essentials 010-160 · Questão 20",
+    "topic": 1,
+    "prompt": "Qual programa de código aberto é usado principalmente para edição de imagens bitmap?",
+    "options": [
+      "GIMP",
+      "Blender",
+      "Audacity",
+      "Inkscape"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "O GIMP edita imagens rasterizadas. O Inkscape é para gráficos vetoriais, o Blender para 3D e o Audacity para áudio."
+  },
+  {
+    "id": "le-21",
+    "source": "Linux Essentials 010-160 · Questão 21",
+    "topic": 1,
+    "prompt": "Qual aplicativo de código aberto é usado para editar gráficos vetoriais (SVG)?",
+    "options": [
+      "GIMP",
+      "Inkscape",
+      "Audacity",
+      "VLC"
+    ],
+    "key": [
+      1
+    ],
+    "explanation": "O Inkscape tem o SVG como formato nativo."
+  },
+  {
+    "id": "le-22",
+    "source": "Linux Essentials 010-160 · Questão 22",
+    "topic": 1,
+    "prompt": "Qual programa de código aberto é usado para modelagem e animação 3D?",
+    "options": [
+      "Blender",
+      "GIMP",
+      "Thunderbird",
+      "Evolution"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "O Blender é uma suíte 3D livre para modelagem, animação, renderização e edição de vídeo."
+  },
+  {
+    "id": "le-23",
+    "source": "Linux Essentials 010-160 · Questão 23",
+    "topic": 1,
+    "prompt": "Qual aplicativo de código aberto é usado para gravar e editar áudio?",
+    "options": [
+      "Inkscape",
+      "Shotwell",
+      "Audacity",
+      "Firefox"
+    ],
+    "key": [
+      2
+    ],
+    "explanation": "O Audacity é um editor de áudio multiplataforma."
+  },
+  {
+    "id": "le-24",
+    "source": "Linux Essentials 010-160 · Questão 24",
+    "topic": 1,
+    "prompt": "Qual é o cliente de e-mail de código aberto mantido pelo ecossistema Mozilla?",
+    "options": [
+      "Pidgin",
+      "Outlook",
+      "Firefox",
+      "Thunderbird"
+    ],
+    "key": [
+      3
+    ],
+    "explanation": "O Thunderbird é o cliente de e-mail livre ligado à Mozilla; o Firefox é o navegador."
+  },
+  {
+    "id": "le-25",
+    "source": "Linux Essentials 010-160 · Questão 25",
+    "topic": 1,
+    "prompt": "Quais destes são servidores web de código aberto? (Escolha duas.)",
+    "options": [
+      "Samba",
+      "NGINX",
+      "MariaDB",
+      "Apache HTTP Server",
+      "Postfix"
+    ],
+    "key": [
+      1,
+      3
+    ],
+    "explanation": "Apache httpd e NGINX servem páginas HTTP/HTTPS. MariaDB é banco de dados, Samba compartilha arquivos e Postfix é servidor de e-mail."
+  },
+  {
+    "id": "le-26",
+    "source": "Linux Essentials 010-160 · Questão 26",
+    "topic": 1,
+    "prompt": "Quais destes são sistemas gerenciadores de banco de dados relacionais de código aberto? (Escolha duas.)",
+    "options": [
+      "Postfix",
+      "CUPS",
+      "NGINX",
+      "PostgreSQL",
+      "MariaDB"
+    ],
+    "key": [
+      3,
+      4
+    ],
+    "explanation": "MariaDB (fork do MySQL) e PostgreSQL são SGBDs relacionais livres."
+  },
+  {
+    "id": "le-27",
+    "source": "Linux Essentials 010-160 · Questão 27",
+    "topic": 1,
+    "prompt": "Para que serve o Samba?",
+    "options": [
+      "Servidor de nomes DNS",
+      "Compartilhar arquivos e impressoras com clientes Windows usando o protocolo SMB/CIFS",
+      "Servidor de e-mail",
+      "Firewall"
+    ],
+    "key": [
+      1
+    ],
+    "explanation": "O Samba implementa SMB/CIFS, o que permite ao Linux compartilhar recursos com redes Windows e até atuar como controlador de domínio."
+  },
+  {
+    "id": "le-28",
+    "source": "Linux Essentials 010-160 · Questão 28",
+    "topic": 1,
+    "prompt": "Qual protocolo é tradicionalmente usado para compartilhar arquivos entre sistemas Unix/Linux?",
+    "options": [
+      "NFS",
+      "SNMP",
+      "SMTP",
+      "DHCP"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "O NFS (Network File System) permite montar diretórios remotos como se fossem locais."
+  },
+  {
+    "id": "le-29",
+    "source": "Linux Essentials 010-160 · Questão 29",
+    "topic": 1,
+    "prompt": "Qual é a função do Postfix?",
+    "options": [
+      "Servidor de arquivos",
+      "Banco de dados",
+      "Servidor web",
+      "Servidor de e-mail (MTA) que envia e encaminha mensagens via SMTP"
+    ],
+    "key": [
+      3
+    ],
+    "explanation": "O Postfix é um agente de transferência de e-mail (MTA)."
+  },
+  {
+    "id": "le-30",
+    "source": "Linux Essentials 010-160 · Questão 30",
+    "topic": 1,
+    "prompt": "Qual serviço traduz nomes de domínio em endereços IP?",
+    "options": [
+      "DHCP",
+      "NTP",
+      "SMTP",
+      "DNS"
+    ],
+    "key": [
+      3
+    ],
+    "explanation": "O DNS resolve nomes em endereços IP. O BIND é um servidor DNS livre bem conhecido."
+  },
+  {
+    "id": "le-31",
+    "source": "Linux Essentials 010-160 · Questão 31",
+    "topic": 1,
+    "prompt": "Qual é a função de um servidor DHCP?",
+    "options": [
+      "Traduzir nomes em IPs",
+      "Atribuir automaticamente configurações de rede (IP, máscara, gateway, DNS) aos clientes",
+      "Sincronizar relógios",
+      "Enviar e-mails"
+    ],
+    "key": [
+      1
+    ],
+    "explanation": "O DHCP distribui dinamicamente as configurações de rede para os hosts."
+  },
+  {
+    "id": "le-32",
+    "source": "Linux Essentials 010-160 · Questão 32",
+    "topic": 1,
+    "prompt": "Qual destas linguagens normalmente é compilada para código de máquina antes da execução?",
+    "options": [
+      "PHP",
+      "Python",
+      "Bash",
+      "C"
+    ],
+    "key": [
+      3
+    ],
+    "explanation": "Código C é compilado (por exemplo, com o GCC) em binários nativos. Python, Bash e PHP são normalmente interpretadas."
+  },
+  {
+    "id": "le-33",
+    "source": "Linux Essentials 010-160 · Questão 33",
+    "topic": 1,
+    "prompt": "Quais destas linguagens são tipicamente interpretadas? (Escolha duas.)",
+    "options": [
+      "C++",
+      "C",
+      "Assembly",
+      "Python",
+      "Perl"
+    ],
+    "key": [
+      3,
+      4
+    ],
+    "explanation": "Python e Perl são executadas por um interpretador. C e C++ são compiladas."
+  },
+  {
+    "id": "le-34",
+    "source": "Linux Essentials 010-160 · Questão 34",
+    "topic": 1,
+    "prompt": "Como um programa Java normalmente é executado?",
+    "options": [
+      "É interpretado diretamente pelo shell",
+      "É executado pelo navegador sem instalação",
+      "É compilado em código nativo pelo kernel",
+      "É compilado em bytecode e executado pela máquina virtual Java (JVM)"
+    ],
+    "key": [
+      3
+    ],
+    "explanation": "O compilador javac gera bytecode (.class), que a JVM executa em qualquer plataforma suportada."
+  },
+  {
+    "id": "le-35",
+    "source": "Linux Essentials 010-160 · Questão 35",
+    "topic": 1,
+    "prompt": "Qual destas NÃO é uma das quatro liberdades do software livre definidas pela FSF?",
+    "options": [
+      "Redistribuir cópias",
+      "Obter o programa sem nenhum custo",
+      "Executar o programa para qualquer propósito",
+      "Estudar como o programa funciona e adaptá-lo"
+    ],
+    "key": [
+      1
+    ],
+    "explanation": "As quatro liberdades são executar, estudar/modificar, redistribuir e distribuir versões modificadas. \"Livre\" se refere a liberdade, não a preço."
+  },
+  {
+    "id": "le-36",
+    "source": "Linux Essentials 010-160 · Questão 36",
+    "topic": 1,
+    "prompt": "O que é copyleft?",
+    "options": [
+      "Uma licença exclusiva para documentação",
+      "Um mecanismo de licenciamento que exige que obras derivadas sejam distribuídas sob os mesmos termos",
+      "Uma licença que proíbe a modificação do código",
+      "A renúncia total a direitos autorais"
+    ],
+    "key": [
+      1
+    ],
+    "explanation": "Copyleft (como na GPL) garante que derivados continuem livres, porque obriga a manter a mesma licença."
+  },
+  {
+    "id": "le-37",
+    "source": "Linux Essentials 010-160 · Questão 37",
+    "topic": 1,
+    "prompt": "Quais destas são licenças permissivas (não copyleft)? (Escolha duas.)",
+    "options": [
+      "AGPLv3",
+      "GPLv2",
+      "GPLv3",
+      "MIT",
+      "BSD"
+    ],
+    "key": [
+      3,
+      4
+    ],
+    "explanation": "MIT e BSD permitem reutilizar o código inclusive em software proprietário, desde que o aviso de copyright seja mantido. As GPLs são copyleft."
+  },
+  {
+    "id": "le-38",
+    "source": "Linux Essentials 010-160 · Questão 38",
+    "topic": 1,
+    "prompt": "Qual organização publica a GNU General Public License (GPL)?",
+    "options": [
+      "Linux Foundation",
+      "Apache Software Foundation",
+      "Open Source Initiative",
+      "Free Software Foundation"
+    ],
+    "key": [
+      3
+    ],
+    "explanation": "A GPL é escrita e mantida pela FSF."
+  },
+  {
+    "id": "le-39",
+    "source": "Linux Essentials 010-160 · Questão 39",
+    "topic": 1,
+    "prompt": "Qual organização mantém a Open Source Definition e aprova licenças como \"open source\"?",
+    "options": [
+      "Open Source Initiative (OSI)",
+      "Free Software Foundation",
+      "Linux Professional Institute",
+      "Creative Commons"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "A OSI mantém a Open Source Definition e uma lista de licenças aprovadas."
+  },
+  {
+    "id": "le-40",
+    "source": "Linux Essentials 010-160 · Questão 40",
+    "topic": 1,
+    "prompt": "Sob qual licença o kernel Linux é distribuído?",
+    "options": [
+      "GPL versão 2",
+      "MIT",
+      "Apache 2.0",
+      "BSD"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "O kernel Linux é licenciado sob a GPLv2."
+  },
+  {
+    "id": "le-41",
+    "source": "Linux Essentials 010-160 · Questão 41",
+    "topic": 1,
+    "prompt": "Qual característica descreve a LGPL (GNU Lesser General Public License)?",
+    "options": [
+      "É idêntica à licença MIT",
+      "Proíbe qualquer uso comercial",
+      "Só vale para documentação",
+      "Permite que bibliotecas sob essa licença sejam usadas (ligadas) por programas proprietários"
+    ],
+    "key": [
+      3
+    ],
+    "explanation": "A LGPL é um copyleft mais fraco, pensado para bibliotecas que podem ser ligadas a software não livre."
+  },
+  {
+    "id": "le-42",
+    "source": "Linux Essentials 010-160 · Questão 42",
+    "topic": 1,
+    "prompt": "As licenças Creative Commons são mais adequadas para:",
+    "options": [
+      "Obras criativas, como textos, imagens, música e vídeos",
+      "Drivers de hardware",
+      "Firmware de roteadores",
+      "Kernels de sistemas operacionais"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "As licenças Creative Commons foram pensadas para conteúdo criativo, não principalmente para código-fonte."
+  },
+  {
+    "id": "le-43",
+    "source": "Linux Essentials 010-160 · Questão 43",
+    "topic": 1,
+    "prompt": "Qual é um modelo de negócio comum de empresas que trabalham com software de código aberto?",
+    "options": [
+      "Vender suporte, consultoria, treinamentos e assinaturas",
+      "Proibir a redistribuição do código",
+      "Ocultar o código-fonte dos clientes",
+      "Cobrar por cada cópia baixada do código-fonte"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "Empresas como a Red Hat e a SUSE ganham com assinaturas de suporte, certificação e serviços."
+  },
+  {
+    "id": "le-44",
+    "source": "Linux Essentials 010-160 · Questão 44",
+    "topic": 1,
+    "prompt": "O que é licenciamento dual (dual licensing)?",
+    "options": [
+      "Exigir duas assinaturas no contrato",
+      "Licenciar o software apenas para dois usuários",
+      "Usar duas licenças proprietárias ao mesmo tempo",
+      "Oferecer o mesmo software sob duas licenças diferentes, por exemplo uma livre e uma comercial"
+    ],
+    "key": [
+      3
+    ],
+    "explanation": "No licenciamento dual, quem não aceita os termos copyleft pode comprar uma licença comercial."
+  },
+  {
+    "id": "le-45",
+    "source": "Linux Essentials 010-160 · Questão 45",
+    "topic": 1,
+    "prompt": "O que significa a sigla FOSS?",
+    "options": [
+      "Free Operating System Standard",
+      "Free and Open Source Software",
+      "File and Object Storage System",
+      "Foundation for Open Source Security"
+    ],
+    "key": [
+      1
+    ],
+    "explanation": "FOSS (ou FLOSS, com Libre) reúne software livre e código aberto."
+  },
+  {
+    "id": "le-46",
+    "source": "Linux Essentials 010-160 · Questão 46",
+    "topic": 1,
+    "prompt": "Qual destes NÃO é um ambiente de desktop do Linux?",
+    "options": [
+      "Apache",
+      "Xfce",
+      "KDE Plasma",
+      "GNOME"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "GNOME, KDE Plasma e Xfce são ambientes gráficos; Apache é um servidor web."
+  },
+  {
+    "id": "le-47",
+    "source": "Linux Essentials 010-160 · Questão 47",
+    "topic": 1,
+    "prompt": "Qual é o sistema de janelas tradicional do Linux, que está sendo substituído gradualmente pelo Wayland?",
+    "options": [
+      "Mutter",
+      "DirectX",
+      "X Window System (X11)",
+      "Aqua"
+    ],
+    "key": [
+      2
+    ],
+    "explanation": "O X11 foi o servidor gráfico padrão por décadas; o Wayland é seu sucessor moderno."
+  },
+  {
+    "id": "le-48",
+    "source": "Linux Essentials 010-160 · Questão 48",
+    "topic": 1,
+    "prompt": "O que são cookies em navegadores web?",
+    "options": [
+      "Vírus que infectam o navegador",
+      "Extensões de bloqueio de anúncios",
+      "Pequenos dados que os sites armazenam no navegador para lembrar informações, como sessões e preferências",
+      "Certificados de segurança"
+    ],
+    "key": [
+      2
+    ],
+    "explanation": "Cookies guardam estado (login, carrinho, preferências) e também podem ser usados para rastreamento."
+  },
+  {
+    "id": "le-49",
+    "source": "Linux Essentials 010-160 · Questão 49",
+    "topic": 1,
+    "prompt": "O que acontece ao usar o modo de navegação privada (anônima)?",
+    "options": [
+      "Todo o tráfego passa a ser criptografado por VPN",
+      "O navegador não guarda localmente histórico, cookies e dados de formulários depois que a janela é fechada",
+      "O endereço IP fica oculto dos sites",
+      "O provedor de internet deixa de ver os sites acessados"
+    ],
+    "key": [
+      1
+    ],
+    "explanation": "A navegação privada só evita registros locais; ela não esconde a atividade do provedor, da rede ou dos sites."
+  },
+  {
+    "id": "le-50",
+    "source": "Linux Essentials 010-160 · Questão 50",
+    "topic": 1,
+    "prompt": "Qual destas é a melhor prática de senha?",
+    "options": [
+      "Usar senhas longas e únicas para cada serviço, de preferência com um gerenciador de senhas",
+      "Usar a mesma senha forte em todos os serviços",
+      "Usar o nome do usuário seguido do ano",
+      "Trocar só um caractere da senha antiga"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "Senhas longas, únicas e guardadas num gerenciador (por exemplo, KeePassXC) reduzem o risco de vazamento em cadeia."
+  },
+  {
+    "id": "le-51",
+    "source": "Linux Essentials 010-160 · Questão 51",
+    "topic": 1,
+    "prompt": "Qual ferramenta de código aberto é usada para criptografar e assinar e-mails e arquivos com o padrão OpenPGP?",
+    "options": [
+      "OpenVPN",
+      "TrueCrypt",
+      "OpenSSH",
+      "GnuPG (GPG)"
+    ],
+    "key": [
+      3
+    ],
+    "explanation": "O GnuPG implementa o OpenPGP para criptografia e assinaturas digitais."
+  },
+  {
+    "id": "le-52",
+    "source": "Linux Essentials 010-160 · Questão 52",
+    "topic": 1,
+    "prompt": "Qual é uma vantagem da linha de comando em relação à interface gráfica?",
+    "options": [
+      "Facilita a automação de tarefas com scripts e a administração remota via SSH",
+      "Ela não exige conhecimento de comandos",
+      "Ela é sempre mais fácil para iniciantes",
+      "Ela exibe imagens com mais qualidade"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "A CLI permite repetir, combinar e automatizar tarefas e gasta poucos recursos, o que é ideal em servidores."
+  },
+  {
+    "id": "le-53",
+    "source": "Linux Essentials 010-160 · Questão 53",
+    "topic": 1,
+    "prompt": "Qual modelo de computação em nuvem fornece máquinas virtuais, armazenamento e rede que o cliente administra?",
+    "options": [
+      "SaaS (Software como Serviço)",
+      "IaaS (Infraestrutura como Serviço)",
+      "PaaS (Plataforma como Serviço)",
+      "DaaS (Dados como Serviço)"
+    ],
+    "key": [
+      1
+    ],
+    "explanation": "No IaaS o provedor entrega a infraestrutura virtualizada e o cliente cuida do sistema operacional e dos aplicativos."
+  },
+  {
+    "id": "le-54",
+    "source": "Linux Essentials 010-160 · Questão 54",
+    "topic": 1,
+    "prompt": "Como se chama o software que permite executar várias máquinas virtuais em um mesmo hardware físico?",
+    "options": [
+      "Compilador",
+      "Hipervisor",
+      "Shell",
+      "Bootloader"
+    ],
+    "key": [
+      1
+    ],
+    "explanation": "Hipervisores como KVM, Xen e VMware ESXi criam e gerenciam máquinas virtuais."
+  },
+  {
+    "id": "le-55",
+    "source": "Linux Essentials 010-160 · Questão 55",
+    "topic": 1,
+    "prompt": "Qual é uma diferença entre contêineres e máquinas virtuais?",
+    "options": [
+      "Máquinas virtuais são sempre mais leves",
+      "Contêineres só funcionam no Windows",
+      "Contêineres incluem um kernel completo próprio",
+      "Contêineres compartilham o kernel do host, enquanto máquinas virtuais executam seu próprio kernel"
+    ],
+    "key": [
+      3
+    ],
+    "explanation": "Contêineres isolam processos usando recursos do kernel do host (namespaces, cgroups), por isso são mais leves que VMs."
+  },
+  {
+    "id": "le-56",
+    "source": "Linux Essentials 010-160 · Questão 56",
+    "topic": 2,
+    "prompt": "Qual é o shell padrão na maioria das distribuições Linux?",
+    "options": [
+      "PowerShell",
+      "csh",
+      "bash",
+      "ksh"
+    ],
+    "key": [
+      2
+    ],
+    "explanation": "O Bash (Bourne Again Shell), do projeto GNU, é o shell interativo padrão na maioria das distribuições."
+  },
+  {
+    "id": "le-57",
+    "source": "Linux Essentials 010-160 · Questão 57",
+    "topic": 2,
+    "prompt": "O que significa a sigla \"bash\"?",
+    "options": [
+      "Basic Shell",
+      "Bourne Advanced Script Host",
+      "Bourne Again Shell",
+      "Binary Access Shell"
+    ],
+    "key": [
+      2
+    ],
+    "explanation": "O nome é um trocadilho com o Bourne Shell (sh), escrito por Stephen Bourne."
+  },
+  {
+    "id": "le-58",
+    "source": "Linux Essentials 010-160 · Questão 58",
+    "topic": 2,
+    "prompt": "Qual comando mostra o caminho completo do diretório de trabalho atual?",
+    "options": [
+      "ls",
+      "pwd",
+      "whereis",
+      "cd"
+    ],
+    "key": [
+      1
+    ],
+    "explanation": "pwd (print working directory) exibe o caminho absoluto do diretório atual."
+  },
+  {
+    "id": "le-59",
+    "source": "Linux Essentials 010-160 · Questão 59",
+    "topic": 2,
+    "prompt": "O que acontece ao executar \"cd\" sem argumentos?",
+    "options": [
+      "Vai para o diretório anterior",
+      "Nada muda",
+      "Vai para o diretório home do usuário",
+      "Vai para o diretório raiz /"
+    ],
+    "key": [
+      2
+    ],
+    "explanation": "Sem argumentos, cd leva para $HOME."
+  },
+  {
+    "id": "le-60",
+    "source": "Linux Essentials 010-160 · Questão 60",
+    "topic": 2,
+    "prompt": "Qual comando volta para o diretório em que você estava antes do último cd?",
+    "options": [
+      "cd /",
+      "cd -",
+      "cd ~",
+      "cd .."
+    ],
+    "key": [
+      1
+    ],
+    "explanation": "\"cd -\" alterna para o diretório anterior, guardado em $OLDPWD."
+  },
+  {
+    "id": "le-61",
+    "source": "Linux Essentials 010-160 · Questão 61",
+    "topic": 2,
+    "prompt": "O que faz o comando \"cd ..\"?",
+    "options": [
+      "Sobe um nível, para o diretório pai",
+      "Vai para o diretório raiz",
+      "Vai para o diretório home",
+      "Lista o diretório pai"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "\"..\" representa o diretório pai do atual."
+  },
+  {
+    "id": "le-62",
+    "source": "Linux Essentials 010-160 · Questão 62",
+    "topic": 2,
+    "prompt": "O que o caractere ~ representa no bash?",
+    "options": [
+      "O último comando executado",
+      "O diretório raiz",
+      "O diretório /tmp",
+      "O diretório home do usuário atual"
+    ],
+    "key": [
+      3
+    ],
+    "explanation": "O til é expandido para o home do usuário; \"~maria\" expande para o home de maria."
+  },
+  {
+    "id": "le-63",
+    "source": "Linux Essentials 010-160 · Questão 63",
+    "topic": 2,
+    "prompt": "Qual variável de ambiente contém o caminho do diretório home do usuário?",
+    "options": [
+      "$HOME",
+      "$PWD",
+      "$USER",
+      "$PATH"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "$HOME guarda o home, por exemplo /home/usuario."
+  },
+  {
+    "id": "le-64",
+    "source": "Linux Essentials 010-160 · Questão 64",
+    "topic": 2,
+    "prompt": "Para que serve a variável PATH?",
+    "options": [
+      "Lista os diretórios em que o shell procura os executáveis digitados",
+      "Define o prompt do shell",
+      "Guarda o diretório atual",
+      "Armazena o histórico de comandos"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "Quando você digita um comando sem caminho, o shell o procura em cada diretório de $PATH, na ordem."
+  },
+  {
+    "id": "le-65",
+    "source": "Linux Essentials 010-160 · Questão 65",
+    "topic": 2,
+    "prompt": "Qual caractere separa os diretórios dentro da variável PATH?",
+    "options": [
+      "Espaço",
+      "Dois-pontos (:)",
+      "Ponto e vírgula (;)",
+      "Vírgula (,)"
+    ],
+    "key": [
+      1
+    ],
+    "explanation": "Exemplo: /usr/local/bin:/usr/bin:/bin."
+  },
+  {
+    "id": "le-66",
+    "source": "Linux Essentials 010-160 · Questão 66",
+    "topic": 2,
+    "prompt": "Qual é a forma correta de definir uma variável de shell chamada NOME com o valor Maria?",
+    "options": [
+      "$NOME=Maria",
+      "NOME = Maria",
+      "set NOME Maria",
+      "NOME=Maria"
+    ],
+    "key": [
+      3
+    ],
+    "explanation": "No bash, a atribuição não pode ter espaços ao redor do sinal de igual e o $ não é usado na atribuição."
+  },
+  {
+    "id": "le-67",
+    "source": "Linux Essentials 010-160 · Questão 67",
+    "topic": 2,
+    "prompt": "O que faz o comando \"export VAR\"?",
+    "options": [
+      "Apaga a variável",
+      "Torna a variável disponível para os processos filhos (variável de ambiente)",
+      "Salva a variável em arquivo",
+      "Mostra o valor da variável"
+    ],
+    "key": [
+      1
+    ],
+    "explanation": "Sem export, a variável existe só no shell atual; com export, é herdada pelos programas executados a partir dele."
+  },
+  {
+    "id": "le-68",
+    "source": "Linux Essentials 010-160 · Questão 68",
+    "topic": 2,
+    "prompt": "Qual comando lista as variáveis de ambiente do shell atual?",
+    "options": [
+      "echo $*",
+      "vars",
+      "ls -env",
+      "env"
+    ],
+    "key": [
+      3
+    ],
+    "explanation": "env (ou printenv) exibe as variáveis de ambiente. set mostra também variáveis e funções do shell."
+  },
+  {
+    "id": "le-69",
+    "source": "Linux Essentials 010-160 · Questão 69",
+    "topic": 2,
+    "prompt": "Qual comando remove uma variável do shell?",
+    "options": [
+      "rm VAR",
+      "unset VAR",
+      "delete VAR",
+      "export -r VAR"
+    ],
+    "key": [
+      1
+    ],
+    "explanation": "unset remove a variável (ou função) do ambiente do shell."
+  },
+  {
+    "id": "le-70",
+    "source": "Linux Essentials 010-160 · Questão 70",
+    "topic": 2,
+    "prompt": "Qual é a saída de: echo '$HOME'",
+    "options": [
+      "$HOME",
+      "/home/usuario",
+      "Uma linha vazia",
+      "HOME"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "Aspas simples impedem qualquer expansão, então o texto é impresso literalmente."
+  },
+  {
+    "id": "le-71",
+    "source": "Linux Essentials 010-160 · Questão 71",
+    "topic": 2,
+    "prompt": "Qual é a saída de: echo \"$HOME\" (para o usuário ana, com home /home/ana)?",
+    "options": [
+      "HOME",
+      "/home/ana",
+      "\"$HOME\"",
+      "$HOME"
+    ],
+    "key": [
+      1
+    ],
+    "explanation": "Aspas duplas permitem a expansão de variáveis."
+  },
+  {
+    "id": "le-72",
+    "source": "Linux Essentials 010-160 · Questão 72",
+    "topic": 2,
+    "prompt": "Para que serve a barra invertida (\\) no bash?",
+    "options": [
+      "Comentar uma linha",
+      "Separar diretórios",
+      "Executar o comando em segundo plano",
+      "Escapar o próximo caractere, removendo seu significado especial"
+    ],
+    "key": [
+      3
+    ],
+    "explanation": "Por exemplo, \"echo \\$HOME\" imprime $HOME literalmente."
+  },
+  {
+    "id": "le-73",
+    "source": "Linux Essentials 010-160 · Questão 73",
+    "topic": 2,
+    "prompt": "Em qual arquivo o bash guarda, por padrão, o histórico de comandos do usuário?",
+    "options": [
+      "~/.bash_history",
+      "/etc/history",
+      "/var/log/bash.log",
+      "~/.bashrc"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "O histórico é gravado em ~/.bash_history ao sair do shell; o comando history o exibe."
+  },
+  {
+    "id": "le-74",
+    "source": "Linux Essentials 010-160 · Questão 74",
+    "topic": 2,
+    "prompt": "O que faz \"!!\" no bash?",
+    "options": [
+      "Executa o comando como root",
+      "Repete o último comando executado",
+      "Mostra os dois últimos comandos",
+      "Apaga o histórico"
+    ],
+    "key": [
+      1
+    ],
+    "explanation": "\"!!\" é a expansão de histórico para o comando anterior; por exemplo, \"sudo !!\"."
+  },
+  {
+    "id": "le-75",
+    "source": "Linux Essentials 010-160 · Questão 75",
+    "topic": 2,
+    "prompt": "Qual comando informa se um nome é um alias, uma função, um comando interno (builtin) ou um arquivo executável?",
+    "options": [
+      "which",
+      "whatis",
+      "type",
+      "file"
+    ],
+    "key": [
+      2
+    ],
+    "explanation": "type mostra como o shell interpretaria o nome. which mostra apenas o caminho de executáveis no PATH."
+  },
+  {
+    "id": "le-76",
+    "source": "Linux Essentials 010-160 · Questão 76",
+    "topic": 2,
+    "prompt": "Qual comando mostra o caminho completo do executável que seria usado ao digitar \"python3\"?",
+    "options": [
+      "locate -e python3",
+      "man python3",
+      "pwd python3",
+      "which python3"
+    ],
+    "key": [
+      3
+    ],
+    "explanation": "which procura o comando nos diretórios de $PATH e mostra o primeiro encontrado."
+  },
+  {
+    "id": "le-77",
+    "source": "Linux Essentials 010-160 · Questão 77",
+    "topic": 2,
+    "prompt": "Como criar um atalho chamado ll que execute \"ls -l\"?",
+    "options": [
+      "ln -s ll \"ls -l\"",
+      "export ll=ls -l",
+      "set ll \"ls -l\"",
+      "alias ll='ls -l'"
+    ],
+    "key": [
+      3
+    ],
+    "explanation": "alias cria apelidos de comandos. Para torná-lo permanente, coloque-o em ~/.bashrc."
+  },
+  {
+    "id": "le-78",
+    "source": "Linux Essentials 010-160 · Questão 78",
+    "topic": 2,
+    "prompt": "Em \"comando1 ; comando2\", quando o comando2 é executado?",
+    "options": [
+      "Sempre, depois que o comando1 termina",
+      "Só se o comando1 tiver sucesso",
+      "Ao mesmo tempo que o comando1",
+      "Só se o comando1 falhar"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "O ponto e vírgula executa os comandos em sequência, independentemente do resultado."
+  },
+  {
+    "id": "le-79",
+    "source": "Linux Essentials 010-160 · Questão 79",
+    "topic": 2,
+    "prompt": "Em \"mkdir backup && cp dados.txt backup/\", quando o cp é executado?",
+    "options": [
+      "Somente se o mkdir falhar",
+      "Sempre",
+      "Somente se o mkdir terminar com sucesso (código de saída 0)",
+      "Antes do mkdir"
+    ],
+    "key": [
+      2
+    ],
+    "explanation": "&& executa o segundo comando somente se o primeiro tiver sucesso."
+  },
+  {
+    "id": "le-80",
+    "source": "Linux Essentials 010-160 · Questão 80",
+    "topic": 2,
+    "prompt": "Em \"ping -c1 servidor || echo 'Sem resposta'\", quando a mensagem é exibida?",
+    "options": [
+      "Somente se o ping falhar",
+      "Sempre",
+      "Nunca",
+      "Somente se o ping tiver sucesso"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "|| executa o comando seguinte somente se o anterior retornar código diferente de zero."
+  },
+  {
+    "id": "le-81",
+    "source": "Linux Essentials 010-160 · Questão 81",
+    "topic": 2,
+    "prompt": "Qual comando abre a página de manual do comando ls?",
+    "options": [
+      "man ls",
+      "info -m ls",
+      "doc ls",
+      "help ls"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "man exibe as páginas de manual do sistema."
+  },
+  {
+    "id": "le-82",
+    "source": "Linux Essentials 010-160 · Questão 82",
+    "topic": 2,
+    "prompt": "O que mostra o comando \"man 5 passwd\"?",
+    "options": [
+      "As cinco primeiras linhas de /etc/passwd",
+      "A senha do usuário com UID 5",
+      "O manual do comando passwd",
+      "A descrição do formato do arquivo /etc/passwd"
+    ],
+    "key": [
+      3
+    ],
+    "explanation": "A seção 5 do manual documenta formatos de arquivos; a seção 1 traz os comandos de usuário (man 1 passwd)."
+  },
+  {
+    "id": "le-83",
+    "source": "Linux Essentials 010-160 · Questão 83",
+    "topic": 2,
+    "prompt": "Qual seção das páginas de manual contém os comandos de administração do sistema (normalmente usados pelo root)?",
+    "options": [
+      "3",
+      "5",
+      "8",
+      "1"
+    ],
+    "key": [
+      2
+    ],
+    "explanation": "Seção 1: comandos de usuário; 2: chamadas de sistema; 3: bibliotecas; 5: formatos de arquivos; 8: administração."
+  },
+  {
+    "id": "le-84",
+    "source": "Linux Essentials 010-160 · Questão 84",
+    "topic": 2,
+    "prompt": "Qual comando procura páginas de manual por palavra-chave na descrição?",
+    "options": [
+      "man -f",
+      "apropos",
+      "info -s",
+      "whatis"
+    ],
+    "key": [
+      1
+    ],
+    "explanation": "apropos (equivalente a \"man -k\") faz busca por palavra-chave nos nomes e descrições das páginas."
+  },
+  {
+    "id": "le-85",
+    "source": "Linux Essentials 010-160 · Questão 85",
+    "topic": 2,
+    "prompt": "Qual comando exibe a descrição de uma linha de um comando, a partir das páginas de manual?",
+    "options": [
+      "whatis",
+      "type",
+      "which",
+      "apropos"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "whatis (equivalente a \"man -f\") mostra o nome e a descrição curta."
+  },
+  {
+    "id": "le-86",
+    "source": "Linux Essentials 010-160 · Questão 86",
+    "topic": 2,
+    "prompt": "Dentro do visualizador do man, qual tecla encerra a visualização?",
+    "options": [
+      "e",
+      "x",
+      "Esc",
+      "q"
+    ],
+    "key": [
+      3
+    ],
+    "explanation": "O man usa um paginador (normalmente o less), que é encerrado com q."
+  },
+  {
+    "id": "le-87",
+    "source": "Linux Essentials 010-160 · Questão 87",
+    "topic": 2,
+    "prompt": "Dentro do man (paginador less), como procurar o termo \"recursive\" para a frente no texto?",
+    "options": [
+      "Ctrl+F recursive",
+      "/recursive",
+      ":find recursive",
+      "?recursive"
+    ],
+    "key": [
+      1
+    ],
+    "explanation": "\"/termo\" busca para a frente e \"?termo\" para trás; n vai para a próxima ocorrência."
+  },
+  {
+    "id": "le-88",
+    "source": "Linux Essentials 010-160 · Questão 88",
+    "topic": 2,
+    "prompt": "Qual comando exibe a documentação no formato hipertexto do projeto GNU?",
+    "options": [
+      "info",
+      "help",
+      "doc",
+      "man"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "info navega por nós e links; muitos utilitários GNU têm documentação mais completa no info."
+  },
+  {
+    "id": "le-89",
+    "source": "Linux Essentials 010-160 · Questão 89",
+    "topic": 2,
+    "prompt": "Em que diretório normalmente fica a documentação extra instalada pelos pacotes (README, changelog, exemplos)?",
+    "options": [
+      "/usr/share/doc",
+      "/opt/help",
+      "/var/doc",
+      "/etc/doc"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "Os pacotes costumam instalar documentação adicional em /usr/share/doc/<pacote>."
+  },
+  {
+    "id": "le-90",
+    "source": "Linux Essentials 010-160 · Questão 90",
+    "topic": 2,
+    "prompt": "Como obter uma ajuda resumida das opções de muitos comandos GNU?",
+    "options": [
+      "comando -?",
+      "comando -man",
+      "comando /help",
+      "comando --help"
+    ],
+    "key": [
+      3
+    ],
+    "explanation": "A opção --help imprime um resumo de uso e opções."
+  },
+  {
+    "id": "le-91",
+    "source": "Linux Essentials 010-160 · Questão 91",
+    "topic": 2,
+    "prompt": "Qual comando localiza arquivos rapidamente consultando um banco de dados previamente indexado?",
+    "options": [
+      "which",
+      "find",
+      "grep",
+      "locate"
+    ],
+    "key": [
+      3
+    ],
+    "explanation": "locate consulta um índice; por isso é rápido, mas pode não mostrar arquivos criados depois da última indexação."
+  },
+  {
+    "id": "le-92",
+    "source": "Linux Essentials 010-160 · Questão 92",
+    "topic": 2,
+    "prompt": "Qual comando atualiza o banco de dados usado pelo locate?",
+    "options": [
+      "dbupdate",
+      "updatedb",
+      "locate -u",
+      "mandb"
+    ],
+    "key": [
+      1
+    ],
+    "explanation": "updatedb reconstrói o índice e normalmente é executado periodicamente por um agendamento do sistema."
+  },
+  {
+    "id": "le-93",
+    "source": "Linux Essentials 010-160 · Questão 93",
+    "topic": 2,
+    "prompt": "Qual comando procura, a partir de /home, todos os arquivos com extensão .txt?",
+    "options": [
+      "ls /home *.txt",
+      "locate /home *.txt",
+      "find /home -name \"*.txt\"",
+      "grep -r .txt /home"
+    ],
+    "key": [
+      2
+    ],
+    "explanation": "find percorre a árvore de diretórios; as aspas impedem que o shell expanda o curinga antes da hora."
+  },
+  {
+    "id": "le-94",
+    "source": "Linux Essentials 010-160 · Questão 94",
+    "topic": 2,
+    "prompt": "Qual opção do ls exibe também os arquivos ocultos?",
+    "options": [
+      "-l",
+      "-a",
+      "-h",
+      "-R"
+    ],
+    "key": [
+      1
+    ],
+    "explanation": "-a (all) mostra todos os arquivos, inclusive os que começam com ponto, além de . e .."
+  },
+  {
+    "id": "le-95",
+    "source": "Linux Essentials 010-160 · Questão 95",
+    "topic": 2,
+    "prompt": "O que caracteriza um arquivo oculto no Linux?",
+    "options": [
+      "Não tem permissão de leitura",
+      "O nome começa com um ponto (.)",
+      "O atributo \"hidden\" definido com chmod",
+      "Está em /tmp"
+    ],
+    "key": [
+      1
+    ],
+    "explanation": "Arquivos e diretórios cujo nome começa com \".\" não aparecem em ls sem a opção -a."
+  },
+  {
+    "id": "le-96",
+    "source": "Linux Essentials 010-160 · Questão 96",
+    "topic": 2,
+    "prompt": "Qual opção do ls exibe a listagem detalhada, com permissões, dono, grupo, tamanho e data?",
+    "options": [
+      "-l",
+      "-d",
+      "-1",
+      "-a"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "ls -l mostra o formato longo."
+  },
+  {
+    "id": "le-97",
+    "source": "Linux Essentials 010-160 · Questão 97",
+    "topic": 2,
+    "prompt": "Qual combinação do ls mostra os tamanhos em formato legível (K, M, G)?",
+    "options": [
+      "ls -lh",
+      "ls -s",
+      "ls -i",
+      "ls -R"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "-h (human-readable) funciona junto com -l."
+  },
+  {
+    "id": "le-98",
+    "source": "Linux Essentials 010-160 · Questão 98",
+    "topic": 2,
+    "prompt": "Qual opção do ls lista o conteúdo dos subdiretórios recursivamente?",
+    "options": [
+      "-r",
+      "-t",
+      "-a",
+      "-R"
+    ],
+    "key": [
+      3
+    ],
+    "explanation": "-R é recursivo; -r (minúsculo) inverte a ordem da listagem."
+  },
+  {
+    "id": "le-99",
+    "source": "Linux Essentials 010-160 · Questão 99",
+    "topic": 2,
+    "prompt": "Qual comando lista os arquivos ordenados pela data de modificação, do mais recente para o mais antigo?",
+    "options": [
+      "ls -ls",
+      "ls -lt",
+      "ls -lS",
+      "ls -lr"
+    ],
+    "key": [
+      1
+    ],
+    "explanation": "-t ordena por data de modificação; -S ordena por tamanho; -r inverte."
+  },
+  {
+    "id": "le-100",
+    "source": "Linux Essentials 010-160 · Questão 100",
+    "topic": 2,
+    "prompt": "Qual opção faz o ls mostrar informações do próprio diretório, e não do seu conteúdo?",
+    "options": [
+      "-a",
+      "-1",
+      "-f",
+      "-d"
+    ],
+    "key": [
+      3
+    ],
+    "explanation": "\"ls -ld /etc\" mostra as permissões do diretório /etc, e não os arquivos dentro dele."
+  },
+  {
+    "id": "le-101",
+    "source": "Linux Essentials 010-160 · Questão 101",
+    "topic": 2,
+    "prompt": "Qual destes é um caminho absoluto?",
+    "options": [
+      "./script.sh",
+      "/home/ana/docs",
+      "docs/relatorio.txt",
+      "../docs"
+    ],
+    "key": [
+      1
+    ],
+    "explanation": "Caminhos absolutos começam pela raiz (/); os demais são relativos ao diretório atual."
+  },
+  {
+    "id": "le-102",
+    "source": "Linux Essentials 010-160 · Questão 102",
+    "topic": 2,
+    "prompt": "Estando em /home/ana/projetos, qual caminho relativo aponta para /home/ana/docs?",
+    "options": [
+      "~/projetos/docs",
+      "../docs",
+      "./docs",
+      "/docs"
+    ],
+    "key": [
+      1
+    ],
+    "explanation": "\"..\" sobe para /home/ana, e daí se entra em docs."
+  },
+  {
+    "id": "le-103",
+    "source": "Linux Essentials 010-160 · Questão 103",
+    "topic": 2,
+    "prompt": "O que representa um único ponto (.) em um caminho?",
+    "options": [
+      "O diretório atual",
+      "O diretório pai",
+      "O diretório home",
+      "O diretório raiz"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "\".\" é o diretório atual; por exemplo, ./script.sh executa o script que está no diretório atual."
+  },
+  {
+    "id": "le-104",
+    "source": "Linux Essentials 010-160 · Questão 104",
+    "topic": 2,
+    "prompt": "Qual comando cria a estrutura projetos/2026/janeiro, incluindo os diretórios intermediários que não existem?",
+    "options": [
+      "mkdir projetos/2026/janeiro",
+      "mkdir -p projetos/2026/janeiro",
+      "md projetos/2026/janeiro",
+      "mkdir -r projetos/2026/janeiro"
+    ],
+    "key": [
+      1
+    ],
+    "explanation": "-p (parents) cria os diretórios pais necessários e não gera erro se já existirem."
+  },
+  {
+    "id": "le-105",
+    "source": "Linux Essentials 010-160 · Questão 105",
+    "topic": 2,
+    "prompt": "Qual comando remove somente diretórios vazios?",
+    "options": [
+      "rm",
+      "rm -f",
+      "del",
+      "rmdir"
+    ],
+    "key": [
+      3
+    ],
+    "explanation": "rmdir falha se o diretório tiver conteúdo."
+  },
+  {
+    "id": "le-106",
+    "source": "Linux Essentials 010-160 · Questão 106",
+    "topic": 2,
+    "prompt": "Qual comando remove o diretório antigos e todo o seu conteúdo?",
+    "options": [
+      "rm antigos",
+      "del -all antigos",
+      "rmdir antigos",
+      "rm -r antigos"
+    ],
+    "key": [
+      3
+    ],
+    "explanation": "-r (recursivo) apaga o diretório e tudo o que está dentro."
+  },
+  {
+    "id": "le-107",
+    "source": "Linux Essentials 010-160 · Questão 107",
+    "topic": 2,
+    "prompt": "Qual opção do rm pede confirmação antes de remover cada arquivo?",
+    "options": [
+      "-r",
+      "-v",
+      "-f",
+      "-i"
+    ],
+    "key": [
+      3
+    ],
+    "explanation": "-i (interactive) pergunta antes de cada remoção; -f força a remoção sem perguntar."
+  },
+  {
+    "id": "le-108",
+    "source": "Linux Essentials 010-160 · Questão 108",
+    "topic": 2,
+    "prompt": "Qual comando copia o diretório fotos e todo o seu conteúdo para backup/?",
+    "options": [
+      "cp -r fotos backup/",
+      "copy fotos backup/",
+      "mv -r fotos backup/",
+      "cp fotos backup/"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "Para copiar diretórios, o cp precisa de -r (ou -R); a opção -a também preserva atributos."
+  },
+  {
+    "id": "le-109",
+    "source": "Linux Essentials 010-160 · Questão 109",
+    "topic": 2,
+    "prompt": "Qual opção do cp preserva permissões, dono e datas, além de copiar recursivamente?",
+    "options": [
+      "-v",
+      "-u",
+      "-i",
+      "-a"
+    ],
+    "key": [
+      3
+    ],
+    "explanation": "-a (archive) equivale a -dR --preserve=all."
+  },
+  {
+    "id": "le-110",
+    "source": "Linux Essentials 010-160 · Questão 110",
+    "topic": 2,
+    "prompt": "Qual comando renomeia o arquivo relatorio.txt para relatorio_final.txt?",
+    "options": [
+      "cp relatorio.txt relatorio_final.txt",
+      "ren relatorio.txt relatorio_final.txt",
+      "mv relatorio.txt relatorio_final.txt",
+      "rename relatorio.txt"
+    ],
+    "key": [
+      2
+    ],
+    "explanation": "mv move e também renomeia arquivos e diretórios."
+  },
+  {
+    "id": "le-111",
+    "source": "Linux Essentials 010-160 · Questão 111",
+    "topic": 2,
+    "prompt": "Qual opção do mv pergunta antes de sobrescrever um arquivo existente no destino?",
+    "options": [
+      "-u",
+      "-f",
+      "-n",
+      "-i"
+    ],
+    "key": [
+      3
+    ],
+    "explanation": "-i pergunta antes de sobrescrever; -n nunca sobrescreve; -f força."
+  },
+  {
+    "id": "le-112",
+    "source": "Linux Essentials 010-160 · Questão 112",
+    "topic": 2,
+    "prompt": "Qual é o efeito de \"touch notas.txt\" se o arquivo NÃO existir?",
+    "options": [
+      "Abre o arquivo em um editor",
+      "Gera um erro",
+      "Cria um diretório",
+      "Cria um arquivo vazio"
+    ],
+    "key": [
+      3
+    ],
+    "explanation": "touch cria arquivos vazios ou, se o arquivo já existir, atualiza sua data de acesso e modificação."
+  },
+  {
+    "id": "le-113",
+    "source": "Linux Essentials 010-160 · Questão 113",
+    "topic": 2,
+    "prompt": "No globbing do shell, o que o asterisco (*) representa?",
+    "options": [
+      "Qualquer sequência de caracteres, inclusive vazia",
+      "Exatamente um caractere",
+      "O diretório home",
+      "Somente números"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "Por exemplo, *.log corresponde a todos os arquivos terminados em .log."
+  },
+  {
+    "id": "le-114",
+    "source": "Linux Essentials 010-160 · Questão 114",
+    "topic": 2,
+    "prompt": "No globbing do shell, o que o ponto de interrogação (?) representa?",
+    "options": [
+      "Um caractere numérico",
+      "Exatamente um caractere qualquer",
+      "Qualquer sequência de caracteres",
+      "Zero ou um caractere"
+    ],
+    "key": [
+      1
+    ],
+    "explanation": "\"arquivo?.txt\" corresponde a arquivo1.txt e arquivoA.txt, mas não a arquivo10.txt."
+  },
+  {
+    "id": "le-115",
+    "source": "Linux Essentials 010-160 · Questão 115",
+    "topic": 2,
+    "prompt": "Quais arquivos correspondem ao padrão \"foto[123].jpg\"?",
+    "options": [
+      "foto123.jpg",
+      "foto1.jpg, foto2.jpg e foto3.jpg",
+      "foto[123].jpg literalmente",
+      "Todos os .jpg que começam com foto"
+    ],
+    "key": [
+      1
+    ],
+    "explanation": "Colchetes correspondem a exatamente um caractere da lista."
+  },
+  {
+    "id": "le-116",
+    "source": "Linux Essentials 010-160 · Questão 116",
+    "topic": 2,
+    "prompt": "Quais arquivos correspondem ao padrão \"log[0-9][0-9].txt\"?",
+    "options": [
+      "logAB.txt",
+      "log100.txt",
+      "log07.txt",
+      "log1.txt"
+    ],
+    "key": [
+      2
+    ],
+    "explanation": "Cada [0-9] corresponde a um único dígito; o padrão exige exatamente dois."
+  },
+  {
+    "id": "le-117",
+    "source": "Linux Essentials 010-160 · Questão 117",
+    "topic": 2,
+    "prompt": "O que o comando \"mkdir dir{1..3}\" cria no bash?",
+    "options": [
+      "Três subdiretórios dentro de dir",
+      "Um diretório chamado dir{1..3}",
+      "Um diretório dir com permissão 123",
+      "Os diretórios dir1, dir2 e dir3"
+    ],
+    "key": [
+      3
+    ],
+    "explanation": "A expansão de chaves gera a sequência antes da execução do comando."
+  },
+  {
+    "id": "le-118",
+    "source": "Linux Essentials 010-160 · Questão 118",
+    "topic": 2,
+    "prompt": "Qual comando identifica o tipo do conteúdo de um arquivo (texto, imagem, binário ELF etc.)?",
+    "options": [
+      "stat",
+      "whatis",
+      "type",
+      "file"
+    ],
+    "key": [
+      3
+    ],
+    "explanation": "file analisa o conteúdo (os \"números mágicos\"), não a extensão."
+  },
+  {
+    "id": "le-119",
+    "source": "Linux Essentials 010-160 · Questão 119",
+    "topic": 2,
+    "prompt": "No Linux, os arquivos \"Relatorio.txt\" e \"relatorio.txt\" no mesmo diretório:",
+    "options": [
+      "Geram um link automático",
+      "Não podem coexistir",
+      "São dois arquivos diferentes, porque o sistema diferencia maiúsculas de minúsculas",
+      "São o mesmo arquivo"
+    ],
+    "key": [
+      2
+    ],
+    "explanation": "Os sistemas de arquivos nativos do Linux (ext4, xfs, btrfs) diferenciam maiúsculas de minúsculas."
+  },
+  {
+    "id": "le-120",
+    "source": "Linux Essentials 010-160 · Questão 120",
+    "topic": 2,
+    "prompt": "Sobre extensões de arquivo no Linux, é correto afirmar:",
+    "options": [
+      "Determinam as permissões do arquivo",
+      "Só podem ter três letras",
+      "São obrigatórias para executáveis",
+      "São apenas convenção; o sistema não depende delas para executar ou identificar arquivos"
+    ],
+    "key": [
+      3
+    ],
+    "explanation": "O que torna um arquivo executável é a permissão x; as extensões ajudam usuários e alguns aplicativos."
+  },
+  {
+    "id": "le-121",
+    "source": "Linux Essentials 010-160 · Questão 121",
+    "topic": 2,
+    "prompt": "Se backup/ é um diretório existente, o que faz \"cp dados.txt backup\"?",
+    "options": [
+      "Gera um erro",
+      "Substitui o diretório backup pelo arquivo",
+      "Renomeia backup para dados.txt",
+      "Copia dados.txt para dentro de backup/, como backup/dados.txt"
+    ],
+    "key": [
+      3
+    ],
+    "explanation": "Quando o destino é um diretório, o arquivo é copiado para dentro dele com o mesmo nome."
+  },
+  {
+    "id": "le-122",
+    "source": "Linux Essentials 010-160 · Questão 122",
+    "topic": 2,
+    "prompt": "Qual recurso do bash completa automaticamente nomes de comandos e arquivos ao pressionar uma tecla?",
+    "options": [
+      "Esc",
+      "F1",
+      "Ctrl+C",
+      "Tab"
+    ],
+    "key": [
+      3
+    ],
+    "explanation": "O preenchimento automático com Tab evita erros de digitação; Tab duas vezes lista as opções possíveis."
+  },
+  {
+    "id": "le-123",
+    "source": "Linux Essentials 010-160 · Questão 123",
+    "topic": 2,
+    "prompt": "Qual combinação de teclas interrompe o comando que está rodando em primeiro plano no terminal?",
+    "options": [
+      "Ctrl+L",
+      "Ctrl+Z",
+      "Ctrl+C",
+      "Ctrl+D"
+    ],
+    "key": [
+      2
+    ],
+    "explanation": "Ctrl+C envia o sinal SIGINT; Ctrl+Z suspende o processo; Ctrl+D envia fim de arquivo (EOF)."
+  },
+  {
+    "id": "le-124",
+    "source": "Linux Essentials 010-160 · Questão 124",
+    "topic": 2,
+    "prompt": "Qual combinação de teclas envia fim de arquivo (EOF) e, num shell vazio, encerra a sessão?",
+    "options": [
+      "Ctrl+C",
+      "Ctrl+X",
+      "Ctrl+Z",
+      "Ctrl+D"
+    ],
+    "key": [
+      3
+    ],
+    "explanation": "Ctrl+D indica o fim da entrada; num prompt vazio, equivale a exit."
+  },
+  {
+    "id": "le-125",
+    "source": "Linux Essentials 010-160 · Questão 125",
+    "topic": 2,
+    "prompt": "Qual comando (ou atalho) limpa a tela do terminal?",
+    "options": [
+      "cls",
+      "reset -c",
+      "clear (ou Ctrl+L)",
+      "wipe"
+    ],
+    "key": [
+      2
+    ],
+    "explanation": "clear limpa a tela; Ctrl+L faz o mesmo no bash. cls é do Windows."
+  },
+  {
+    "id": "le-126",
+    "source": "Linux Essentials 010-160 · Questão 126",
+    "topic": 2,
+    "prompt": "Qual comando encerra o shell atual?",
+    "options": [
+      "exit",
+      "close",
+      "quit",
+      "stop"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "exit finaliza o shell e pode receber um código de saída, por exemplo \"exit 0\"."
+  },
+  {
+    "id": "le-127",
+    "source": "Linux Essentials 010-160 · Questão 127",
+    "topic": 2,
+    "prompt": "Qual comando interno do bash mostra ajuda sobre os próprios comandos internos, como cd?",
+    "options": [
+      "cd --manual",
+      "info builtin cd",
+      "help cd",
+      "man -b cd"
+    ],
+    "key": [
+      2
+    ],
+    "explanation": "help documenta os builtins do bash; muitos builtins não têm página de manual própria."
+  },
+  {
+    "id": "le-128",
+    "source": "Linux Essentials 010-160 · Questão 128",
+    "topic": 2,
+    "prompt": "Em qual arquivo pessoal normalmente se colocam aliases e variáveis para que sejam carregados em todo novo shell interativo do bash?",
+    "options": [
+      "/etc/hostname",
+      "~/.bashrc",
+      "/etc/passwd",
+      "~/.bash_history"
+    ],
+    "key": [
+      1
+    ],
+    "explanation": "O ~/.bashrc é lido por shells interativos que não são de login; ~/.profile ou ~/.bash_profile são lidos no login."
+  },
+  {
+    "id": "le-129",
+    "source": "Linux Essentials 010-160 · Questão 129",
+    "topic": 3,
+    "prompt": "Qual comando cria um arquivo tar compactado com gzip, chamado backup.tar.gz, contendo o diretório docs?",
+    "options": [
+      "tar -xzf backup.tar.gz docs",
+      "tar -czf backup.tar.gz docs",
+      "gzip -r backup.tar.gz docs",
+      "tar -cjf backup.tar.gz docs"
+    ],
+    "key": [
+      1
+    ],
+    "explanation": "-c cria, -z usa gzip e -f indica o nome do arquivo."
+  },
+  {
+    "id": "le-130",
+    "source": "Linux Essentials 010-160 · Questão 130",
+    "topic": 3,
+    "prompt": "Qual comando extrai o conteúdo de projeto.tar.bz2?",
+    "options": [
+      "tar -tzf projeto.tar.bz2",
+      "tar -czf projeto.tar.bz2",
+      "bunzip -x projeto.tar.bz2",
+      "tar -xjf projeto.tar.bz2"
+    ],
+    "key": [
+      3
+    ],
+    "explanation": "-x extrai e -j usa bzip2. Versões atuais do GNU tar também detectam a compactação sozinhas com \"tar -xf\"."
+  },
+  {
+    "id": "le-131",
+    "source": "Linux Essentials 010-160 · Questão 131",
+    "topic": 3,
+    "prompt": "Qual opção do tar apenas lista o conteúdo de um arquivo, sem extraí-lo?",
+    "options": [
+      "-t",
+      "-x",
+      "-r",
+      "-c"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "-t (list) mostra os arquivos contidos no pacote."
+  },
+  {
+    "id": "le-132",
+    "source": "Linux Essentials 010-160 · Questão 132",
+    "topic": 3,
+    "prompt": "Qual opção do tar define o diretório de destino da extração?",
+    "options": [
+      "-D",
+      "-d",
+      "-C",
+      "-o"
+    ],
+    "key": [
+      2
+    ],
+    "explanation": "Exemplo: tar -xzf app.tar.gz -C /opt extrai em /opt."
+  },
+  {
+    "id": "le-133",
+    "source": "Linux Essentials 010-160 · Questão 133",
+    "topic": 3,
+    "prompt": "Qual opção do tar usa compactação xz?",
+    "options": [
+      "-z",
+      "-x",
+      "-j",
+      "-J"
+    ],
+    "key": [
+      3
+    ],
+    "explanation": "-J usa xz (.tar.xz); -z usa gzip e -j usa bzip2."
+  },
+  {
+    "id": "le-134",
+    "source": "Linux Essentials 010-160 · Questão 134",
+    "topic": 3,
+    "prompt": "O que o comando tar faz por si só, sem opções de compactação?",
+    "options": [
+      "Envia arquivos pela rede",
+      "Compacta os arquivos com perda de dados",
+      "Criptografa os arquivos",
+      "Agrupa vários arquivos e diretórios em um único arquivo, sem compactar"
+    ],
+    "key": [
+      3
+    ],
+    "explanation": "O tar (tape archive) empacota; a compactação é feita por gzip, bzip2 ou xz."
+  },
+  {
+    "id": "le-135",
+    "source": "Linux Essentials 010-160 · Questão 135",
+    "topic": 3,
+    "prompt": "O que acontece com o arquivo original ao executar \"gzip relatorio.txt\"?",
+    "options": [
+      "É movido para /tmp",
+      "É substituído por relatorio.txt.gz",
+      "É apagado sem compactação",
+      "É mantido e é criada uma cópia .gz"
+    ],
+    "key": [
+      1
+    ],
+    "explanation": "Por padrão, o gzip substitui o original pela versão .gz; a opção -k mantém o original."
+  },
+  {
+    "id": "le-136",
+    "source": "Linux Essentials 010-160 · Questão 136",
+    "topic": 3,
+    "prompt": "Quais comandos descompactam um arquivo .gz? (Escolha duas.)",
+    "options": [
+      "gzip -c arquivo.gz",
+      "gunzip arquivo.gz",
+      "gzip -d arquivo.gz",
+      "tar -c arquivo.gz",
+      "bzip2 -d arquivo.gz"
+    ],
+    "key": [
+      1,
+      2
+    ],
+    "explanation": "gunzip equivale a gzip -d."
+  },
+  {
+    "id": "le-137",
+    "source": "Linux Essentials 010-160 · Questão 137",
+    "topic": 3,
+    "prompt": "Qual extensão é gerada pelo comando bzip2?",
+    "options": [
+      ".gz",
+      ".bz2",
+      ".xz",
+      ".zip"
+    ],
+    "key": [
+      1
+    ],
+    "explanation": "bzip2 gera arquivos .bz2 e descompacta com bunzip2 ou bzip2 -d."
+  },
+  {
+    "id": "le-138",
+    "source": "Linux Essentials 010-160 · Questão 138",
+    "topic": 3,
+    "prompt": "Entre gzip, bzip2 e xz, qual geralmente oferece a maior taxa de compressão (porém é mais lento)?",
+    "options": [
+      "Todos comprimem igualmente",
+      "gzip",
+      "bzip2",
+      "xz"
+    ],
+    "key": [
+      3
+    ],
+    "explanation": "Em geral, o xz comprime mais e o gzip é o mais rápido."
+  },
+  {
+    "id": "le-139",
+    "source": "Linux Essentials 010-160 · Questão 139",
+    "topic": 3,
+    "prompt": "Qual comando cria um arquivo ZIP chamado site.zip com o diretório www e seu conteúdo?",
+    "options": [
+      "tar -zip site.zip www",
+      "unzip -c site.zip www",
+      "zip -r site.zip www",
+      "zip site.zip www"
+    ],
+    "key": [
+      2
+    ],
+    "explanation": "O zip precisa de -r para incluir diretórios recursivamente; unzip extrai."
+  },
+  {
+    "id": "le-140",
+    "source": "Linux Essentials 010-160 · Questão 140",
+    "topic": 3,
+    "prompt": "Qual comando exibe o conteúdo de um arquivo compactado com gzip sem descompactá-lo em disco?",
+    "options": [
+      "bzcat",
+      "zcat",
+      "xzcat",
+      "cat -z"
+    ],
+    "key": [
+      1
+    ],
+    "explanation": "zcat mostra o conteúdo de arquivos .gz; bzcat e xzcat fazem o mesmo para bzip2 e xz."
+  },
+  {
+    "id": "le-141",
+    "source": "Linux Essentials 010-160 · Questão 141",
+    "topic": 3,
+    "prompt": "O que faz o operador > em \"ls > lista.txt\"?",
+    "options": [
+      "Usa lista.txt como entrada do ls",
+      "Redireciona somente os erros",
+      "Anexa a saída ao final de lista.txt",
+      "Redireciona a saída padrão para lista.txt, sobrescrevendo o conteúdo anterior"
+    ],
+    "key": [
+      3
+    ],
+    "explanation": "> cria o arquivo ou o sobrescreve."
+  },
+  {
+    "id": "le-142",
+    "source": "Linux Essentials 010-160 · Questão 142",
+    "topic": 3,
+    "prompt": "O que faz o operador >> em \"date >> log.txt\"?",
+    "options": [
+      "Sobrescreve log.txt",
+      "Gera um erro se o arquivo existir",
+      "Lê de log.txt",
+      "Anexa a saída ao final de log.txt"
+    ],
+    "key": [
+      3
+    ],
+    "explanation": ">> acrescenta ao final do arquivo e o cria se ele não existir."
+  },
+  {
+    "id": "le-143",
+    "source": "Linux Essentials 010-160 · Questão 143",
+    "topic": 3,
+    "prompt": "Como redirecionar apenas as mensagens de erro de um comando para erros.txt?",
+    "options": [
+      "comando | erros.txt",
+      "comando 2> erros.txt",
+      "comando < erros.txt",
+      "comando > erros.txt"
+    ],
+    "key": [
+      1
+    ],
+    "explanation": "O descritor 2 é a saída de erro padrão (stderr)."
+  },
+  {
+    "id": "le-144",
+    "source": "Linux Essentials 010-160 · Questão 144",
+    "topic": 3,
+    "prompt": "Qual comando grava a saída padrão e os erros no mesmo arquivo saida.txt?",
+    "options": [
+      "comando 2>&1 < saida.txt",
+      "comando 2> saida.txt",
+      "comando > saida.txt 2>&1",
+      "comando | saida.txt"
+    ],
+    "key": [
+      2
+    ],
+    "explanation": "2>&1 envia o stderr para onde o stdout já aponta; no bash, \"&> saida.txt\" é um atalho equivalente."
+  },
+  {
+    "id": "le-145",
+    "source": "Linux Essentials 010-160 · Questão 145",
+    "topic": 3,
+    "prompt": "Quais são os números dos descritores de arquivo de entrada padrão, saída padrão e saída de erro, respectivamente?",
+    "options": [
+      "2, 1 e 0",
+      "1, 2 e 3",
+      "0, 1 e 2",
+      "0, 2 e 1"
+    ],
+    "key": [
+      2
+    ],
+    "explanation": "stdin = 0, stdout = 1, stderr = 2."
+  },
+  {
+    "id": "le-146",
+    "source": "Linux Essentials 010-160 · Questão 146",
+    "topic": 3,
+    "prompt": "O que faz o operador < em \"sort < nomes.txt\"?",
+    "options": [
+      "Grava a saída em nomes.txt",
+      "Compara dois arquivos",
+      "Usa o conteúdo de nomes.txt como entrada padrão do sort",
+      "Anexa dados a nomes.txt"
+    ],
+    "key": [
+      2
+    ],
+    "explanation": "< redireciona a entrada padrão a partir de um arquivo."
+  },
+  {
+    "id": "le-147",
+    "source": "Linux Essentials 010-160 · Questão 147",
+    "topic": 3,
+    "prompt": "Para que serve o redirecionamento para /dev/null?",
+    "options": [
+      "Descartar a saída",
+      "Mostrar a saída em tela cheia",
+      "Salvar a saída em um arquivo temporário",
+      "Enviar a saída para a impressora"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "/dev/null é um dispositivo que descarta tudo o que recebe; é comum usar \"2>/dev/null\" para ocultar erros."
+  },
+  {
+    "id": "le-148",
+    "source": "Linux Essentials 010-160 · Questão 148",
+    "topic": 3,
+    "prompt": "O que faz o pipe (|) em \"cat /etc/passwd | wc -l\"?",
+    "options": [
+      "Executa os dois comandos em paralelo, sem relação",
+      "Executa o wc somente se o cat falhar",
+      "Grava a saída do cat em um arquivo chamado wc",
+      "Envia a saída padrão do cat como entrada padrão do wc"
+    ],
+    "key": [
+      3
+    ],
+    "explanation": "O pipe conecta o stdout de um comando ao stdin do próximo."
+  },
+  {
+    "id": "le-149",
+    "source": "Linux Essentials 010-160 · Questão 149",
+    "topic": 3,
+    "prompt": "Qual comando grava a saída em um arquivo e, ao mesmo tempo, a exibe na tela?",
+    "options": [
+      "split",
+      "cat",
+      "tee",
+      "echo"
+    ],
+    "key": [
+      2
+    ],
+    "explanation": "Exemplo: ls | tee lista.txt. A opção -a anexa em vez de sobrescrever."
+  },
+  {
+    "id": "le-150",
+    "source": "Linux Essentials 010-160 · Questão 150",
+    "topic": 3,
+    "prompt": "Qual comando exibe as linhas de /var/log/syslog que contêm a palavra \"error\"?",
+    "options": [
+      "locate error /var/log/syslog",
+      "grep error /var/log/syslog",
+      "find error /var/log/syslog",
+      "cut error /var/log/syslog"
+    ],
+    "key": [
+      1
+    ],
+    "explanation": "grep procura padrões em arquivos e imprime as linhas que correspondem."
+  },
+  {
+    "id": "le-151",
+    "source": "Linux Essentials 010-160 · Questão 151",
+    "topic": 3,
+    "prompt": "Qual opção do grep ignora a diferença entre maiúsculas e minúsculas?",
+    "options": [
+      "-i",
+      "-c",
+      "-n",
+      "-v"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "Com -i, \"erro\", \"Erro\" e \"ERRO\" são encontrados."
+  },
+  {
+    "id": "le-152",
+    "source": "Linux Essentials 010-160 · Questão 152",
+    "topic": 3,
+    "prompt": "Qual opção do grep exibe as linhas que NÃO correspondem ao padrão?",
+    "options": [
+      "-v",
+      "-w",
+      "-l",
+      "-i"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "-v inverte a seleção."
+  },
+  {
+    "id": "le-153",
+    "source": "Linux Essentials 010-160 · Questão 153",
+    "topic": 3,
+    "prompt": "Qual opção do grep mostra apenas a quantidade de linhas que correspondem ao padrão?",
+    "options": [
+      "-l",
+      "-n",
+      "-o",
+      "-c"
+    ],
+    "key": [
+      3
+    ],
+    "explanation": "-c (count) imprime a contagem."
+  },
+  {
+    "id": "le-154",
+    "source": "Linux Essentials 010-160 · Questão 154",
+    "topic": 3,
+    "prompt": "Qual opção do grep exibe o número da linha antes de cada linha encontrada?",
+    "options": [
+      "-n",
+      "-r",
+      "-h",
+      "-c"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "-n numera as linhas encontradas."
+  },
+  {
+    "id": "le-155",
+    "source": "Linux Essentials 010-160 · Questão 155",
+    "topic": 3,
+    "prompt": "Qual opção do grep pesquisa recursivamente em todos os arquivos de um diretório?",
+    "options": [
+      "-s",
+      "-a",
+      "-x",
+      "-r"
+    ],
+    "key": [
+      3
+    ],
+    "explanation": "grep -r \"texto\" /etc procura em todos os arquivos dentro de /etc."
+  },
+  {
+    "id": "le-156",
+    "source": "Linux Essentials 010-160 · Questão 156",
+    "topic": 3,
+    "prompt": "Qual opção do grep lista somente os nomes dos arquivos que contêm o padrão?",
+    "options": [
+      "-c",
+      "-v",
+      "-n",
+      "-l"
+    ],
+    "key": [
+      3
+    ],
+    "explanation": "-l (files-with-matches) mostra apenas os nomes dos arquivos."
+  },
+  {
+    "id": "le-157",
+    "source": "Linux Essentials 010-160 · Questão 157",
+    "topic": 3,
+    "prompt": "Qual opção do grep habilita expressões regulares estendidas (ERE)?",
+    "options": [
+      "-e",
+      "-E",
+      "-x",
+      "-P"
+    ],
+    "key": [
+      1
+    ],
+    "explanation": "grep -E (antigo egrep) permite usar +, ?, | e {} sem barra invertida."
+  },
+  {
+    "id": "le-158",
+    "source": "Linux Essentials 010-160 · Questão 158",
+    "topic": 3,
+    "prompt": "Em expressões regulares, o que o caractere ^ representa quando está no início do padrão?",
+    "options": [
+      "Qualquer caractere",
+      "O fim da linha",
+      "Negação do padrão inteiro",
+      "O início da linha"
+    ],
+    "key": [
+      3
+    ],
+    "explanation": "\"^root\" corresponde a linhas que começam com root. Dentro de colchetes ([^a]), o ^ é negação."
+  },
+  {
+    "id": "le-159",
+    "source": "Linux Essentials 010-160 · Questão 159",
+    "topic": 3,
+    "prompt": "Em expressões regulares, o que o caractere $ representa?",
+    "options": [
+      "O início da linha",
+      "Uma variável",
+      "Um dígito",
+      "O fim da linha"
+    ],
+    "key": [
+      3
+    ],
+    "explanation": "\"bash$\" corresponde a linhas que terminam com bash."
+  },
+  {
+    "id": "le-160",
+    "source": "Linux Essentials 010-160 · Questão 160",
+    "topic": 3,
+    "prompt": "Em expressões regulares, o ponto (.) corresponde a:",
+    "options": [
+      "Um ponto literal apenas",
+      "O fim da linha",
+      "Zero ou mais caracteres",
+      "Qualquer caractere único"
+    ],
+    "key": [
+      3
+    ],
+    "explanation": "Para procurar um ponto literal, escape-o com \\. (por exemplo, \"\\.conf\")."
+  },
+  {
+    "id": "le-161",
+    "source": "Linux Essentials 010-160 · Questão 161",
+    "topic": 3,
+    "prompt": "Na expressão regular \"ab*c\", o que o * significa?",
+    "options": [
+      "Zero ou mais ocorrências do caractere b",
+      "Exatamente um b",
+      "Uma ou mais ocorrências de b",
+      "Qualquer sequência de caracteres entre a e c"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "Em regex, * se aplica ao item anterior; \"ab*c\" casa com ac, abc e abbbc."
+  },
+  {
+    "id": "le-162",
+    "source": "Linux Essentials 010-160 · Questão 162",
+    "topic": 3,
+    "prompt": "Em uma expressão regular estendida, o que significa \"a+\"?",
+    "options": [
+      "Uma ou mais ocorrências de \"a\"",
+      "Zero ou mais \"a\"",
+      "Exatamente um \"a\"",
+      "Zero ou um \"a\""
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "+ exige pelo menos uma ocorrência; ? significa zero ou uma."
+  },
+  {
+    "id": "le-163",
+    "source": "Linux Essentials 010-160 · Questão 163",
+    "topic": 3,
+    "prompt": "Qual comando exibe as linhas de config.conf, ignorando as que começam com #?",
+    "options": [
+      "grep '#' config.conf",
+      "grep -c '#' config.conf",
+      "grep -v '^#' config.conf",
+      "grep '^#' config.conf"
+    ],
+    "key": [
+      2
+    ],
+    "explanation": "'^#' identifica linhas de comentário e -v as exclui."
+  },
+  {
+    "id": "le-164",
+    "source": "Linux Essentials 010-160 · Questão 164",
+    "topic": 3,
+    "prompt": "Qual expressão regular corresponde a linhas vazias?",
+    "options": [
+      "'$^'",
+      "'*'",
+      "'^$'",
+      "'.'"
+    ],
+    "key": [
+      2
+    ],
+    "explanation": "'^$' significa início seguido imediatamente do fim da linha."
+  },
+  {
+    "id": "le-165",
+    "source": "Linux Essentials 010-160 · Questão 165",
+    "topic": 3,
+    "prompt": "Qual expressão regular corresponde a qualquer dígito único?",
+    "options": [
+      "[0-9]",
+      "[a-z]",
+      ".*",
+      "\\s"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "Colchetes definem uma classe de caracteres; [0-9] é qualquer dígito."
+  },
+  {
+    "id": "le-166",
+    "source": "Linux Essentials 010-160 · Questão 166",
+    "topic": 3,
+    "prompt": "Qual comando conta as linhas de um arquivo?",
+    "options": [
+      "count arquivo",
+      "wc -w arquivo",
+      "wc -l arquivo",
+      "wc -c arquivo"
+    ],
+    "key": [
+      2
+    ],
+    "explanation": "wc -l conta linhas, -w conta palavras e -c conta bytes."
+  },
+  {
+    "id": "le-167",
+    "source": "Linux Essentials 010-160 · Questão 167",
+    "topic": 3,
+    "prompt": "Qual comando exibe as 5 primeiras linhas de um arquivo?",
+    "options": [
+      "head -n 5 arquivo",
+      "less -5 arquivo",
+      "cat -5 arquivo",
+      "tail -n 5 arquivo"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "head mostra o início do arquivo (10 linhas por padrão)."
+  },
+  {
+    "id": "le-168",
+    "source": "Linux Essentials 010-160 · Questão 168",
+    "topic": 3,
+    "prompt": "Qual comando acompanha em tempo real as novas linhas adicionadas a um arquivo de log?",
+    "options": [
+      "head -f /var/log/syslog",
+      "cat -f /var/log/syslog",
+      "tail -f /var/log/syslog",
+      "less -n /var/log/syslog"
+    ],
+    "key": [
+      2
+    ],
+    "explanation": "tail -f (follow) continua exibindo o que é acrescentado ao arquivo."
+  },
+  {
+    "id": "le-169",
+    "source": "Linux Essentials 010-160 · Questão 169",
+    "topic": 3,
+    "prompt": "Qual comando ordena numericamente as linhas de valores.txt?",
+    "options": [
+      "sort -r valores.txt",
+      "uniq -n valores.txt",
+      "sort valores.txt",
+      "sort -n valores.txt"
+    ],
+    "key": [
+      3
+    ],
+    "explanation": "Sem -n, a ordenação é alfabética (10 viria antes de 9); -r inverte a ordem."
+  },
+  {
+    "id": "le-170",
+    "source": "Linux Essentials 010-160 · Questão 170",
+    "topic": 3,
+    "prompt": "Por que normalmente se usa \"sort\" antes de \"uniq\"?",
+    "options": [
+      "Porque o sort remove as duplicatas e o uniq conta",
+      "Porque o uniq só remove linhas duplicadas que sejam adjacentes",
+      "Não é necessário; é só um costume",
+      "Porque o uniq só funciona com números"
+    ],
+    "key": [
+      1
+    ],
+    "explanation": "O uniq compara cada linha com a anterior; ordenar primeiro coloca as duplicatas lado a lado."
+  },
+  {
+    "id": "le-171",
+    "source": "Linux Essentials 010-160 · Questão 171",
+    "topic": 3,
+    "prompt": "Qual opção do uniq mostra quantas vezes cada linha se repete?",
+    "options": [
+      "-c",
+      "-n",
+      "-u",
+      "-d"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "uniq -c prefixa cada linha com sua contagem; é comum usar \"sort | uniq -c | sort -n\"."
+  },
+  {
+    "id": "le-172",
+    "source": "Linux Essentials 010-160 · Questão 172",
+    "topic": 3,
+    "prompt": "Qual comando extrai somente os nomes de usuário (primeiro campo) de /etc/passwd?",
+    "options": [
+      "grep -f1 /etc/passwd",
+      "awk /etc/passwd 1",
+      "cut -d: -f1 /etc/passwd",
+      "cut -f1 /etc/passwd"
+    ],
+    "key": [
+      2
+    ],
+    "explanation": "-d define o delimitador (:) e -f escolhe o campo."
+  },
+  {
+    "id": "le-173",
+    "source": "Linux Essentials 010-160 · Questão 173",
+    "topic": 3,
+    "prompt": "Qual comando permite visualizar arquivos longos página a página, rolando para a frente e para trás?",
+    "options": [
+      "head",
+      "less",
+      "cat",
+      "echo"
+    ],
+    "key": [
+      1
+    ],
+    "explanation": "O less é um paginador interativo; q sai."
+  },
+  {
+    "id": "le-174",
+    "source": "Linux Essentials 010-160 · Questão 174",
+    "topic": 3,
+    "prompt": "Qual é a função original do comando cat?",
+    "options": [
+      "Criar arquivos compactados",
+      "Copiar diretórios",
+      "Contar caracteres",
+      "Concatenar arquivos e exibir o resultado na saída padrão"
+    ],
+    "key": [
+      3
+    ],
+    "explanation": "cat a.txt b.txt > ab.txt junta dois arquivos."
+  },
+  {
+    "id": "le-175",
+    "source": "Linux Essentials 010-160 · Questão 175",
+    "topic": 3,
+    "prompt": "Qual deve ser a primeira linha de um script para que ele seja executado pelo bash?",
+    "options": [
+      "#bash",
+      "!#/bin/bash",
+      "//bin/bash",
+      "#!/bin/bash"
+    ],
+    "key": [
+      3
+    ],
+    "explanation": "A linha \"shebang\" (#!) indica o interpretador que o kernel deve usar."
+  },
+  {
+    "id": "le-176",
+    "source": "Linux Essentials 010-160 · Questão 176",
+    "topic": 3,
+    "prompt": "Qual comando torna o arquivo backup.sh executável?",
+    "options": [
+      "chmod +x backup.sh",
+      "chmod 644 backup.sh",
+      "chown +x backup.sh",
+      "exec backup.sh"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "chmod +x adiciona a permissão de execução; 644 não inclui execução."
+  },
+  {
+    "id": "le-177",
+    "source": "Linux Essentials 010-160 · Questão 177",
+    "topic": 3,
+    "prompt": "Como executar o script backup.sh que está no diretório atual (que não está no PATH)?",
+    "options": [
+      "./backup.sh",
+      "backup.sh",
+      "exec: backup.sh",
+      "run backup.sh"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "Por segurança, o diretório atual não fica no PATH; é preciso indicar o caminho com \"./\"."
+  },
+  {
+    "id": "le-178",
+    "source": "Linux Essentials 010-160 · Questão 178",
+    "topic": 3,
+    "prompt": "Como executar o script teste.sh mesmo que ele não tenha permissão de execução?",
+    "options": [
+      "./teste.sh",
+      "exec teste.sh",
+      "run teste.sh",
+      "bash teste.sh"
+    ],
+    "key": [
+      3
+    ],
+    "explanation": "Ao chamar o interpretador diretamente, o script só precisa de permissão de leitura."
+  },
+  {
+    "id": "le-179",
+    "source": "Linux Essentials 010-160 · Questão 179",
+    "topic": 3,
+    "prompt": "Em um script, qual variável contém o primeiro argumento passado na linha de comando?",
+    "options": [
+      "$0",
+      "$#",
+      "$1",
+      "$@"
+    ],
+    "key": [
+      2
+    ],
+    "explanation": "$1, $2, ... são os argumentos posicionais."
+  },
+  {
+    "id": "le-180",
+    "source": "Linux Essentials 010-160 · Questão 180",
+    "topic": 3,
+    "prompt": "Em um script, o que a variável $0 contém?",
+    "options": [
+      "O nome (caminho) do próprio script",
+      "O código de saída",
+      "O primeiro argumento",
+      "O número de argumentos"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "$0 é o nome usado para chamar o script."
+  },
+  {
+    "id": "le-181",
+    "source": "Linux Essentials 010-160 · Questão 181",
+    "topic": 3,
+    "prompt": "Em um script, qual variável contém a quantidade de argumentos recebidos?",
+    "options": [
+      "$#",
+      "$0",
+      "$?",
+      "$*"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "$# conta os parâmetros posicionais."
+  },
+  {
+    "id": "le-182",
+    "source": "Linux Essentials 010-160 · Questão 182",
+    "topic": 3,
+    "prompt": "O que a variável $? contém?",
+    "options": [
+      "O número de argumentos",
+      "O PID do shell",
+      "O nome do script",
+      "O código de saída (status) do último comando executado"
+    ],
+    "key": [
+      3
+    ],
+    "explanation": "0 indica sucesso; qualquer outro valor indica erro."
+  },
+  {
+    "id": "le-183",
+    "source": "Linux Essentials 010-160 · Questão 183",
+    "topic": 3,
+    "prompt": "Por convenção, qual código de saída indica que um comando terminou com sucesso?",
+    "options": [
+      "255",
+      "0",
+      "-1",
+      "1"
+    ],
+    "key": [
+      1
+    ],
+    "explanation": "Zero é sucesso; valores de 1 a 255 indicam tipos de falha."
+  },
+  {
+    "id": "le-184",
+    "source": "Linux Essentials 010-160 · Questão 184",
+    "topic": 3,
+    "prompt": "Qual variável representa todos os argumentos do script, cada um como uma palavra separada (quando entre aspas)?",
+    "options": [
+      "\"$@\"",
+      "$#",
+      "$$",
+      "$0"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "\"$@\" preserva cada argumento separadamente; $$ é o PID do shell atual."
+  },
+  {
+    "id": "le-185",
+    "source": "Linux Essentials 010-160 · Questão 185",
+    "topic": 3,
+    "prompt": "Em um teste do bash, o que verifica [ -f /etc/hosts ]?",
+    "options": [
+      "Se /etc/hosts está vazio",
+      "Se /etc/hosts é executável",
+      "Se /etc/hosts existe e é um arquivo regular",
+      "Se /etc/hosts é um diretório"
+    ],
+    "key": [
+      2
+    ],
+    "explanation": "-f testa arquivo regular; -d testa diretório; -e testa apenas a existência."
+  },
+  {
+    "id": "le-186",
+    "source": "Linux Essentials 010-160 · Questão 186",
+    "topic": 3,
+    "prompt": "Qual teste verifica se /backup existe e é um diretório?",
+    "options": [
+      "[ -f /backup ]",
+      "[ -s /backup ]",
+      "[ -x /backup ]",
+      "[ -d /backup ]"
+    ],
+    "key": [
+      3
+    ],
+    "explanation": "-d é verdadeiro para diretórios."
+  },
+  {
+    "id": "le-187",
+    "source": "Linux Essentials 010-160 · Questão 187",
+    "topic": 3,
+    "prompt": "Qual operador compara se dois números inteiros são iguais dentro de [ ]?",
+    "options": [
+      "-is",
+      "==",
+      "=~",
+      "-eq"
+    ],
+    "key": [
+      3
+    ],
+    "explanation": "Para números: -eq, -ne, -lt, -le, -gt, -ge. Para strings: = e !=."
+  },
+  {
+    "id": "le-188",
+    "source": "Linux Essentials 010-160 · Questão 188",
+    "topic": 3,
+    "prompt": "Qual operador verifica se o número em $A é maior que o número em $B dentro de [ ]?",
+    "options": [
+      "-lt",
+      "-ge",
+      ">",
+      "-gt"
+    ],
+    "key": [
+      3
+    ],
+    "explanation": "-gt significa \"greater than\"; dentro de [ ], o > seria interpretado como redirecionamento."
+  },
+  {
+    "id": "le-189",
+    "source": "Linux Essentials 010-160 · Questão 189",
+    "topic": 3,
+    "prompt": "Qual palavra-chave encerra um bloco if no bash?",
+    "options": [
+      "fi",
+      "end",
+      "done",
+      "endif"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "if ... then ... else ... fi; os laços for e while terminam com done; case termina com esac."
+  },
+  {
+    "id": "le-190",
+    "source": "Linux Essentials 010-160 · Questão 190",
+    "topic": 3,
+    "prompt": "Qual é a estrutura correta de um laço for no bash?",
+    "options": [
+      "for (i in 1 2 3) { echo $i }",
+      "for i = 1 to 3; echo $i; next",
+      "foreach i (1 2 3) echo $i; end",
+      "for i in 1 2 3; do echo $i; done"
+    ],
+    "key": [
+      3
+    ],
+    "explanation": "A sintaxe é for VAR in LISTA; do COMANDOS; done."
+  },
+  {
+    "id": "le-191",
+    "source": "Linux Essentials 010-160 · Questão 191",
+    "topic": 3,
+    "prompt": "Qual laço repete os comandos enquanto uma condição for verdadeira?",
+    "options": [
+      "while",
+      "case",
+      "for",
+      "select"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "while CONDIÇÃO; do ...; done."
+  },
+  {
+    "id": "le-192",
+    "source": "Linux Essentials 010-160 · Questão 192",
+    "topic": 3,
+    "prompt": "Qual palavra-chave encerra um bloco case no bash?",
+    "options": [
+      "fi",
+      "done",
+      "endcase",
+      "esac"
+    ],
+    "key": [
+      3
+    ],
+    "explanation": "esac é \"case\" escrito ao contrário."
+  },
+  {
+    "id": "le-193",
+    "source": "Linux Essentials 010-160 · Questão 193",
+    "topic": 3,
+    "prompt": "Como armazenar na variável HOJE a saída do comando date?",
+    "options": [
+      "HOJE=\"date\"",
+      "HOJE=${date}",
+      "HOJE=date",
+      "HOJE=$(date)"
+    ],
+    "key": [
+      3
+    ],
+    "explanation": "$(comando) é a substituição de comando; as crases (`date`) são a forma antiga."
+  },
+  {
+    "id": "le-194",
+    "source": "Linux Essentials 010-160 · Questão 194",
+    "topic": 3,
+    "prompt": "Qual comando interno lê uma linha digitada pelo usuário e a guarda em uma variável?",
+    "options": [
+      "scan",
+      "read",
+      "get",
+      "input"
+    ],
+    "key": [
+      1
+    ],
+    "explanation": "Exemplo: read -p \"Nome: \" NOME."
+  },
+  {
+    "id": "le-195",
+    "source": "Linux Essentials 010-160 · Questão 195",
+    "topic": 3,
+    "prompt": "Como se escreve um comentário em um script bash?",
+    "options": [
+      "// comentário",
+      "# comentário",
+      "/* comentário */",
+      "-- comentário"
+    ],
+    "key": [
+      1
+    ],
+    "explanation": "Tudo após # na linha é ignorado, exceto na linha shebang."
+  },
+  {
+    "id": "le-196",
+    "source": "Linux Essentials 010-160 · Questão 196",
+    "topic": 3,
+    "prompt": "Qual comando faz um script terminar imediatamente com código de saída 1?",
+    "options": [
+      "break 1",
+      "return 1",
+      "exit 1",
+      "stop 1"
+    ],
+    "key": [
+      2
+    ],
+    "explanation": "exit encerra o script com o código informado."
+  },
+  {
+    "id": "le-197",
+    "source": "Linux Essentials 010-160 · Questão 197",
+    "topic": 3,
+    "prompt": "O comando [ ] é equivalente a qual comando?",
+    "options": [
+      "test",
+      "expr",
+      "check",
+      "eval"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "[ -f arquivo ] é o mesmo que test -f arquivo."
+  },
+  {
+    "id": "le-198",
+    "source": "Linux Essentials 010-160 · Questão 198",
+    "topic": 3,
+    "prompt": "No editor vi/vim, qual comando salva o arquivo e sai?",
+    "options": [
+      ":q!",
+      "Ctrl+S",
+      ":wq",
+      ":exit!"
+    ],
+    "key": [
+      2
+    ],
+    "explanation": ":w salva, :q sai e :q! sai sem salvar."
+  },
+  {
+    "id": "le-199",
+    "source": "Linux Essentials 010-160 · Questão 199",
+    "topic": 3,
+    "prompt": "No vi/vim, qual tecla entra no modo de inserção a partir do modo de comando?",
+    "options": [
+      "Esc",
+      ":",
+      "v",
+      "i"
+    ],
+    "key": [
+      3
+    ],
+    "explanation": "i insere antes do cursor; Esc volta ao modo de comando."
+  },
+  {
+    "id": "le-200",
+    "source": "Linux Essentials 010-160 · Questão 200",
+    "topic": 3,
+    "prompt": "Qual editor de texto de terminal é conhecido por ser simples e por mostrar os atalhos na parte inferior da tela?",
+    "options": [
+      "ed",
+      "vi",
+      "nano",
+      "emacs"
+    ],
+    "key": [
+      2
+    ],
+    "explanation": "O nano exibe atalhos como ^O (salvar) e ^X (sair)."
+  },
+  {
+    "id": "le-201",
+    "source": "Linux Essentials 010-160 · Questão 201",
+    "topic": 3,
+    "prompt": "O que faz o comando \"echo $((5 + 3))\" no bash?",
+    "options": [
+      "Imprime 8",
+      "Imprime 5 + 3",
+      "Imprime $((5 + 3))",
+      "Gera um erro"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "$(( )) é a expansão aritmética do bash."
+  },
+  {
+    "id": "le-202",
+    "source": "Linux Essentials 010-160 · Questão 202",
+    "topic": 3,
+    "prompt": "Qual comando cria um arquivo vazio ou o esvazia usando apenas redirecionamento?",
+    "options": [
+      "< arquivo",
+      "cat arquivo",
+      "| arquivo",
+      "> arquivo"
+    ],
+    "key": [
+      3
+    ],
+    "explanation": "Redirecionar \"nada\" com > trunca ou cria o arquivo."
+  },
+  {
+    "id": "le-203",
+    "source": "Linux Essentials 010-160 · Questão 203",
+    "topic": 4,
+    "prompt": "Qual sistema operacional é baseado no núcleo Darwin, que tem origem Unix/BSD?",
+    "options": [
+      "ChromeOS",
+      "macOS",
+      "Android",
+      "Windows"
+    ],
+    "key": [
+      1
+    ],
+    "explanation": "O macOS é certificado como Unix e usa o kernel XNU, parte do Darwin."
+  },
+  {
+    "id": "le-204",
+    "source": "Linux Essentials 010-160 · Questão 204",
+    "topic": 4,
+    "prompt": "Qual é uma característica de uma versão \"beta\" de um software?",
+    "options": [
+      "É uma versão de testes, funcional mas que ainda pode conter erros",
+      "É uma versão sem suporte a atualizações",
+      "É exclusiva para servidores",
+      "É a versão mais estável e indicada para produção"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "Versões alfa e beta são de testes; para produção, prefira versões estáveis (e LTS)."
+  },
+  {
+    "id": "le-205",
+    "source": "Linux Essentials 010-160 · Questão 205",
+    "topic": 4,
+    "prompt": "Ao escolher uma distribuição para um servidor de produção que ficará anos em operação, o que é mais importante considerar?",
+    "options": [
+      "O ciclo de vida de suporte (por exemplo, versões LTS ou empresariais)",
+      "O ambiente gráfico mais bonito",
+      "Ser uma distribuição rolling release",
+      "Ter os pacotes mais recentes possíveis"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "Servidores precisam de estabilidade e atualizações de segurança por longo período."
+  },
+  {
+    "id": "le-206",
+    "source": "Linux Essentials 010-160 · Questão 206",
+    "topic": 4,
+    "prompt": "Qual componente do computador executa as instruções dos programas?",
+    "options": [
+      "CPU (processador)",
+      "Disco rígido",
+      "RAM",
+      "Placa de rede"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "A CPU processa as instruções; a RAM guarda dados e programas em uso."
+  },
+  {
+    "id": "le-207",
+    "source": "Linux Essentials 010-160 · Questão 207",
+    "topic": 4,
+    "prompt": "Qual é a principal característica da memória RAM?",
+    "options": [
+      "É volátil, ou seja, perde o conteúdo quando o computador é desligado",
+      "É mais lenta que um disco rígido",
+      "Armazena dados permanentemente sem energia",
+      "Só armazena o sistema de arquivos"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "A RAM é rápida e volátil; o armazenamento permanente fica em discos (HD/SSD)."
+  },
+  {
+    "id": "le-208",
+    "source": "Linux Essentials 010-160 · Questão 208",
+    "topic": 4,
+    "prompt": "Quais são diferenças entre HDs e SSDs? (Escolha duas.)",
+    "options": [
+      "SSDs geralmente têm tempo de acesso muito menor que HDs",
+      "SSDs perdem os dados ao desligar o computador",
+      "SSDs só funcionam com Windows",
+      "HDs têm partes móveis (pratos e cabeças); SSDs não têm",
+      "HDs não podem ser particionados"
+    ],
+    "key": [
+      0,
+      3
+    ],
+    "explanation": "SSDs usam memória flash, sem partes mecânicas, e são mais rápidos e resistentes a impactos."
+  },
+  {
+    "id": "le-209",
+    "source": "Linux Essentials 010-160 · Questão 209",
+    "topic": 4,
+    "prompt": "O que é uma partição?",
+    "options": [
+      "Um processo do kernel",
+      "Um diretório especial do Linux",
+      "Uma divisão lógica de um dispositivo de armazenamento, que pode conter um sistema de arquivos",
+      "Um tipo de memória RAM"
+    ],
+    "key": [
+      2
+    ],
+    "explanation": "Discos são divididos em partições (por exemplo, /dev/sda1), que são formatadas e montadas."
+  },
+  {
+    "id": "le-210",
+    "source": "Linux Essentials 010-160 · Questão 210",
+    "topic": 4,
+    "prompt": "Qual limitação é característica do esquema de particionamento MBR, em comparação com o GPT?",
+    "options": [
+      "Exige UEFI",
+      "Não funciona com Linux",
+      "Suporta mais de 128 partições",
+      "Permite no máximo 4 partições primárias e discos de até 2 TiB (com setores de 512 bytes)"
+    ],
+    "key": [
+      3
+    ],
+    "explanation": "O GPT supera essas limitações e é o padrão em sistemas UEFI."
+  },
+  {
+    "id": "le-211",
+    "source": "Linux Essentials 010-160 · Questão 211",
+    "topic": 4,
+    "prompt": "Em qual diretório ficam os arquivos que representam dispositivos de hardware?",
+    "options": [
+      "/dev",
+      "/proc",
+      "/var",
+      "/etc"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "No Linux, dispositivos aparecem como arquivos em /dev, por exemplo /dev/sda e /dev/null."
+  },
+  {
+    "id": "le-212",
+    "source": "Linux Essentials 010-160 · Questão 212",
+    "topic": 4,
+    "prompt": "Qual arquivo de dispositivo normalmente representa a primeira partição do primeiro disco SATA/SCSI?",
+    "options": [
+      "/dev/sda0",
+      "/dev/sda1",
+      "/dev/sdb1",
+      "/dev/hda1"
+    ],
+    "key": [
+      1
+    ],
+    "explanation": "Os discos são sda, sdb...; as partições são numeradas a partir de 1."
+  },
+  {
+    "id": "le-213",
+    "source": "Linux Essentials 010-160 · Questão 213",
+    "topic": 4,
+    "prompt": "Como é normalmente nomeado o primeiro disco NVMe no Linux?",
+    "options": [
+      "/dev/ssd1",
+      "/dev/hd0",
+      "/dev/nvme0n1",
+      "/dev/sda"
+    ],
+    "key": [
+      2
+    ],
+    "explanation": "A primeira partição desse disco é /dev/nvme0n1p1."
+  },
+  {
+    "id": "le-214",
+    "source": "Linux Essentials 010-160 · Questão 214",
+    "topic": 4,
+    "prompt": "Qual comando lista os dispositivos conectados ao barramento USB?",
+    "options": [
+      "lsmod",
+      "lsblk",
+      "lsusb",
+      "lspci"
+    ],
+    "key": [
+      2
+    ],
+    "explanation": "lsusb lista USB, lspci lista PCI, lsblk lista dispositivos de bloco e lsmod lista módulos do kernel."
+  },
+  {
+    "id": "le-215",
+    "source": "Linux Essentials 010-160 · Questão 215",
+    "topic": 4,
+    "prompt": "Qual comando lista os dispositivos PCI, como placas de vídeo e de rede?",
+    "options": [
+      "lsof",
+      "lsusb",
+      "lscpu",
+      "lspci"
+    ],
+    "key": [
+      3
+    ],
+    "explanation": "lspci mostra o hardware no barramento PCI/PCIe."
+  },
+  {
+    "id": "le-216",
+    "source": "Linux Essentials 010-160 · Questão 216",
+    "topic": 4,
+    "prompt": "Qual comando lista os discos e partições em forma de árvore, com tamanhos e pontos de montagem?",
+    "options": [
+      "lsblk",
+      "df -T",
+      "lsusb",
+      "fdisk -t"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "lsblk mostra os dispositivos de bloco e sua hierarquia."
+  },
+  {
+    "id": "le-217",
+    "source": "Linux Essentials 010-160 · Questão 217",
+    "topic": 4,
+    "prompt": "Qual comando lista os módulos (drivers) carregados no kernel?",
+    "options": [
+      "lspci",
+      "modprobe -l",
+      "lsmod",
+      "insmod"
+    ],
+    "key": [
+      2
+    ],
+    "explanation": "Os drivers geralmente são módulos do kernel; lsmod lista os módulos carregados."
+  },
+  {
+    "id": "le-218",
+    "source": "Linux Essentials 010-160 · Questão 218",
+    "topic": 4,
+    "prompt": "O que é o diretório /proc?",
+    "options": [
+      "Um diretório com programas instalados",
+      "O diretório de configuração do kernel",
+      "Um diretório de backups",
+      "Um pseudo sistema de arquivos gerado pelo kernel, com informações sobre processos e o sistema"
+    ],
+    "key": [
+      3
+    ],
+    "explanation": "/proc não ocupa espaço em disco; por exemplo, /proc/cpuinfo e /proc/meminfo."
+  },
+  {
+    "id": "le-219",
+    "source": "Linux Essentials 010-160 · Questão 219",
+    "topic": 4,
+    "prompt": "Qual arquivo traz informações sobre o processador?",
+    "options": [
+      "/etc/cpu",
+      "/dev/cpu0",
+      "/var/cpuinfo",
+      "/proc/cpuinfo"
+    ],
+    "key": [
+      3
+    ],
+    "explanation": "cat /proc/cpuinfo mostra modelo, núcleos e flags da CPU; lscpu apresenta essas informações de forma resumida."
+  },
+  {
+    "id": "le-220",
+    "source": "Linux Essentials 010-160 · Questão 220",
+    "topic": 4,
+    "prompt": "Qual comando mostra o uso de memória RAM e swap?",
+    "options": [
+      "top -m",
+      "du -h",
+      "free -h",
+      "df -h"
+    ],
+    "key": [
+      2
+    ],
+    "explanation": "free mostra memória total, usada, livre e disponível, além da swap."
+  },
+  {
+    "id": "le-221",
+    "source": "Linux Essentials 010-160 · Questão 221",
+    "topic": 4,
+    "prompt": "O que é swap?",
+    "options": [
+      "Espaço em disco usado como extensão da memória quando a RAM fica cheia",
+      "Um arquivo de log",
+      "Um tipo de memória cache da CPU",
+      "Uma partição de boot"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "A swap pode ser uma partição ou um arquivo; ela é muito mais lenta que a RAM."
+  },
+  {
+    "id": "le-222",
+    "source": "Linux Essentials 010-160 · Questão 222",
+    "topic": 4,
+    "prompt": "Segundo o FHS, em qual diretório ficam os arquivos de configuração do sistema?",
+    "options": [
+      "/var",
+      "/etc",
+      "/opt",
+      "/usr"
+    ],
+    "key": [
+      1
+    ],
+    "explanation": "O /etc contém configurações, como /etc/passwd, /etc/fstab e /etc/hosts."
+  },
+  {
+    "id": "le-223",
+    "source": "Linux Essentials 010-160 · Questão 223",
+    "topic": 4,
+    "prompt": "Em qual diretório ficam normalmente os arquivos de log do sistema?",
+    "options": [
+      "/usr/log",
+      "/tmp/log",
+      "/etc/log",
+      "/var/log"
+    ],
+    "key": [
+      3
+    ],
+    "explanation": "/var guarda dados variáveis: logs, filas, caches e spool."
+  },
+  {
+    "id": "le-224",
+    "source": "Linux Essentials 010-160 · Questão 224",
+    "topic": 4,
+    "prompt": "Em qual diretório ficam os diretórios pessoais dos usuários comuns?",
+    "options": [
+      "/users",
+      "/usr",
+      "/root",
+      "/home"
+    ],
+    "key": [
+      3
+    ],
+    "explanation": "Cada usuário costuma ter seu home em /home/<usuario>."
+  },
+  {
+    "id": "le-225",
+    "source": "Linux Essentials 010-160 · Questão 225",
+    "topic": 4,
+    "prompt": "Qual é o diretório home do superusuário root?",
+    "options": [
+      "/root",
+      "/",
+      "/home/root",
+      "/etc/root"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "O root tem home em /root, fora de /home, para continuar acessível mesmo se /home não for montado."
+  },
+  {
+    "id": "le-226",
+    "source": "Linux Essentials 010-160 · Questão 226",
+    "topic": 4,
+    "prompt": "Em qual diretório ficam o kernel e os arquivos do carregador de inicialização?",
+    "options": [
+      "/sys",
+      "/etc/boot",
+      "/kernel",
+      "/boot"
+    ],
+    "key": [
+      3
+    ],
+    "explanation": "/boot contém vmlinuz, initramfs e a configuração do GRUB."
+  },
+  {
+    "id": "le-227",
+    "source": "Linux Essentials 010-160 · Questão 227",
+    "topic": 4,
+    "prompt": "Qual diretório se destina a arquivos temporários, que podem ser apagados na reinicialização?",
+    "options": [
+      "/srv",
+      "/var/tmp",
+      "/tmp",
+      "/opt"
+    ],
+    "key": [
+      2
+    ],
+    "explanation": "/tmp é temporário; /var/tmp é preservado entre reinicializações."
+  },
+  {
+    "id": "le-228",
+    "source": "Linux Essentials 010-160 · Questão 228",
+    "topic": 4,
+    "prompt": "Em qual diretório costumam ficar os binários de administração do sistema, como fdisk e mkfs?",
+    "options": [
+      "/bin",
+      "/lib",
+      "/etc",
+      "/sbin (ou /usr/sbin)"
+    ],
+    "key": [
+      3
+    ],
+    "explanation": "Os binários \"s\" (system) são voltados à administração; em muitas distros atuais, /sbin aponta para /usr/sbin."
+  },
+  {
+    "id": "le-229",
+    "source": "Linux Essentials 010-160 · Questão 229",
+    "topic": 4,
+    "prompt": "Qual diretório é indicado pelo FHS para pacotes de software adicionais de terceiros, instalados como um bloco?",
+    "options": [
+      "/etc",
+      "/var",
+      "/usr/bin",
+      "/opt"
+    ],
+    "key": [
+      3
+    ],
+    "explanation": "Aplicativos de terceiros costumam ir para /opt/<aplicativo>."
+  },
+  {
+    "id": "le-230",
+    "source": "Linux Essentials 010-160 · Questão 230",
+    "topic": 4,
+    "prompt": "Em qual diretório ficam as bibliotecas compartilhadas essenciais do sistema?",
+    "options": [
+      "/lib (ou /usr/lib)",
+      "/dev",
+      "/bin",
+      "/etc"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "As bibliotecas compartilhadas (.so) ficam em /lib, /usr/lib e variações como /lib64."
+  },
+  {
+    "id": "le-231",
+    "source": "Linux Essentials 010-160 · Questão 231",
+    "topic": 4,
+    "prompt": "Qual é a extensão típica das bibliotecas compartilhadas no Linux?",
+    "options": [
+      ".lib",
+      ".so",
+      ".dylib",
+      ".dll"
+    ],
+    "key": [
+      1
+    ],
+    "explanation": ".so significa \"shared object\"; .dll é do Windows e .dylib é do macOS."
+  },
+  {
+    "id": "le-232",
+    "source": "Linux Essentials 010-160 · Questão 232",
+    "topic": 4,
+    "prompt": "Quais diretórios são usados tradicionalmente como pontos de montagem de mídias removíveis e montagens temporárias? (Escolha duas.)",
+    "options": [
+      "/bin",
+      "/mnt",
+      "/etc",
+      "/media",
+      "/boot"
+    ],
+    "key": [
+      1,
+      3
+    ],
+    "explanation": "/media é usado para mídias removíveis montadas automaticamente; /mnt, para montagens temporárias manuais."
+  },
+  {
+    "id": "le-233",
+    "source": "Linux Essentials 010-160 · Questão 233",
+    "topic": 4,
+    "prompt": "Qual comando exibe as mensagens do buffer do kernel, úteis para diagnosticar hardware?",
+    "options": [
+      "lsmod",
+      "dmesg",
+      "uptime",
+      "journalctl -k é a única forma"
+    ],
+    "key": [
+      1
+    ],
+    "explanation": "dmesg mostra o ring buffer do kernel; journalctl -k mostra as mesmas mensagens via systemd."
+  },
+  {
+    "id": "le-234",
+    "source": "Linux Essentials 010-160 · Questão 234",
+    "topic": 4,
+    "prompt": "Qual comando consulta os logs do journal do systemd?",
+    "options": [
+      "journalctl",
+      "tail -j",
+      "logread",
+      "syslog"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "journalctl lê o journal; por exemplo, journalctl -u ssh mostra os logs de um serviço."
+  },
+  {
+    "id": "le-235",
+    "source": "Linux Essentials 010-160 · Questão 235",
+    "topic": 4,
+    "prompt": "Qual comando lista todos os processos em execução no sistema, com usuário, uso de CPU e memória?",
+    "options": [
+      "ps",
+      "jobs",
+      "pstree -u",
+      "ps aux"
+    ],
+    "key": [
+      3
+    ],
+    "explanation": "ps aux mostra os processos de todos os usuários em formato detalhado."
+  },
+  {
+    "id": "le-236",
+    "source": "Linux Essentials 010-160 · Questão 236",
+    "topic": 4,
+    "prompt": "Qual comando mostra em tempo real os processos que mais consomem recursos?",
+    "options": [
+      "uptime",
+      "ps",
+      "top",
+      "free"
+    ],
+    "key": [
+      2
+    ],
+    "explanation": "top (ou htop) atualiza continuamente a lista de processos e o uso de CPU e memória."
+  },
+  {
+    "id": "le-237",
+    "source": "Linux Essentials 010-160 · Questão 237",
+    "topic": 4,
+    "prompt": "Qual comando envia o sinal SIGKILL (que não pode ser ignorado) ao processo de PID 1234?",
+    "options": [
+      "stop 1234",
+      "kill -9 1234",
+      "kill 1234",
+      "kill -15 1234"
+    ],
+    "key": [
+      1
+    ],
+    "explanation": "Sem opção, o kill envia SIGTERM (15), que pede o encerramento; SIGKILL (9) força a finalização."
+  },
+  {
+    "id": "le-238",
+    "source": "Linux Essentials 010-160 · Questão 238",
+    "topic": 4,
+    "prompt": "Qual processo tem o PID 1 na maioria das distribuições modernas?",
+    "options": [
+      "bash",
+      "kthreadd",
+      "sshd",
+      "systemd (o processo init)"
+    ],
+    "key": [
+      3
+    ],
+    "explanation": "O init (hoje geralmente o systemd) é o primeiro processo do espaço de usuário e ancestral dos demais."
+  },
+  {
+    "id": "le-239",
+    "source": "Linux Essentials 010-160 · Questão 239",
+    "topic": 4,
+    "prompt": "Qual é a função do kernel?",
+    "options": [
+      "Editar arquivos de texto",
+      "Exibir a interface gráfica",
+      "Gerenciar hardware, memória, processos e o acesso aos recursos do sistema",
+      "Compilar programas"
+    ],
+    "key": [
+      2
+    ],
+    "explanation": "O kernel faz a ponte entre o hardware e os programas."
+  },
+  {
+    "id": "le-240",
+    "source": "Linux Essentials 010-160 · Questão 240",
+    "topic": 4,
+    "prompt": "Qual comando exibe a versão do kernel em execução?",
+    "options": [
+      "version",
+      "cat /etc/kernel",
+      "kernel -v",
+      "uname -r"
+    ],
+    "key": [
+      3
+    ],
+    "explanation": "uname -r mostra a release do kernel; uname -a mostra mais detalhes."
+  },
+  {
+    "id": "le-241",
+    "source": "Linux Essentials 010-160 · Questão 241",
+    "topic": 4,
+    "prompt": "Qual comando mostra há quanto tempo o sistema está ligado e a carga média?",
+    "options": [
+      "time",
+      "w -l",
+      "uptime",
+      "date"
+    ],
+    "key": [
+      2
+    ],
+    "explanation": "uptime mostra o tempo ligado, os usuários e o load average de 1, 5 e 15 minutos."
+  },
+  {
+    "id": "le-242",
+    "source": "Linux Essentials 010-160 · Questão 242",
+    "topic": 4,
+    "prompt": "Qual comando mostra o espaço livre e usado nos sistemas de arquivos montados?",
+    "options": [
+      "df -h",
+      "lsblk -f",
+      "du -h",
+      "free -h"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "df mostra o uso por sistema de arquivos; du calcula o espaço usado por arquivos e diretórios."
+  },
+  {
+    "id": "le-243",
+    "source": "Linux Essentials 010-160 · Questão 243",
+    "topic": 4,
+    "prompt": "Qual comando calcula o espaço total ocupado pelo diretório /var/log?",
+    "options": [
+      "ls -lh /var/log",
+      "du -sh /var/log",
+      "free /var/log",
+      "df -h /var/log"
+    ],
+    "key": [
+      1
+    ],
+    "explanation": "-s soma o total e -h usa unidades legíveis."
+  },
+  {
+    "id": "le-244",
+    "source": "Linux Essentials 010-160 · Questão 244",
+    "topic": 4,
+    "prompt": "Qual comando exibe os endereços IP configurados nas interfaces de rede?",
+    "options": [
+      "ip addr show",
+      "netstat -r",
+      "route",
+      "ifup"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "ip addr (ou \"ip a\") faz parte do pacote iproute2; o ifconfig é considerado obsoleto."
+  },
+  {
+    "id": "le-245",
+    "source": "Linux Essentials 010-160 · Questão 245",
+    "topic": 4,
+    "prompt": "Qual comando exibe a tabela de rotas, incluindo o gateway padrão?",
+    "options": [
+      "ping -r",
+      "hostname -r",
+      "ip route show",
+      "ip addr show"
+    ],
+    "key": [
+      2
+    ],
+    "explanation": "A linha \"default via X\" indica o gateway padrão."
+  },
+  {
+    "id": "le-246",
+    "source": "Linux Essentials 010-160 · Questão 246",
+    "topic": 4,
+    "prompt": "Qual arquivo define os servidores DNS usados pelo sistema para resolver nomes?",
+    "options": [
+      "/etc/hostname",
+      "/etc/resolv.conf",
+      "/etc/hosts",
+      "/etc/dns.conf"
+    ],
+    "key": [
+      1
+    ],
+    "explanation": "As linhas \"nameserver\" de /etc/resolv.conf indicam os servidores DNS."
+  },
+  {
+    "id": "le-247",
+    "source": "Linux Essentials 010-160 · Questão 247",
+    "topic": 4,
+    "prompt": "Qual arquivo permite mapear nomes para endereços IP localmente, sem consultar um servidor DNS?",
+    "options": [
+      "/etc/resolv.conf",
+      "/etc/services",
+      "/etc/networks",
+      "/etc/hosts"
+    ],
+    "key": [
+      3
+    ],
+    "explanation": "O /etc/hosts é consultado antes do DNS (conforme /etc/nsswitch.conf)."
+  },
+  {
+    "id": "le-248",
+    "source": "Linux Essentials 010-160 · Questão 248",
+    "topic": 4,
+    "prompt": "Qual arquivo normalmente contém o nome do host da máquina?",
+    "options": [
+      "/etc/hosts",
+      "/etc/hostname",
+      "/etc/machine",
+      "/etc/issue"
+    ],
+    "key": [
+      1
+    ],
+    "explanation": "O comando hostname exibe o nome atual; o arquivo /etc/hostname o define de forma persistente."
+  },
+  {
+    "id": "le-249",
+    "source": "Linux Essentials 010-160 · Questão 249",
+    "topic": 4,
+    "prompt": "Qual comando testa a conectividade com outro host enviando pacotes ICMP Echo Request?",
+    "options": [
+      "dig",
+      "traceroute",
+      "ss",
+      "ping"
+    ],
+    "key": [
+      3
+    ],
+    "explanation": "ping envia pacotes ICMP; ping -c 4 envia apenas 4 pacotes."
+  },
+  {
+    "id": "le-250",
+    "source": "Linux Essentials 010-160 · Questão 250",
+    "topic": 4,
+    "prompt": "Quais comandos consultam diretamente servidores DNS para resolver um nome? (Escolha duas.)",
+    "options": [
+      "dig",
+      "ip",
+      "ss",
+      "host",
+      "ping"
+    ],
+    "key": [
+      0,
+      3
+    ],
+    "explanation": "dig e host (assim como nslookup) consultam o DNS."
+  },
+  {
+    "id": "le-251",
+    "source": "Linux Essentials 010-160 · Questão 251",
+    "topic": 4,
+    "prompt": "Qual comando mostra o caminho (os roteadores intermediários) até um host de destino?",
+    "options": [
+      "traceroute",
+      "arp",
+      "ss",
+      "ping"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "traceroute (ou tracepath) lista os saltos até o destino."
+  },
+  {
+    "id": "le-252",
+    "source": "Linux Essentials 010-160 · Questão 252",
+    "topic": 4,
+    "prompt": "Qual comando lista as portas TCP e UDP em escuta no sistema?",
+    "options": [
+      "ss -tuln",
+      "ip route",
+      "lsusb",
+      "ping -p"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "-t TCP, -u UDP, -l em escuta, -n numérico. O netstat -tuln é o equivalente antigo."
+  },
+  {
+    "id": "le-253",
+    "source": "Linux Essentials 010-160 · Questão 253",
+    "topic": 4,
+    "prompt": "Quantos bits tem um endereço IPv4?",
+    "options": [
+      "32",
+      "64",
+      "16",
+      "128"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "IPv4 tem 32 bits, escritos como 4 octetos decimais (por exemplo, 192.168.0.1)."
+  },
+  {
+    "id": "le-254",
+    "source": "Linux Essentials 010-160 · Questão 254",
+    "topic": 4,
+    "prompt": "Quantos bits tem um endereço IPv6?",
+    "options": [
+      "48",
+      "32",
+      "128",
+      "64"
+    ],
+    "key": [
+      2
+    ],
+    "explanation": "IPv6 tem 128 bits, escritos em hexadecimal separados por dois-pontos."
+  },
+  {
+    "id": "le-255",
+    "source": "Linux Essentials 010-160 · Questão 255",
+    "topic": 4,
+    "prompt": "Qual destes é um endereço IPv4 privado (não roteável na internet)?",
+    "options": [
+      "192.168.1.10",
+      "172.32.0.5",
+      "200.160.2.3",
+      "8.8.8.8"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "As faixas privadas são 10.0.0.0/8, 172.16.0.0/12 (172.16 a 172.31) e 192.168.0.0/16."
+  },
+  {
+    "id": "le-256",
+    "source": "Linux Essentials 010-160 · Questão 256",
+    "topic": 4,
+    "prompt": "Qual é o endereço de loopback do IPv4?",
+    "options": [
+      "127.0.0.1",
+      "0.0.0.0",
+      "255.255.255.255",
+      "192.168.0.1"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "O loopback (interface lo) aponta para a própria máquina; no IPv6 é ::1."
+  },
+  {
+    "id": "le-257",
+    "source": "Linux Essentials 010-160 · Questão 257",
+    "topic": 4,
+    "prompt": "Qual é o endereço de loopback do IPv6?",
+    "options": [
+      "::1",
+      "ff02::1",
+      "2001::1",
+      "fe80::1"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "::1 é o loopback IPv6; fe80::/10 são endereços link-local."
+  },
+  {
+    "id": "le-258",
+    "source": "Linux Essentials 010-160 · Questão 258",
+    "topic": 4,
+    "prompt": "A máscara de rede /24 equivale a:",
+    "options": [
+      "255.255.255.255",
+      "255.255.255.0",
+      "255.0.0.0",
+      "255.255.0.0"
+    ],
+    "key": [
+      1
+    ],
+    "explanation": "/24 indica 24 bits de rede, ou seja, três octetos em 255."
+  },
+  {
+    "id": "le-259",
+    "source": "Linux Essentials 010-160 · Questão 259",
+    "topic": 4,
+    "prompt": "Qual porta é usada por padrão pelo serviço SSH?",
+    "options": [
+      "22",
+      "21",
+      "80",
+      "23"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "SSH usa a porta 22/TCP; Telnet usa a 23 e FTP a 21."
+  },
+  {
+    "id": "le-260",
+    "source": "Linux Essentials 010-160 · Questão 260",
+    "topic": 4,
+    "prompt": "Quais são as portas padrão de HTTP e HTTPS, respectivamente?",
+    "options": [
+      "8080 e 8443",
+      "21 e 22",
+      "443 e 80",
+      "80 e 443"
+    ],
+    "key": [
+      3
+    ],
+    "explanation": "HTTP usa 80/TCP e HTTPS usa 443/TCP."
+  },
+  {
+    "id": "le-261",
+    "source": "Linux Essentials 010-160 · Questão 261",
+    "topic": 4,
+    "prompt": "Qual porta é usada pelo DNS?",
+    "options": [
+      "53",
+      "110",
+      "123",
+      "25"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "DNS usa a porta 53 (UDP e TCP); SMTP usa 25, POP3 usa 110 e NTP usa 123."
+  },
+  {
+    "id": "le-262",
+    "source": "Linux Essentials 010-160 · Questão 262",
+    "topic": 4,
+    "prompt": "Qual comando abre uma sessão remota segura como o usuário ana no servidor srv01?",
+    "options": [
+      "ftp ana@srv01",
+      "rlogin srv01 -u",
+      "ssh ana@srv01",
+      "telnet ana@srv01"
+    ],
+    "key": [
+      2
+    ],
+    "explanation": "O SSH criptografa toda a sessão; o Telnet transmite tudo em texto puro."
+  },
+  {
+    "id": "le-263",
+    "source": "Linux Essentials 010-160 · Questão 263",
+    "topic": 4,
+    "prompt": "Qual é uma diferença entre TCP e UDP?",
+    "options": [
+      "TCP não usa portas",
+      "TCP é orientado a conexão e garante entrega e ordem; UDP não estabelece conexão nem garante entrega",
+      "UDP só funciona em IPv6",
+      "UDP é sempre mais seguro que TCP"
+    ],
+    "key": [
+      1
+    ],
+    "explanation": "O TCP usa handshake e confirmações; o UDP é mais leve (usado em DNS e streaming)."
+  },
+  {
+    "id": "le-264",
+    "source": "Linux Essentials 010-160 · Questão 264",
+    "topic": 4,
+    "prompt": "Quantos bits tem um endereço MAC?",
+    "options": [
+      "48",
+      "32",
+      "64",
+      "128"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "O MAC tem 48 bits, escritos como 6 pares hexadecimais (por exemplo, 00:1a:2b:3c:4d:5e)."
+  },
+  {
+    "id": "le-265",
+    "source": "Linux Essentials 010-160 · Questão 265",
+    "topic": 4,
+    "prompt": "Qual é a função do gateway padrão?",
+    "options": [
+      "Encaminhar pacotes destinados a redes fora da rede local",
+      "Atribuir endereços IP",
+      "Bloquear portas",
+      "Resolver nomes de domínio"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "Quando o destino não está na sub-rede local, o pacote é enviado ao gateway padrão (geralmente o roteador)."
+  },
+  {
+    "id": "le-266",
+    "source": "Linux Essentials 010-160 · Questão 266",
+    "topic": 4,
+    "prompt": "Qual comando mostra os sistemas de arquivos atualmente montados?",
+    "options": [
+      "fdisk -l",
+      "mount (sem argumentos)",
+      "lsusb",
+      "umount"
+    ],
+    "key": [
+      1
+    ],
+    "explanation": "mount sem argumentos (ou findmnt) lista as montagens ativas; /etc/fstab define as montagens feitas na inicialização."
+  },
+  {
+    "id": "le-267",
+    "source": "Linux Essentials 010-160 · Questão 267",
+    "topic": 5,
+    "prompt": "Qual é o UID do superusuário root?",
+    "options": [
+      "1000",
+      "0",
+      "100",
+      "1"
+    ],
+    "key": [
+      1
+    ],
+    "explanation": "O UID 0 tem privilégios totais, qualquer que seja o nome da conta."
+  },
+  {
+    "id": "le-268",
+    "source": "Linux Essentials 010-160 · Questão 268",
+    "topic": 5,
+    "prompt": "Nas distribuições modernas, a partir de qual UID normalmente são criadas as contas de usuários comuns?",
+    "options": [
+      "1000",
+      "500",
+      "100",
+      "0"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "UIDs abaixo de 1000 costumam ser reservados para contas de sistema; distros antigas da família Red Hat usavam 500."
+  },
+  {
+    "id": "le-269",
+    "source": "Linux Essentials 010-160 · Questão 269",
+    "topic": 5,
+    "prompt": "Para que servem as contas de sistema (por exemplo, www-data, mysql, sshd)?",
+    "options": [
+      "Substituir o root",
+      "Executar serviços com privilégios limitados, separados dos usuários comuns",
+      "Permitir login de administradores remotos",
+      "Guardar backups"
+    ],
+    "key": [
+      1
+    ],
+    "explanation": "Contas de serviço isolam processos e normalmente não permitem login interativo."
+  },
+  {
+    "id": "le-270",
+    "source": "Linux Essentials 010-160 · Questão 270",
+    "topic": 5,
+    "prompt": "Quantos campos, separados por dois-pontos, tem cada linha de /etc/passwd?",
+    "options": [
+      "7",
+      "9",
+      "5",
+      "6"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "Os campos são: usuário, senha (x), UID, GID, comentário (GECOS), home e shell."
+  },
+  {
+    "id": "le-271",
+    "source": "Linux Essentials 010-160 · Questão 271",
+    "topic": 5,
+    "prompt": "O que indica o \"x\" no segundo campo de uma linha de /etc/passwd?",
+    "options": [
+      "O usuário é administrador",
+      "O usuário não tem senha",
+      "A senha (hash) está armazenada em /etc/shadow",
+      "A conta está bloqueada"
+    ],
+    "key": [
+      2
+    ],
+    "explanation": "Os hashes ficam em /etc/shadow, que não pode ser lido por usuários comuns."
+  },
+  {
+    "id": "le-272",
+    "source": "Linux Essentials 010-160 · Questão 272",
+    "topic": 5,
+    "prompt": "O que representa o último campo de uma linha de /etc/passwd?",
+    "options": [
+      "A data de expiração da senha",
+      "O shell de login do usuário",
+      "O GID primário",
+      "O diretório home"
+    ],
+    "key": [
+      1
+    ],
+    "explanation": "Por exemplo, /bin/bash; para contas sem login, /usr/sbin/nologin ou /bin/false."
+  },
+  {
+    "id": "le-273",
+    "source": "Linux Essentials 010-160 · Questão 273",
+    "topic": 5,
+    "prompt": "Em qual arquivo ficam os hashes das senhas dos usuários?",
+    "options": [
+      "/etc/group",
+      "/etc/shadow",
+      "/etc/login.defs",
+      "/etc/passwd"
+    ],
+    "key": [
+      1
+    ],
+    "explanation": "O /etc/shadow guarda os hashes e as políticas de expiração; só o root (e, em algumas distros, o grupo shadow) pode lê-lo."
+  },
+  {
+    "id": "le-274",
+    "source": "Linux Essentials 010-160 · Questão 274",
+    "topic": 5,
+    "prompt": "Qual arquivo contém a definição dos grupos e de seus membros?",
+    "options": [
+      "/etc/members",
+      "/etc/group",
+      "/etc/passwd",
+      "/etc/gshadow apenas"
+    ],
+    "key": [
+      1
+    ],
+    "explanation": "O /etc/group tem nome, senha (x), GID e a lista de membros suplementares."
+  },
+  {
+    "id": "le-275",
+    "source": "Linux Essentials 010-160 · Questão 275",
+    "topic": 5,
+    "prompt": "Qual comando exibe o UID, o GID e os grupos do usuário atual?",
+    "options": [
+      "id",
+      "whoami",
+      "groups -u",
+      "finger"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "id mostra uid, gid e groups; whoami mostra apenas o nome."
+  },
+  {
+    "id": "le-276",
+    "source": "Linux Essentials 010-160 · Questão 276",
+    "topic": 5,
+    "prompt": "Qual comando exibe somente o nome do usuário efetivo atual?",
+    "options": [
+      "who",
+      "last",
+      "id -g",
+      "whoami"
+    ],
+    "key": [
+      3
+    ],
+    "explanation": "whoami imprime o nome do usuário efetivo."
+  },
+  {
+    "id": "le-277",
+    "source": "Linux Essentials 010-160 · Questão 277",
+    "topic": 5,
+    "prompt": "Quais comandos mostram os usuários conectados no momento? (Escolha duas.)",
+    "options": [
+      "id",
+      "last",
+      "w",
+      "who",
+      "passwd"
+    ],
+    "key": [
+      2,
+      3
+    ],
+    "explanation": "who lista as sessões; w mostra também o que cada usuário está fazendo. last mostra o histórico de logins."
+  },
+  {
+    "id": "le-278",
+    "source": "Linux Essentials 010-160 · Questão 278",
+    "topic": 5,
+    "prompt": "Qual comando exibe o histórico de logins e reinicializações do sistema?",
+    "options": [
+      "w",
+      "history",
+      "last",
+      "who"
+    ],
+    "key": [
+      2
+    ],
+    "explanation": "last lê o arquivo /var/log/wtmp."
+  },
+  {
+    "id": "le-279",
+    "source": "Linux Essentials 010-160 · Questão 279",
+    "topic": 5,
+    "prompt": "Qual é a diferença entre \"su\" e \"su -\"?",
+    "options": [
+      "\"su\" exige a senha do usuário atual",
+      "\"su -\" só funciona para usuários comuns",
+      "Não há diferença",
+      "\"su -\" inicia um shell de login, carregando o ambiente completo do usuário de destino"
+    ],
+    "key": [
+      3
+    ],
+    "explanation": "Com \"-\", o diretório, as variáveis e o PATH do usuário de destino são carregados."
+  },
+  {
+    "id": "le-280",
+    "source": "Linux Essentials 010-160 · Questão 280",
+    "topic": 5,
+    "prompt": "Qual é a vantagem de usar sudo em vez de compartilhar a senha do root?",
+    "options": [
+      "Cada usuário usa a própria senha, as permissões podem ser restritas a comandos específicos e as ações são registradas em log",
+      "O sudo só funciona no modo gráfico",
+      "O sudo desativa o root definitivamente",
+      "O sudo dispensa autenticação"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "O sudo aplica o princípio do menor privilégio e permite auditoria."
+  },
+  {
+    "id": "le-281",
+    "source": "Linux Essentials 010-160 · Questão 281",
+    "topic": 5,
+    "prompt": "Em qual arquivo se configura quem pode usar o sudo e quais comandos pode executar?",
+    "options": [
+      "/etc/group.sudo",
+      "/etc/sudoers",
+      "/etc/sudo.conf",
+      "/etc/shadow"
+    ],
+    "key": [
+      1
+    ],
+    "explanation": "Edite o /etc/sudoers (ou arquivos em /etc/sudoers.d) com visudo, que valida a sintaxe."
+  },
+  {
+    "id": "le-282",
+    "source": "Linux Essentials 010-160 · Questão 282",
+    "topic": 5,
+    "prompt": "Qual comando deve ser usado para editar o arquivo /etc/sudoers com segurança?",
+    "options": [
+      "nano /etc/sudoers",
+      "sudoedit -s",
+      "vi -s /etc/sudoers",
+      "visudo"
+    ],
+    "key": [
+      3
+    ],
+    "explanation": "O visudo bloqueia o arquivo e verifica a sintaxe antes de salvar."
+  },
+  {
+    "id": "le-283",
+    "source": "Linux Essentials 010-160 · Questão 283",
+    "topic": 5,
+    "prompt": "Qual comando cria o usuário joao junto com seu diretório home?",
+    "options": [
+      "useradd -m joao",
+      "adduser -h joao",
+      "usermod -m joao",
+      "newuser joao"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "-m cria o home a partir de /etc/skel. Em sistemas Debian, adduser é um script interativo alternativo."
+  },
+  {
+    "id": "le-284",
+    "source": "Linux Essentials 010-160 · Questão 284",
+    "topic": 5,
+    "prompt": "Qual comando define ou altera a senha do usuário joao?",
+    "options": [
+      "passwd joao",
+      "chpass joao",
+      "usermod -p joao",
+      "pwd joao"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "O root pode alterar a senha de qualquer usuário; um usuário comum usa \"passwd\" para a própria senha."
+  },
+  {
+    "id": "le-285",
+    "source": "Linux Essentials 010-160 · Questão 285",
+    "topic": 5,
+    "prompt": "Qual comando remove o usuário joao e também seu diretório home?",
+    "options": [
+      "userdel joao",
+      "rm -r /home/joao",
+      "userdel -r joao",
+      "deluser -h joao"
+    ],
+    "key": [
+      2
+    ],
+    "explanation": "-r remove o home e o spool de e-mail do usuário."
+  },
+  {
+    "id": "le-286",
+    "source": "Linux Essentials 010-160 · Questão 286",
+    "topic": 5,
+    "prompt": "Qual comando cria o grupo desenvolvimento?",
+    "options": [
+      "newgrp desenvolvimento",
+      "addgroup -n desenvolvimento",
+      "usermod -g desenvolvimento",
+      "groupadd desenvolvimento"
+    ],
+    "key": [
+      3
+    ],
+    "explanation": "groupadd cria grupos; groupdel os remove."
+  },
+  {
+    "id": "le-287",
+    "source": "Linux Essentials 010-160 · Questão 287",
+    "topic": 5,
+    "prompt": "Qual comando adiciona o usuário maria ao grupo suplementar docker, sem removê-la de outros grupos?",
+    "options": [
+      "usermod -g docker maria",
+      "groupadd maria docker",
+      "usermod -G docker maria",
+      "usermod -aG docker maria"
+    ],
+    "key": [
+      3
+    ],
+    "explanation": "-a (append) junto com -G acrescenta o grupo; sem -a, os grupos suplementares são substituídos."
+  },
+  {
+    "id": "le-288",
+    "source": "Linux Essentials 010-160 · Questão 288",
+    "topic": 5,
+    "prompt": "Qual é a função do diretório /etc/skel?",
+    "options": [
+      "Servir de modelo para os arquivos iniciais copiados para o home de novos usuários",
+      "Guardar backups das contas",
+      "Guardar os scripts de boot",
+      "Armazenar chaves SSH do sistema"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "Arquivos como .bashrc em /etc/skel são copiados quando um usuário é criado com home."
+  },
+  {
+    "id": "le-289",
+    "source": "Linux Essentials 010-160 · Questão 289",
+    "topic": 5,
+    "prompt": "Qual é a diferença entre grupo primário e grupo suplementar?",
+    "options": [
+      "O grupo primário (GID em /etc/passwd) é atribuído por padrão aos arquivos que o usuário cria; os suplementares dão acesso adicional",
+      "Os grupos suplementares têm mais privilégios",
+      "Não há diferença",
+      "O grupo primário só pode ser root"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "Novos arquivos herdam o grupo primário do usuário (salvo quando há SGID no diretório)."
+  },
+  {
+    "id": "le-290",
+    "source": "Linux Essentials 010-160 · Questão 290",
+    "topic": 5,
+    "prompt": "Na saída de \"ls -l\", o que o primeiro caractere \"d\" indica em \"drwxr-xr-x\"?",
+    "options": [
+      "Dispositivo de disco",
+      "Diretório",
+      "Arquivo de dados",
+      "Arquivo apagado"
+    ],
+    "key": [
+      1
+    ],
+    "explanation": "\"-\" é arquivo regular, \"d\" é diretório, \"l\" é link simbólico, \"c\" e \"b\" são dispositivos de caractere e de bloco."
+  },
+  {
+    "id": "le-291",
+    "source": "Linux Essentials 010-160 · Questão 291",
+    "topic": 5,
+    "prompt": "Qual é a representação octal das permissões rwxr-xr-x?",
+    "options": [
+      "755",
+      "644",
+      "711",
+      "775"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "r=4, w=2, x=1: rwx=7, r-x=5, r-x=5."
+  },
+  {
+    "id": "le-292",
+    "source": "Linux Essentials 010-160 · Questão 292",
+    "topic": 5,
+    "prompt": "Qual é a representação simbólica da permissão 644?",
+    "options": [
+      "rw-rw-r--",
+      "r--r--r--",
+      "rw-r--r--",
+      "rwxr--r--"
+    ],
+    "key": [
+      2
+    ],
+    "explanation": "6 = rw- (dono), 4 = r-- (grupo), 4 = r-- (outros)."
+  },
+  {
+    "id": "le-293",
+    "source": "Linux Essentials 010-160 · Questão 293",
+    "topic": 5,
+    "prompt": "Qual comando faz com que somente o dono possa ler e escrever o arquivo segredo.txt, sem acesso para mais ninguém?",
+    "options": [
+      "chmod 700 segredo.txt",
+      "chmod 600 segredo.txt",
+      "chmod 666 segredo.txt",
+      "chmod 644 segredo.txt"
+    ],
+    "key": [
+      1
+    ],
+    "explanation": "600 = rw------- (por exemplo, chaves SSH privadas)."
+  },
+  {
+    "id": "le-294",
+    "source": "Linux Essentials 010-160 · Questão 294",
+    "topic": 5,
+    "prompt": "Qual comando adiciona permissão de execução apenas para o dono do arquivo?",
+    "options": [
+      "chmod u+x script.sh",
+      "chmod o+x script.sh",
+      "chmod g+x script.sh",
+      "chmod a-x script.sh"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "u = usuário (dono), g = grupo, o = outros, a = todos."
+  },
+  {
+    "id": "le-295",
+    "source": "Linux Essentials 010-160 · Questão 295",
+    "topic": 5,
+    "prompt": "Qual comando remove a permissão de escrita do grupo e dos outros em relatorio.txt?",
+    "options": [
+      "chmod u-w relatorio.txt",
+      "chmod a=w relatorio.txt",
+      "chmod +w relatorio.txt",
+      "chmod go-w relatorio.txt"
+    ],
+    "key": [
+      3
+    ],
+    "explanation": "Na notação simbólica, \"go-w\" retira o w do grupo e dos outros."
+  },
+  {
+    "id": "le-296",
+    "source": "Linux Essentials 010-160 · Questão 296",
+    "topic": 5,
+    "prompt": "Qual comando muda o dono do arquivo para ana e o grupo para financeiro?",
+    "options": [
+      "chmod ana:financeiro arquivo",
+      "chown ana:financeiro arquivo",
+      "chgrp ana financeiro arquivo",
+      "usermod ana financeiro arquivo"
+    ],
+    "key": [
+      1
+    ],
+    "explanation": "chown aceita \"usuario:grupo\"; chgrp altera só o grupo."
+  },
+  {
+    "id": "le-297",
+    "source": "Linux Essentials 010-160 · Questão 297",
+    "topic": 5,
+    "prompt": "Qual comando altera apenas o grupo proprietário de um arquivo?",
+    "options": [
+      "chgrp",
+      "chown -g",
+      "groupmod",
+      "chmod g"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "Exemplo: chgrp vendas planilha.ods."
+  },
+  {
+    "id": "le-298",
+    "source": "Linux Essentials 010-160 · Questão 298",
+    "topic": 5,
+    "prompt": "Qual opção aplica chmod, chown ou chgrp recursivamente a um diretório e todo o seu conteúdo?",
+    "options": [
+      "-a",
+      "-R",
+      "-f",
+      "-r"
+    ],
+    "key": [
+      1
+    ],
+    "explanation": "Nesses comandos, a opção recursiva é -R (maiúsculo)."
+  },
+  {
+    "id": "le-299",
+    "source": "Linux Essentials 010-160 · Questão 299",
+    "topic": 5,
+    "prompt": "Em um diretório, o que a permissão de execução (x) permite?",
+    "options": [
+      "Apagar o diretório",
+      "Entrar no diretório (cd) e acessar os arquivos pelo nome",
+      "Listar os nomes dos arquivos",
+      "Executar todos os arquivos dentro dele"
+    ],
+    "key": [
+      1
+    ],
+    "explanation": "Em diretórios, r permite listar, w permite criar ou remover entradas e x permite atravessar o diretório."
+  },
+  {
+    "id": "le-300",
+    "source": "Linux Essentials 010-160 · Questão 300",
+    "topic": 5,
+    "prompt": "Em um diretório, o que a permissão de escrita (w), junto com x, permite?",
+    "options": [
+      "Alterar o dono do diretório",
+      "Criar, renomear e apagar arquivos dentro do diretório",
+      "Somente alterar o conteúdo dos arquivos existentes",
+      "Listar os arquivos ocultos"
+    ],
+    "key": [
+      1
+    ],
+    "explanation": "Apagar um arquivo depende da permissão de escrita no diretório, não no arquivo (exceto quando há sticky bit)."
+  },
+  {
+    "id": "le-301",
+    "source": "Linux Essentials 010-160 · Questão 301",
+    "topic": 5,
+    "prompt": "Em um diretório, o que a permissão de leitura (r) permite?",
+    "options": [
+      "Criar arquivos",
+      "Ler o conteúdo de todos os arquivos",
+      "Entrar no diretório",
+      "Listar os nomes das entradas (ls)"
+    ],
+    "key": [
+      3
+    ],
+    "explanation": "Sem x, mesmo com r, não é possível acessar os arquivos nem seus atributos."
+  },
+  {
+    "id": "le-302",
+    "source": "Linux Essentials 010-160 · Questão 302",
+    "topic": 5,
+    "prompt": "Com umask 022, quais são as permissões padrão de novos arquivos e de novos diretórios?",
+    "options": [
+      "666 para ambos",
+      "755 para arquivos e 644 para diretórios",
+      "644 para arquivos e 755 para diretórios",
+      "600 para arquivos e 700 para diretórios"
+    ],
+    "key": [
+      2
+    ],
+    "explanation": "O padrão base é 666 para arquivos e 777 para diretórios; a umask retira os bits de escrita do grupo e dos outros."
+  },
+  {
+    "id": "le-303",
+    "source": "Linux Essentials 010-160 · Questão 303",
+    "topic": 5,
+    "prompt": "O que faz o sticky bit quando aplicado a um diretório como /tmp?",
+    "options": [
+      "Faz com que os arquivos herdem o grupo do diretório",
+      "Executa os arquivos com permissão de root",
+      "Permite que somente o dono do arquivo (ou o dono do diretório, ou o root) apague ou renomeie os próprios arquivos",
+      "Torna o diretório somente leitura"
+    ],
+    "key": [
+      2
+    ],
+    "explanation": "Em ls -l, aparece como \"t\" na última posição: drwxrwxrwt."
+  },
+  {
+    "id": "le-304",
+    "source": "Linux Essentials 010-160 · Questão 304",
+    "topic": 5,
+    "prompt": "Como aparece o diretório /tmp em \"ls -ld /tmp\" em um sistema típico?",
+    "options": [
+      "drwxrwsrwx",
+      "drwxr-xr-x",
+      "drwxrwxrwt",
+      "drwsrwxrwx"
+    ],
+    "key": [
+      2
+    ],
+    "explanation": "Todos podem escrever (777), com sticky bit (t), ou seja, 1777."
+  },
+  {
+    "id": "le-305",
+    "source": "Linux Essentials 010-160 · Questão 305",
+    "topic": 5,
+    "prompt": "O que faz o bit SUID em um arquivo executável?",
+    "options": [
+      "Impede que o arquivo seja apagado",
+      "O programa é executado com as permissões do dono do arquivo, e não de quem o executa",
+      "O programa é executado com as permissões do grupo do arquivo",
+      "Torna o arquivo oculto"
+    ],
+    "key": [
+      1
+    ],
+    "explanation": "Exemplo: /usr/bin/passwd é do root e tem SUID para poder alterar /etc/shadow."
+  },
+  {
+    "id": "le-306",
+    "source": "Linux Essentials 010-160 · Questão 306",
+    "topic": 5,
+    "prompt": "Como o bit SUID aparece na saída de ls -l?",
+    "options": [
+      "Um \"t\" na posição de execução dos outros",
+      "Um \"+\" no final",
+      "Um \"S\" no primeiro caractere",
+      "Um \"s\" na posição de execução do dono, como em -rwsr-xr-x"
+    ],
+    "key": [
+      3
+    ],
+    "explanation": "Um \"S\" maiúsculo indica SUID definido sem o x do dono."
+  },
+  {
+    "id": "le-307",
+    "source": "Linux Essentials 010-160 · Questão 307",
+    "topic": 5,
+    "prompt": "Qual é o efeito do bit SGID aplicado a um diretório?",
+    "options": [
+      "O diretório fica oculto",
+      "Os arquivos criados dentro dele herdam o grupo do diretório",
+      "Somente o grupo pode apagar arquivos",
+      "Os arquivos criados ficam com o dono do diretório"
+    ],
+    "key": [
+      1
+    ],
+    "explanation": "O SGID em diretórios facilita pastas compartilhadas por equipes."
+  },
+  {
+    "id": "le-308",
+    "source": "Linux Essentials 010-160 · Questão 308",
+    "topic": 5,
+    "prompt": "Qual comando define as permissões 755 com o bit SUID ativado?",
+    "options": [
+      "chmod 4755 arquivo",
+      "chmod 2755 arquivo",
+      "chmod 7755 arquivo",
+      "chmod 1755 arquivo"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "No dígito especial, 4 = SUID, 2 = SGID e 1 = sticky bit."
+  },
+  {
+    "id": "le-309",
+    "source": "Linux Essentials 010-160 · Questão 309",
+    "topic": 5,
+    "prompt": "Qual comando cria um diretório compartilhado em que todos podem escrever, mas só o dono pode apagar seus próprios arquivos?",
+    "options": [
+      "chmod 4777 /compartilhado",
+      "chmod 777 /compartilhado",
+      "chmod 1777 /compartilhado",
+      "chmod 2777 /compartilhado"
+    ],
+    "key": [
+      2
+    ],
+    "explanation": "O 1 inicial ativa o sticky bit, como em /tmp."
+  },
+  {
+    "id": "le-310",
+    "source": "Linux Essentials 010-160 · Questão 310",
+    "topic": 5,
+    "prompt": "Qual comando cria um link simbólico chamado atalho que aponta para /var/log/syslog?",
+    "options": [
+      "cp -s atalho /var/log/syslog",
+      "ln -s /var/log/syslog atalho",
+      "link -s atalho /var/log/syslog",
+      "ln /var/log/syslog atalho"
+    ],
+    "key": [
+      1
+    ],
+    "explanation": "A sintaxe é ln -s ALVO NOME_DO_LINK."
+  },
+  {
+    "id": "le-311",
+    "source": "Linux Essentials 010-160 · Questão 311",
+    "topic": 5,
+    "prompt": "Quais afirmações sobre hard links estão corretas? (Escolha duas.)",
+    "options": [
+      "Um hard link aponta para o mesmo inode que o arquivo original",
+      "Hard links podem ser criados livremente para diretórios",
+      "Um hard link tem permissões independentes do original",
+      "Um hard link não pode apontar para um arquivo em outro sistema de arquivos",
+      "Um hard link deixa de funcionar quando o nome original é apagado"
+    ],
+    "key": [
+      0,
+      3
+    ],
+    "explanation": "Os dados só são liberados quando o último nome (link) é removido; hard links não cruzam sistemas de arquivos e não são permitidos para diretórios."
+  },
+  {
+    "id": "le-312",
+    "source": "Linux Essentials 010-160 · Questão 312",
+    "topic": 5,
+    "prompt": "O que acontece com um link simbólico quando o arquivo de destino é apagado?",
+    "options": [
+      "O link vira um hard link",
+      "O link continua existindo, mas fica \"quebrado\", apontando para um caminho inexistente",
+      "O link também é apagado automaticamente",
+      "O link passa a conter os dados do arquivo"
+    ],
+    "key": [
+      1
+    ],
+    "explanation": "O link simbólico guarda apenas o caminho até o alvo."
+  },
+  {
+    "id": "le-313",
+    "source": "Linux Essentials 010-160 · Questão 313",
+    "topic": 5,
+    "prompt": "Na saída de ls -l, o que indica o número logo após as permissões (segunda coluna)?",
+    "options": [
+      "O UID do dono",
+      "O número de hard links para o arquivo",
+      "O número do inode",
+      "O tamanho em blocos"
+    ],
+    "key": [
+      1
+    ],
+    "explanation": "Em diretórios, essa contagem inclui \".\" e as entradas \"..\" dos subdiretórios."
+  },
+  {
+    "id": "le-314",
+    "source": "Linux Essentials 010-160 · Questão 314",
+    "topic": 5,
+    "prompt": "Qual opção do ls mostra o número do inode de cada arquivo?",
+    "options": [
+      "-l",
+      "-n",
+      "-i",
+      "-s"
+    ],
+    "key": [
+      2
+    ],
+    "explanation": "Arquivos com hard link entre si compartilham o mesmo número de inode."
+  },
+  {
+    "id": "le-315",
+    "source": "Linux Essentials 010-160 · Questão 315",
+    "topic": 5,
+    "prompt": "Quais são as permissões exibidas para um link simbólico em ls -l?",
+    "options": [
+      "----------",
+      "lrwxrwxrwx; as permissões efetivas são as do alvo",
+      "rw-r--r--",
+      "As mesmas do arquivo de destino"
+    ],
+    "key": [
+      1
+    ],
+    "explanation": "As permissões de um symlink não são usadas; o acesso é controlado pelo arquivo de destino."
+  },
+  {
+    "id": "le-316",
+    "source": "Linux Essentials 010-160 · Questão 316",
+    "topic": 5,
+    "prompt": "Qual é a principal diferença entre /tmp e /var/tmp?",
+    "options": [
+      "Não há diferença",
+      "/var/tmp é exclusivo do root",
+      "/tmp fica na memória e /var/tmp não pode existir",
+      "Arquivos em /var/tmp devem ser preservados entre reinicializações; os de /tmp podem ser apagados no boot"
+    ],
+    "key": [
+      3
+    ],
+    "explanation": "O FHS define /var/tmp como armazenamento temporário persistente."
+  },
+  {
+    "id": "le-317",
+    "source": "Linux Essentials 010-160 · Questão 317",
+    "topic": 5,
+    "prompt": "Qual é a boa prática de segurança no uso diário de um sistema Linux?",
+    "options": [
+      "Dar permissão 777 a todos os arquivos",
+      "Fazer login como root o tempo todo",
+      "Compartilhar uma única conta entre a equipe",
+      "Usar uma conta comum e elevar privilégios com sudo somente quando necessário"
+    ],
+    "key": [
+      3
+    ],
+    "explanation": "O princípio do menor privilégio reduz o estrago de erros e de ataques."
+  },
+  {
+    "id": "le-318",
+    "source": "Linux Essentials 010-160 · Questão 318",
+    "topic": 5,
+    "prompt": "Qual shell é atribuído a contas de serviço para impedir o login interativo?",
+    "options": [
+      "/usr/sbin/nologin",
+      "/bin/bash",
+      "/bin/sh",
+      "/etc/shells"
+    ],
+    "key": [
+      0
+    ],
+    "explanation": "nologin (ou /bin/false) recusa o login e exibe uma mensagem."
+  },
+  {
+    "id": "le-319",
+    "source": "Linux Essentials 010-160 · Questão 319",
+    "topic": 5,
+    "prompt": "Qual comando mostra as permissões em formato octal, além de inode, dono e datas de um arquivo?",
+    "options": [
+      "ls -o",
+      "chmod -v",
+      "file",
+      "stat"
+    ],
+    "key": [
+      3
+    ],
+    "explanation": "stat exibe metadados detalhados, como Access: (0644/-rw-r--r--)."
+  },
+  {
+    "id": "le-320",
+    "source": "Linux Essentials 010-160 · Questão 320",
+    "topic": 5,
+    "prompt": "Quem pode alterar o dono (owner) de um arquivo com chown?",
+    "options": [
+      "Qualquer usuário do grupo do arquivo",
+      "Somente o root (ou um processo com privilégio equivalente)",
+      "O dono atual do arquivo",
+      "Qualquer usuário com permissão de escrita no arquivo"
+    ],
+    "key": [
+      1
+    ],
+    "explanation": "Por segurança, usuários comuns não podem \"dar\" arquivos a outros usuários."
+  },
+  {
+    "id": "le-321",
+    "source": "Linux Essentials 010-160 · Questão 321",
+    "topic": 5,
+    "prompt": "Qual comando consulta as entradas de usuários considerando todas as fontes configuradas (arquivos locais, LDAP etc.)?",
+    "options": [
+      "id -a",
+      "cat /etc/passwd",
+      "lslogins -l",
+      "getent passwd"
+    ],
+    "key": [
+      3
+    ],
+    "explanation": "getent usa o NSS (/etc/nsswitch.conf) e inclui fontes externas como LDAP."
+  }
+]

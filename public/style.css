@@ -581,3 +581,70 @@ form,
     font-size: 22px;
   }
 }
+.courses {
+  display: flex;
+  gap: 4px;
+  background: var(--soft);
+  padding: 4px;
+  width: fit-content;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  margin-bottom: 22px;
+}
+.courses button {
+  padding: 8px 17px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+.courses [aria-pressed="true"] {
+  background: var(--yellow);
+  color: #181710;
+}
+.full {
+  width: 100%;
+}
+.login p {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 1060px) {
+  .top {
+    flex-wrap: wrap;
+    height: auto;
+    padding-top: 14px;
+  }
+  nav {
+    order: 3;
+    overflow: auto;
+    width: 100%;
+    height: 54px;
+    gap: 24px;
+  }
+  nav button {
+    white-space: nowrap;
+  }
+}
+@media (max-width: 520px) {
+  .tools {
+    gap: 10px;
+  }
+  .tools button {
+    font-size: 13px;
+  }
+  .tools .admin {
+    padding: 5px 8px;
+  }
+  .brand {
+    font-size: 19px;
+    gap: 5px;
+  }
+  .brand span {
+    width: 28px;
+    height: 28px;
+  }
+  .tools .admin svg {
+    display: none;
+  }
+  .full p {
+    font-size: 13px;
+  }
+}

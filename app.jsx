@@ -87,7 +87,172 @@ async function api(path, data, method) {
   if (!r.ok) throw Error(await r.text());
   return r.json();
 }
+const essentialsTopics = [
+  [
+    "Comunidade Linux e código aberto",
+    "Compare duas distribuições, suas licenças e os aplicativos disponíveis em cada uma.",
+  ],
+  [
+    "Navegação no Linux",
+    "Use pwd, cd e ls para percorrer diretórios. Consulte o manual com man e compare caminhos relativos e absolutos.",
+  ],
+  [
+    "Poder da linha de comando",
+    "Filtre um arquivo com grep, redirecione o resultado e crie um script simples para repetir a tarefa.",
+  ],
+  [
+    "Sistema operacional Linux",
+    "Identifique o hardware e os processos com lsblk e ps. Consulte a configuração de rede com ip addr.",
+  ],
+  [
+    "Segurança e permissões",
+    "Confira sua identidade com id. Em uma pasta de teste, compare as permissões antes e depois de chmod 640 em um arquivo.",
+  ],
+];
+function Resources() {
+  return (
+    <details className="box spaced">
+      <summary>Linux Essentials · Informações e materiais oficiais</summary>
+      <p>
+        Certificado vitalício, sem pré-requisitos. A prova tem 40 questões e
+        dura 60 minutos. A versão atual é a 2.0 (010-200). O banco de 321
+        questões comentadas é da versão 1.6 (010-160), disponível até abril de
+        2027.
+      </p>
+      <div className="actions">
+        <a
+          target="_blank"
+          href="https://www.lpi.org/pt-br/our-certifications/linux-essentials-overview/"
+        >
+          Visão geral ↗
+        </a>
+        <a
+          target="_blank"
+          href="https://www.lpi.org/pt-br/exam-010-objectives/"
+        >
+          Objetivos 010-200 ↗
+        </a>
+        {["010-160", "010-200"].map((code) => (
+          <a
+            key={code}
+            target="_blank"
+            href={
+              "https://learning.lpi.org/pdfstore/LPI-Learning-Material-" +
+              code +
+              "-pt.pdf"
+            }
+          >
+            <Download />
+            Material {code} (PDF)
+          </a>
+        ))}
+      </div>
+    </details>
+  );
+}
+function Account({ home, run, refresh, go }) {
+  const [register, toggle] = useState(false);
+  const [pending, setPending] = useState(false);
+  async function submit(e) {
+    e.preventDefault();
+    const data = new FormData(e.currentTarget);
+    setPending(true);
+    await run(async () => {
+      await api("account/" + (register ? "register" : "login"), {
+        email: data.get("email"),
+        password: data.get("password"),
+        importGuest: data.has("importGuest"),
+      });
+      await refresh();
+      go("Início");
+    });
+    setPending(false);
+  }
+  if (home.email)
+    return (
+      <section className="box spaced login">
+        <h2>Minha conta</h2>
+        <p>{home.email}</p>
+        <button
+          className="secondary"
+          onClick={() =>
+            run(async () => {
+              await api("account/logout", {});
+              await refresh();
+              go("Início");
+            })
+          }
+        >
+          Sair da conta
+        </button>
+      </section>
+    );
+  return (
+    <form className="box spaced login" onSubmit={submit}>
+      <h2>{register ? "Criar conta" : "Entrar no LinuxLab"}</h2>
+      <label>
+        E-mail
+        <input
+          type="email"
+          name="email"
+          autoComplete="email"
+          required
+          maxLength={254}
+        />
+      </label>
+      <label>
+        Senha
+        <input
+          type="password"
+          name="password"
+          autoComplete={register ? "new-password" : "current-password"}
+          placeholder="Mínimo de 8 caracteres"
+          minLength={8}
+          maxLength={128}
+          required
+        />
+      </label>
+      {(home.history.length > 0 || home.plan.length > 0) && (
+        <label className="choice">
+          <input type="checkbox" name="importGuest" />
+          Transferir o histórico e o progresso deste navegador para a conta
+        </label>
+      )}
+      <div className="actions">
+        <button disabled={pending} className="primary">
+          {register ? "Cadastrar" : "Entrar"}
+        </button>
+        <button
+          disabled={pending}
+          type="button"
+          onClick={() => toggle(!register)}
+        >
+          {register ? "Já tenho conta" : "Criar conta"}
+        </button>
+      </div>
+    </form>
+  );
+}
+
 function App() {
+  const [le, changeCourse] = useState(localStorage.course === "le");
+  const switcher = (
+    <div className="courses" role="group" aria-label="Certificação">
+      {["LPIC-1", "Linux Essentials"].map((label, i) => (
+        <button
+          key={label}
+          aria-pressed={le === Boolean(i)}
+          onClick={() => {
+            changeCourse(Boolean(i));
+            localStorage.course = i ? "le" : "lpic";
+          }}
+        >
+          {label}
+        </button>
+      ))}
+    </div>
+  );
+
   const [home, setHome] = useState(),
     [page, setPage] = useState("Início"),
     [bank, setBank] = useState("all"),
@@ -135,8 +300,53 @@ function App() {
   }
   if (!home) return <main>{error || "Carregando…"}</main>;
 
-  const active = home.history.find((a) => !a.finished);
-  const exams = (
+  const active = home.history.find(
+    (a) => !a.finished && a.title.startsWith("Linux Essentials") === le,
+  );
+  const lpicDone = home.plan.filter((t) => !t.startsWith("le-")).length;
+  const essentialsExam = (
+    <>
+      <div className="heading">
+        <h2>Simulado Linux Essentials</h2>
+      </div>
+      <button
+        className="box exam full"
+        onClick={() => open({ exam: "010-160" })}
+      >
+        <span className="square">
+          <Terminal />
+        </span>
+        <div>
+          <h3>Exame 010-160</h3>
+          <p>Versão 1.6 · 321 questões no banco</p>
+          <div className="meta">
+            <ListChecks />
+            40 questões <Clock3 />
+            60 min
+          </div>
+        </div>
+        <span className="circle">
+          <ArrowUpRight />
+        </span>
+      </button>
+      <Resources />
+    </>
+  );
+  function savePlan(title, checked) {
+    const items = checked
+      ? [...home.plan, title]
+      : home.plan.filter((x) => x !== title);
+    setHome({ ...home, plan: items });
+    planQueue.current = planQueue.current.then(() =>
+      run(async () => {
+        await api("plan", { items });
+      }),
+    );
+  }
+
+  const exams = le ? (
+    essentialsExam
+  ) : (
     <>
       <div className="heading">
         <h2>Simulados por exame</h2>
@@ -187,27 +397,32 @@ function App() {
         <h2>Praticar por tópico</h2>
       </div>
       <div className="pair topics">
-        {topics.map((name, i) => {
-          const Icon = icons[i];
-          return (
-            <button
-              key={name}
-              className="box row"
-              onClick={() => open({ topic: 101 + i })}
-            >
-              <Icon />
-              <b>{101 + i}</b>
-              <span>{name}</span>
-              <small>
-                {bank === "site"
-                  ? 10
-                  : home.counts[101 + i] - (bank === "study" ? 10 : 0)}{" "}
-                questões
-              </small>
-              <ChevronRight />
-            </button>
-          );
-        })}
+        {(le ? essentialsTopics.map(([name]) => name) : topics).map(
+          (name, i) => {
+            const topic = (le ? 1 : 101) + i;
+            const Icon = icons[i];
+            return (
+              <button
+                key={name}
+                className="box row"
+                onClick={() => open({ topic })}
+              >
+                <Icon />
+                <b>{topic}</b>
+                <span>{name}</span>
+                <small>
+                  {le
+                    ? home.counts[topic]
+                    : bank === "site"
+                      ? 10
+                      : home.counts[101 + i] - (bank === "study" ? 10 : 0)}{" "}
+                  questões
+                </small>
+                <ChevronRight />
+              </button>
+            );
+          },
+        )}
       </div>
     </>
   );
@@ -233,6 +448,9 @@ function App() {
             ))}
           </nav>
           <div className="tools">
+            <button className="account" onClick={() => go("Conta")}>
+              {home.email ? "Minha conta" : "Entrar"}
+            </button>
             <button
               title="Alternar tema"
               onClick={() => {
@@ -251,6 +469,9 @@ function App() {
       </header>
       <main className="wrap">
         {error && <p role="alert">{error}</p>}
+        {page === "Conta" && <Account {...{ home, run, refresh, go }} />}
+        {["Início", "Simulados", "Plano de estudos"].includes(page) && switcher}
+        {page === "Biblioteca" && <Resources />}
         {page === "Início" && (
           <>
             <section className="hero">
@@ -258,10 +479,11 @@ function App() {
                 <span className="eyebrow">
                   <span /> CERTIFICAÇÃO LINUX
                 </span>
-                <h1>Prepare-se para a LPIC-1</h1>
+                <h1>{le ? "Linux Essentials" : "Prepare-se para a LPIC-1"}</h1>
                 <p>
                   Pratique com simulados, revise suas respostas e acompanhe
-                  <br className="wide" /> seu progresso nos exames 101 e 102.
+                  <br className="wide" /> seu progresso{" "}
+                  {le ? "no exame 010-160." : "nos exames 101 e 102."}
                 </p>
                 <div className="actions">
                   <button
@@ -295,7 +517,11 @@ function App() {
         {page === "Histórico" && (
           <>
             <h1>Histórico</h1>
-            <p>Suas tentativas neste navegador</p>
+            <p>
+              {home.email
+                ? "Tentativas de " + home.email
+                : "Suas tentativas neste navegador"}
+            </p>
             {!home.history.length && (
               <button className="primary" onClick={() => go("Simulados")}>
                 Iniciar simulado <ArrowRight />
@@ -326,14 +552,57 @@ function App() {
             ))}
           </>
         )}
-        {page === "Plano de estudos" && (
+        {page === "Plano de estudos" && le && (
           <>
             <h1>Plano de estudos</h1>
             <p>
-              LPIC-1 v5.0 · 10 semanas sugeridas · {home.plan.length} de 42
-              objetivos concluídos
+              Linux Essentials 010-160 · 5 semanas sugeridas ·{" "}
+              {home.plan.length - lpicDone} de 5 concluídas
             </p>
-            <progress max="42" value={home.plan.length} />
+            <progress max="5" value={home.plan.length - lpicDone} />
+            <Resources />
+            {essentialsTopics.map(([name, lab], i) => (
+              <section className="box spaced" key={name}>
+                <h3>
+                  Semana {i + 1} · {name}
+                </h3>
+                <p>{lab}</p>
+                <div className="actions">
+                  <button
+                    className="secondary"
+                    onClick={() => open({ topic: i + 1 })}
+                  >
+                    Praticar tópico {i + 1}
+                  </button>
+                  <label>
+                    <input
+                      type="checkbox"
+                      checked={home.plan.includes("le-" + (i + 1))}
+                      onChange={(e) =>
+                        savePlan("le-" + (i + 1), e.target.checked)
+                      }
+                    />{" "}
+                    Concluído
+                  </label>
+                </div>
+              </section>
+            ))}
+            <button
+              className="primary"
+              onClick={() => open({ exam: "010-160" })}
+            >
+              Fazer simulado de 60 minutos
+            </button>
+          </>
+        )}
+        {page === "Plano de estudos" && !le && (
+          <>
+            <h1>Plano de estudos</h1>
+            <p>
+              LPIC-1 v5.0 · 10 semanas sugeridas · {lpicDone} de 42 objetivos
+              concluídos
+            </p>
+            <progress max="42" value={lpicDone} />
             <p>
               Reserve mais tempo para os objetivos de maior peso. Ao terminar as
               semanas 4 e 10, faça a prova correspondente em 90 minutos e revise
@@ -367,17 +636,7 @@ function App() {
                       <input
                         type="checkbox"
                         checked={home.plan.includes(title)}
-                        onChange={(e) => {
-                          const items = e.target.checked
-                            ? [...home.plan, title]
-                            : home.plan.filter((x) => x !== title);
-                          setHome({ ...home, plan: items });
-                          planQueue.current = planQueue.current.then(() =>
-                            run(async () => {
-                              await api("plan", { items });
-                            }),
-                          );
-                        }}
+                        onChange={(e) => savePlan(title, e.target.checked)}
                       />
                       {title} <small>Peso {w}</small>
                     </label>
